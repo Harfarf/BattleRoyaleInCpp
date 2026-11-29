@@ -15,7 +15,7 @@ enum class WeaponType
 
 Weapon* WeaponManager::GetRandomWeapon()
 {
-    WeaponType randomWeapon = static_cast<WeaponType>(rand() % 4);
+    WeaponType randomWeapon = WeaponType(rand() % 4);
 
     switch (randomWeapon)
     {

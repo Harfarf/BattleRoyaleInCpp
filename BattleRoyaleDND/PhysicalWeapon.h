@@ -1,6 +1,6 @@
 #pragma once
+#include <cstdlib>
 #include "Weapon.h"
-#include <random>
 
 class PhysicalWeapon : public Weapon
 {

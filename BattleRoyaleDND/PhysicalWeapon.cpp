@@ -8,11 +8,8 @@ PhysicalWeapon::PhysicalWeapon(float damage, float durability, float blockingPro
 
 bool PhysicalWeapon::CanBlockAttack()
 {
-	static random_device randomSeedGenerator;
-	static mt19937 randomNumberGenerator(randomSeedGenerator());
-
-	bernoulli_distribution distribution(blockingProbability);
-	bool canBlock = distribution(randomNumberGenerator);
+	double randomValue = (double)rand() / RAND_MAX;
+	bool canBlock = randomValue < blockingProbability;
 
 	return canBlock;
 }

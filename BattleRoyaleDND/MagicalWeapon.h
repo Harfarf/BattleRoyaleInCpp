@@ -3,10 +3,8 @@
 
 class MagicalWeapon: public Weapon
 {
-	private:
-		void MagicalAttack();
-
 	public:
 		using Weapon::Weapon;
+		void MagicalAttack();
 };
 

@@ -154,6 +154,7 @@
     <ClCompile Include="Tiefling.cpp" />
     <ClCompile Include="Wand.cpp" />
     <ClCompile Include="Weapon.cpp" />
+    <ClCompile Include="WeaponManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Axe.h" />
@@ -170,6 +171,7 @@
     <ClInclude Include="Tiefling.h" />
     <ClInclude Include="Wand.h" />
     <ClInclude Include="Weapon.h" />
+    <ClInclude Include="WeaponManager.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

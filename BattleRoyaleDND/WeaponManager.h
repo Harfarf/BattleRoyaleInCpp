@@ -4,6 +4,6 @@
 class WeaponManager
 {
 	public:
-		Weapon GetRandomWeapon();
+		Weapon* GetRandomWeapon();
 };
 

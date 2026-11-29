@@ -6,15 +6,13 @@ PhysicalWeapon::PhysicalWeapon(float damage, float durability, float blockingPro
 };
 PhysicalWeapon::~PhysicalWeapon() {};
 
-bool PhysicalWeapon::CanBlockAttack() 
+bool PhysicalWeapon::CanBlockAttack(float blockingProbability)
 {
+	static random_device randomSeedGenerator;
+	static mt19937 randomNumberGenerator(randomSeedGenerator());
 
-	static random_device rd;
+	bernoulli_distribution distribution(blockingProbability);
+	bool canBlock = distribution(randomNumberGenerator);
 
-	static mt19937 gen(rd());
-
-	bernoulli_distribution distribution();
-
-	return false;
-
+	return canBlock;
 };

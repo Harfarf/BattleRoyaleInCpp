@@ -13,6 +13,6 @@ class PhysicalWeapon : public Weapon
 	public:
 		PhysicalWeapon(float damage, float durability, float blockingProbability);
 		~PhysicalWeapon();
-		bool CanBlockAttack();
+		bool CanBlockAttack(float blockingProbability);
 };
 

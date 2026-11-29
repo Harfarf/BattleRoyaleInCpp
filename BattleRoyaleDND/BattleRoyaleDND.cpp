@@ -1,8 +1,6 @@
 #include <iostream>
 #include "GameManager.h"
 
-#include "WeaponManager.h"
-
 int main()
 {
 	//---- Initialize Seed for Random Number Generation

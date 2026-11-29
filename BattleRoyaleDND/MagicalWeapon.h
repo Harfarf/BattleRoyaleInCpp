@@ -7,7 +7,6 @@ class MagicalWeapon: public Weapon
 		void MagicalAttack();
 
 	public:
-		MagicalWeapon(float damage, float durability);
-		~MagicalWeapon();
+		using Weapon::Weapon;
 };
 

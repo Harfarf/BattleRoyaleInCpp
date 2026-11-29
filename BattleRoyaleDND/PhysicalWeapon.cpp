@@ -4,7 +4,6 @@ PhysicalWeapon::PhysicalWeapon(float damage, float durability, float blockingPro
 	: Weapon(damage, durability)
 	, blockingProbability(blockingProbability)
 {}
-PhysicalWeapon::~PhysicalWeapon() {}
 
 
 bool PhysicalWeapon::CanBlockAttack()

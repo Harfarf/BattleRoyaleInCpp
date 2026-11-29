@@ -1,6 +1,6 @@
 #include "MagicalWeapon.h"
 
-MagicalWeapon::MagicalWeapon(float damage, float durability)
-	: Weapon(damage, durability)
-{}
-MagicalWeapon::~MagicalWeapon() {}
+void MagicalWeapon::MagicalAttack()
+{
+	// Implementation of magical attack logic
+}

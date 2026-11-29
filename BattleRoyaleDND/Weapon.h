@@ -11,7 +11,7 @@ class Weapon
 		float durability;
 
 		Weapon(float damage, float durability);
-		~Weapon();
+		virtual ~Weapon() = default;
 		float GetDamage();
 };
 

@@ -2,7 +2,7 @@
 
 void Tiefling::Attack(Character* target)
 {
-	(*target).ModifyHealth(-10);
+	(*target).ModifyHealth(-GetStrength());
 }
 
 void Tiefling::Die()

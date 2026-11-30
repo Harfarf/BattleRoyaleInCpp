@@ -58,6 +58,18 @@ float Character::GetMana()
 {
 	return mana;
 }
+float Character::GetStrength()
+{
+	return strength;
+}
+float Character::GetSpeed()
+{
+	return speed;
+}
+float Character::GetDefense()
+{
+	return defense;
+}
 CharacterType Character::GetCharacterType()
 {
 	return characterType;

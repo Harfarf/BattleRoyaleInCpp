@@ -54,6 +54,10 @@ void Character::AssignWeapon(Weapon* weapon)
 
 
 
+int Character::GetHealth()
+{
+	return health;
+}
 float Character::GetMana()
 {
 	return mana;

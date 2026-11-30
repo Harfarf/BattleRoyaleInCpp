@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdlib>
 class Weapon;
 
 enum class CharacterType
@@ -35,6 +36,7 @@ class Character
 		void ModifySpeed(float amount);
 		void ModifyDefense(float amount);
 		void AssignWeapon(Weapon* weapon);
+		int GetHealth();
 		float GetMana();
 		float GetStrength();
 		float GetSpeed();

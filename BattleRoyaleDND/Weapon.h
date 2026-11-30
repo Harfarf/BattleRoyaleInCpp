@@ -1,5 +1,6 @@
 #pragma once
 #include "Character.h"
+#include <cstdlib>
 using namespace std;
 
 enum class WeaponType

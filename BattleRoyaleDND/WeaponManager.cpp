@@ -5,14 +5,6 @@
 #include "Wand.h"
 #include "Staff.h"
 
-enum class WeaponType
-{
-    Sword = 0,
-    Axe = 1,
-    Wand = 2,
-    Staff = 3
-};
-
 Weapon* WeaponManager::GetRandomWeapon()
 {
     WeaponType randomWeapon = WeaponType(rand() % 4);
@@ -44,4 +36,11 @@ void WeaponManager::ReduceWeaponDurability(Weapon* weapon, float amount)
         delete weapon;
         weapon = nullptr;
     }
+}
+
+void WeaponManager::TriggerSpecialAttack(Weapon* weapon, Character* target)
+{
+	if (weapon == nullptr || target == nullptr) return;
+
+	(*weapon).SpecialAttack(target);
 }

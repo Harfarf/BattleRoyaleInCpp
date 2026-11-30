@@ -4,3 +4,8 @@ void Wand::SkipTurn()
 {
 	
 }
+
+void Wand::SpecialAttack(Character* target)
+{
+	SkipTurn();
+}

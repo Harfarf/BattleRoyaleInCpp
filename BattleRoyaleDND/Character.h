@@ -1,4 +1,7 @@
 #pragma once
+class Weapon;
+
+
 class Character
 {
 	private:
@@ -7,14 +10,14 @@ class Character
 		int health;
 		float speed;
 		float defense;
-		Weapon currentWeapon;
+		Weapon* currentWeapon;
 
 	public:
-		Character(float str, float man, int hp, float spd, float def, Weapon weapon);
+		Character(float str, float man, int hp, float spd, float def, Weapon* weapon);
 		virtual ~Character() = default;
 
-		float ModifySpeed(float amount);
-		float ModifyDefense(float amount);
-		int ModifyHealth(int amount);
+		void ModifySpeed(float amount);
+		void ModifyDefense(float amount);
+		void ModifyHealth(int amount);
 };
 

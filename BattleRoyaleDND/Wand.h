@@ -3,8 +3,14 @@
 
 class Wand : public MagicalWeapon
 {
+    private:
+        void SkipTurn();
+
+    protected:
+        WeaponType weaponType = WeaponType::Wand;
+
     public:
         using MagicalWeapon::MagicalWeapon;
-        void SkipTurn();
+        void SpecialAttack(Character* target) override;
 };
 

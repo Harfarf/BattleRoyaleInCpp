@@ -3,8 +3,14 @@
 
 class Axe : public PhysicalWeapon
 {
+    private:
+        void ReduceDefense(Character* character);
+
+    protected:
+        WeaponType weaponType = WeaponType::Axe;
+
     public:
         using PhysicalWeapon::PhysicalWeapon;
-        void ReduceDefense(Character* character);
+        void SpecialAttack(Character* target) override;
 };
 

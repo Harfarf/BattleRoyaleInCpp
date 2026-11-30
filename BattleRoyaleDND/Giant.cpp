@@ -1,11 +1,11 @@
 #include "Giant.h"
 
-void Character::Attack(Character* target)
+void Giant::Attack(Character* target)
 {
 	(*target).ModifyHealth(-10);
 }
 
-void Character::Die()
+void Giant::Die()
 {
 
 }

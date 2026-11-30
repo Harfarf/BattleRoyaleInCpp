@@ -1,11 +1,11 @@
 #include "Goblin.h"
 
-void Character::Attack(Character* target)
+void Goblin::Attack(Character* target)
 {
 	(*target).ModifyHealth(-10);
 }
 
-void Character::Die()
+void Goblin::Die()
 {
 
 }

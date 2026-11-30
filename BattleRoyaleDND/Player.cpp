@@ -1,11 +1,11 @@
 #include "Player.h"
 
-void Character::Attack(Character* target)
+void Player::Attack(Character* target)
 {
 	//TODO: define what is exactly attack
 }
 
-void Character::Die()
+void Player::Die()
 {
 
 }

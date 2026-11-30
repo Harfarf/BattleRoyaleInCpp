@@ -1,11 +1,11 @@
 #include "Tiefling.h"
 
-void Character::Attack(Character* target)
+void Tiefling::Attack(Character* target)
 {
 	(*target).ModifyHealth(-10);
 }
 
-void Character::Die()
+void Tiefling::Die()
 {
 
 }

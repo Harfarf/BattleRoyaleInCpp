@@ -14,6 +14,10 @@ void Character::ModifyDefense(float amount)
 {
 	defense += amount;
 }
+void Character::ModifyStrength(float amount)
+{
+	strength += amount;
+}
 void Character::ModifyMana(float amount)
 {
 	mana += amount;
@@ -29,6 +33,10 @@ void Character::ModifyHealth(int amount)
 	{
 		health = 0;
 	}
+}
+void Character::AssignWeapon(Weapon* weapon)
+{
+	currentWeapon = weapon;
 }
 
 

@@ -29,10 +29,12 @@ class Character
 		virtual ~Character() = default;
 
 		CharacterType GetCharacterType();
+		void ModifyHealth(int amount);
+		void ModifyStrength(float amount);
+		void ModifyMana(float amount);
 		void ModifySpeed(float amount);
 		void ModifyDefense(float amount);
-		void ModifyHealth(int amount);
-		void ModifyMana(float amount);
+		void AssignWeapon(Weapon* weapon);
 		float GetMana();
 		virtual void Attack(Character* target);
 		virtual void Die();

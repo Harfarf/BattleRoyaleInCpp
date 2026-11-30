@@ -5,6 +5,6 @@ class Sword : public PhysicalWeapon
 {
     public:
         using PhysicalWeapon::PhysicalWeapon;
-        void ReduceSpeed();
+        void ReduceSpeed(Character* character);
 };
 

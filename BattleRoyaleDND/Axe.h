@@ -5,6 +5,6 @@ class Axe : public PhysicalWeapon
 {
     public:
         using PhysicalWeapon::PhysicalWeapon;
-        void ReduceDefense();
+        void ReduceDefense(Character* character);
 };
 

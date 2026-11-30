@@ -1,6 +1,6 @@
 #include "Axe.h"
 
-void Axe::ReduceDefense()
+void Axe::ReduceDefense(Character* character)
 {
-	
+	(*character).ModifyDefense(GetDamage());
 }

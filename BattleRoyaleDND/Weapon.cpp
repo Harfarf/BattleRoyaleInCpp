@@ -6,5 +6,17 @@ Weapon::Weapon(float damage, float durability)
 
 
 float Weapon::GetDamage() {
-	return this->damage;
+	if (durability <= 0.0f) {
+		return 0.0f;
+	}
+	return damage;
+}
+
+void Weapon::ReduceDurability(float amount) {
+    durability -= amount;
+
+    if (durability <= 0.0f)
+    {
+		durability = 0.0f;
+    }
 }

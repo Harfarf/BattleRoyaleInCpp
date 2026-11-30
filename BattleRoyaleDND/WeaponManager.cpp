@@ -32,3 +32,16 @@ Weapon* WeaponManager::GetRandomWeapon()
 			return new Staff(18.0f, 110.0f);
     }
 }
+
+void WeaponManager::ReduceWeaponDurability(Weapon* weapon, float amount)
+{
+    if (weapon == nullptr) return;
+
+    (*weapon).ReduceDurability(amount);
+
+    if ((*weapon).durability <= 0.0f)
+    {
+        delete weapon;
+        weapon = nullptr;
+    }
+}

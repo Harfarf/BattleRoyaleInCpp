@@ -1,0 +1,47 @@
+#include "WeaponManager.h"
+
+#include "Sword.h"
+#include "Axe.h"
+#include "Wand.h"
+#include "Staff.h"
+
+enum class WeaponType
+{
+    Sword = 0,
+    Axe = 1,
+    Wand = 2,
+    Staff = 3
+};
+
+Weapon* WeaponManager::GetRandomWeapon()
+{
+    WeaponType randomWeapon = WeaponType(rand() % 4);
+
+    switch (randomWeapon)
+    {
+        case WeaponType::Sword:
+            return new Sword(15.0f, 100.0f, 0.5f);
+
+        case WeaponType::Axe:
+			return new Axe(20.0f, 120.0f, 0.3f);
+
+        case WeaponType::Wand:
+			return new Wand(12.0f, 80.0f);
+
+        case WeaponType::Staff:
+			return new Staff(18.0f, 110.0f);
+    }
+}
+
+void WeaponManager::ReduceWeaponDurability(Weapon* weapon, float amount)
+{
+    if (weapon == nullptr) return;
+
+    (*weapon).ReduceDurability(amount);
+
+    if ((*weapon).durability <= 0.0f)
+    {
+        delete weapon;
+        weapon = nullptr;
+    }
+}

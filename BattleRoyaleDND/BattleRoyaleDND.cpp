@@ -1,14 +1,14 @@
 #include <iostream>
-#include "Weapon.h"
-#include "PhysicalWeapon.h"
+#include "GameManager.h"
 
 int main()
 {
-    std::cout << "Hello World!\n";
-    PhysicalWeapon test = PhysicalWeapon(6, 3);
+	//---- Initialize Seed for Random Number Generation
+	srand(static_cast<unsigned int>(time(nullptr)));
 
-    test.CanBlockAttack();
+	//---- Start Game Loop
+	GameManager gameManager;
+	gameManager.StartGame();
 
     return 0;
 }
-

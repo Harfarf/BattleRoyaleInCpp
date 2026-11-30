@@ -1,20 +1,15 @@
 #include "PhysicalWeapon.h"
 
-PhysicalWeapon::PhysicalWeapon(float damage, float durability, float blockingProbability): Weapon(damage, durability)
+PhysicalWeapon::PhysicalWeapon(float damage, float durability, float blockingProbability)
+	: Weapon(damage, durability)
+	, blockingProbability(blockingProbability)
+{}
+
+
+bool PhysicalWeapon::CanBlockAttack()
 {
-	this->blockingProbability = blockingProbability;
-};
-PhysicalWeapon::~PhysicalWeapon() {};
+	double randomValue = (double)rand() / RAND_MAX;
+	bool canBlock = randomValue < blockingProbability;
 
-bool PhysicalWeapon::CanBlockAttack() 
-{
-
-	static random_device rd;
-
-	static mt19937 gen(rd());
-
-	bernoulli_distribution distribution();
-
-	return false;
-
-};
+	return canBlock;
+}

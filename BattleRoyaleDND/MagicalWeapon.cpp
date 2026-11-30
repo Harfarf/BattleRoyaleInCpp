@@ -1,6 +1,10 @@
 #include "MagicalWeapon.h"
 
-void MagicalWeapon::MagicalAttack()
+void MagicalWeapon::MagicalAttack(Character* character)
 {
-	// Implementation of magical attack logic
+	if ((*character).GetMana() > 0)
+	{
+		(*character).ModifyMana(-10.0f);
+		(*character).ModifyHealth(-20);
+	}
 }

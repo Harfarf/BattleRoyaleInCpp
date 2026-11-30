@@ -29,7 +29,8 @@ class Weapon
 
 		Weapon(float damage, float durability);
 		virtual ~Weapon() = default;
+
 		WeaponType GetWeaponType();
-		virtual void SpecialAttack(Character* target);
+		virtual void SpecialAttack(Character* target) = 0;
 };
 

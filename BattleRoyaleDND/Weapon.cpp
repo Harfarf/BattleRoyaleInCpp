@@ -24,5 +24,3 @@ void Weapon::ReduceDurability(float amount) {
 WeaponType Weapon::GetWeaponType() {
 	return weaponType;
 }
-
-void Weapon::SpecialAttack(Character* target) {}

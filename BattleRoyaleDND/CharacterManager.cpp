@@ -1,5 +1,6 @@
 #include "CharacterManager.h"
 
+#include "WeaponManager.h"
 #include "Dwarf.h"
 #include "Giant.h"
 #include "Goblin.h"
@@ -23,23 +24,21 @@ void CharacterManager::ModifyCharacterHealth(Character*& character, int amount)
 
 Character* CharacterManager::GetRandomEnemy()
 {
-    CharacterType randomWeapon = CharacterType(rand() % 4);
+    CharacterType randomEnemy = CharacterType(rand() % 4);
+    WeaponManager weaponManager;
 
-    switch (randomWeapon)
+    switch (randomEnemy)
     {
         case CharacterType::Dwarf:
-		    return new Dwarf(10.0f, 5.0f, 100, 1.0f, 5.0f, nullptr);
+		    return new Dwarf(10.0f, 5.0f, 100, 1.0f, 5.0f, weaponManager.GetRandomWeapon()); //TODO: Adjust proper values randomized¿?
 
         case CharacterType::Giant:
-		    return new Giant(20.0f, 10.0f, 150, 0.5f, 10.0f, nullptr);
+		    return new Giant(20.0f, 10.0f, 150, 0.5f, 10.0f, weaponManager.GetRandomWeapon());
 
         case CharacterType::Goblin:
-            return new Goblin(20.0f, 10.0f, 150, 0.5f, 10.0f, nullptr);
+            return new Goblin(20.0f, 10.0f, 150, 0.5f, 10.0f, weaponManager.GetRandomWeapon());
 
         case CharacterType::Tiefling:
-            return new Tiefling(20.0f, 10.0f, 150, 0.5f, 10.0f, nullptr);
-
-		default:
-			return new Dwarf(10.0f, 5.0f, 100, 1.0f, 5.0f, nullptr);
+            return new Tiefling(20.0f, 10.0f, 150, 0.5f, 10.0f, weaponManager.GetRandomWeapon());
     }
 }

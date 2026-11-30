@@ -1,4 +1,6 @@
 #include "Character.h"
+#include "Weapon.h"
+#include "PhysicalWeapon.h"
 
 
 Character::Character(float str, float man, int hp, float spd, float def, Weapon* weapon)
@@ -28,11 +30,22 @@ void Character::ModifyMana(float amount)
 }
 void Character::ModifyHealth(int amount)
 {
-	health += amount;
-	if (health < 0)
-	{
-		health = 0;
-	}
+    if (amount < 0 && currentWeapon != nullptr)
+    {
+        PhysicalWeapon* physicalWeapon = dynamic_cast<PhysicalWeapon*>(currentWeapon);
+
+        if (physicalWeapon != nullptr && (*physicalWeapon).CanBlockAttack())
+        {
+            return; // Attack blocked
+        }
+    }
+
+    health += amount;
+
+    if (health < 0)
+    {
+        health = 0;
+    }
 }
 void Character::AssignWeapon(Weapon* weapon)
 {

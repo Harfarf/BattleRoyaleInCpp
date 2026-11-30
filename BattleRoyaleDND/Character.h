@@ -36,7 +36,7 @@ class Character
 		void ModifyDefense(float amount);
 		void AssignWeapon(Weapon* weapon);
 		float GetMana();
-		virtual void Attack(Character* target);
-		virtual void Die();
+		virtual void Attack(Character* target) = 0;
+		virtual void Die() = 0;
 };
 

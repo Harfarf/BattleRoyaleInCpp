@@ -49,15 +49,3 @@ CharacterType Character::GetCharacterType()
 {
 	return characterType;
 }
-
-
-
-void Character::Attack(Character* target)
-{
-	//(*target).ModifyHealth(-20);
-}
-
-void Character::Die()
-{
-	
-}

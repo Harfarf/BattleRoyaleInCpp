@@ -44,3 +44,14 @@ void WeaponManager::TriggerSpecialAttack(Weapon* weapon, Character* target)
 
 	(*weapon).SpecialAttack(target);
 }
+
+void WeaponManager::TriggerMagicalAttack(Weapon* weapon, Character* target)
+{
+	if (weapon == nullptr || target == nullptr) return;
+
+    MagicalWeapon* magicalWeapon = dynamic_cast<MagicalWeapon*>(weapon);
+
+    if (magicalWeapon == nullptr) return; // Not a magical weapon
+
+    (*magicalWeapon).MagicalAttack(target);
+}

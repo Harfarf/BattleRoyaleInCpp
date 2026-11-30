@@ -7,4 +7,3 @@ class MagicalWeapon: public Weapon
 		using Weapon::Weapon;
 		void MagicalAttack(Character* target);
 };
-

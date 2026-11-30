@@ -1,6 +1,6 @@
 #include "Staff.h"
 
-void Staff::Heal()
+void Staff::Heal(Character* character)
 {
-	
+	(*character).ModifyHealth(GetDamage());
 }

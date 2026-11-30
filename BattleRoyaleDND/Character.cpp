@@ -10,12 +10,18 @@ void Character::ModifySpeed(float amount)
 {
 	speed += amount;
 }
-
 void Character::ModifyDefense(float amount)
 {
 	defense += amount;
 }
-
+void Character::ModifyMana(float amount)
+{
+	mana += amount;
+	if (mana < 0)
+	{
+		mana = 0;
+	}
+}
 void Character::ModifyHealth(int amount)
 {
 	health += amount;
@@ -23,4 +29,27 @@ void Character::ModifyHealth(int amount)
 	{
 		health = 0;
 	}
+}
+
+
+
+float Character::GetMana()
+{
+	return mana;
+}
+CharacterType Character::GetCharacterType()
+{
+	return characterType;
+}
+
+
+
+void Character::Attack(Character* target)
+{
+	//(*target).ModifyHealth(-20);
+}
+
+void Character::Die()
+{
+	
 }

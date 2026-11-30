@@ -6,6 +6,7 @@ class Player : public Character
 		CharacterType characterType = CharacterType::Player;
 
 	public:
+		using Character::Character;
 		void Attack(Character* target) override;
 		void Die() override;
 };

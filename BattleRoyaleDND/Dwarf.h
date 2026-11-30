@@ -6,6 +6,7 @@ class Dwarf : public Character
 		CharacterType characterType = CharacterType::Dwarf;
 
 	public:
+		using Character::Character;
 		void Attack(Character* target) override;
 		void Die() override;
 };

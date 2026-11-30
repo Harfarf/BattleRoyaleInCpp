@@ -25,7 +25,7 @@ Weapon* WeaponManager::GetRandomWeapon()
     }
 }
 
-void WeaponManager::ReduceWeaponDurability(Weapon* weapon, float amount)
+void WeaponManager::ReduceWeaponDurability(Weapon*& weapon, float amount)
 {
     if (weapon == nullptr) return;
 

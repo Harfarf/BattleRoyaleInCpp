@@ -5,6 +5,5 @@ class MagicalWeapon: public Weapon
 {
 	public:
 		using Weapon::Weapon;
-		void MagicalAttack();
+		void MagicalAttack(Character* target);
 };
-

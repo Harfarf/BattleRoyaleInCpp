@@ -2,5 +2,10 @@
 
 void Sword::ReduceSpeed(Character* character)
 {
-	(*character).ModifySpeed(GetDamage());
+	(*character).ModifySpeed(-10); //TODO: Adjust final value
+}
+
+void Sword::SpecialAttack(Character* target)
+{
+	ReduceSpeed(target);
 }

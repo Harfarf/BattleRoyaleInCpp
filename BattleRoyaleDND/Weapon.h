@@ -1,6 +1,15 @@
 #pragma once
 #include "Character.h"
+#include <cstdlib>
 using namespace std;
+
+enum class WeaponType
+{
+	Sword = 0,
+	Axe = 1,
+	Wand = 2,
+	Staff = 3
+};
 
 class Weapon
 {
@@ -12,6 +21,8 @@ class Weapon
 		void ReduceDurability(float amount);
 
 	protected:
+		WeaponType weaponType;
+
 		float GetDamage();
 
 	public:
@@ -19,5 +30,8 @@ class Weapon
 
 		Weapon(float damage, float durability);
 		virtual ~Weapon() = default;
+
+		WeaponType GetWeaponType();
+		virtual void SpecialAttack(Character* target) = 0;
 };
 

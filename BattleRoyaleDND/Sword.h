@@ -3,8 +3,14 @@
 
 class Sword : public PhysicalWeapon
 {
+    private:
+        void ReduceSpeed(Character* character);
+
+    protected:
+        WeaponType weaponType = WeaponType::Sword;
+
     public:
         using PhysicalWeapon::PhysicalWeapon;
-        void ReduceSpeed(Character* character);
+        void SpecialAttack(Character* target) override;
 };
 

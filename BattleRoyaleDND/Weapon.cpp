@@ -20,3 +20,7 @@ void Weapon::ReduceDurability(float amount) {
 		durability = 0.0f;
     }
 }
+
+WeaponType Weapon::GetWeaponType() {
+	return weaponType;
+}

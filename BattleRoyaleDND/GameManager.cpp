@@ -1,6 +1,286 @@
 #include "GameManager.h"
 
+using namespace std;
+
+GameManager* GameManager::instance = nullptr;
+
+GameManager* GameManager::getInstance() 
+{
+	if(instance == nullptr)
+	{
+		instance = new GameManager();
+	}
+
+	return instance;
+
+}
+
 void GameManager::StartGame()
 {
+	interface.ShowMessage(
+		"###### WELCOME TO D&D BATTLE ROYALE ######\n"
+	);
+	ConfigureGame();
+	ConfigurePlayer();
+	ConfigureWorld();
+
+	while (endGame != true)
+	{
+		NextDay();
+	}
+
+	EndGame();
+}
+
+void GameManager::ConfigureGame()
+{
+	// Configure number of enemies
+	// Configure if you want Random Events or not and the %
+
+	interface.ShowMessage(
+		"Let's configure the game\n"
+	);
+
+	//Limitacion gestionarla en la interfaz grafica
+	numberOfEnemies = interface.AskInt(
+		"Please, select the number of enemies\n",
+		1,
+		99
+	);
+
+	wantRandomEvents = interface.AskBool(
+		"Do you want random events to occur during the game?\n"
+	);
+
+	if (wantRandomEvents)
+	{
+		probabilityOfRandomEvents = interface.AskInt(
+			"Whith what probability?\n",
+			1,
+			100
+		);
+	}
+		
+}
+
+void GameManager::ConfigurePlayer()
+{
+	interface.ShowMessage(
+		"Let's configure your character\n"
+	);
 	
+	//Manejar puntos de jugador e ir asignando al player las stats que queremos
+
+	player = new Player(20.0f, 10.0f, 150, 0.5f, 10.0f, WeaponManager::getInstance()->GetRandomWeapon());
+
+	// Configure player stats
+	playerName = interface.AskString(
+		"What's gonna be your name?\n"
+	);
+}
+
+void GameManager::ConfigureWorld()
+{
+	// Enemy and Weapon Factory
+	for(int i=0; i<numberOfEnemies;i++)
+	{
+		Character* randomEnemy = CharacterManager::getInstance()->GetRandomEnemy();
+		enemyPool.push_back(randomEnemy);
+	}
+}
+
+void GameManager::NextDay()
+{
+	OnSunrise();
+	do {
+		StartBattle();
+		battleEnded = EndBattle();
+	} while (battleEnded != true);
+	
+	OnDayFinished();
+
+}
+
+void GameManager::OnSunrise()
+{
+	// Increase Daly counter
+	// Check if a random event could happen
+
+	day++;
+
+	if (wantRandomEvents)
+	{
+		float probability = rand() % 100;
+		if (probability < probabilityOfRandomEvents)
+		{
+			ConfigureRandomEvent();
+		}
+	}
+}
+
+void GameManager::ConfigureRandomEvent()
+{
+	// Randomly Choose one event that will modify the battle
+}
+
+void GameManager::StartBattle()
+{
+	// Reset turn counter
+	turn = 0;
+	int numberOfContendants = (rand() % 3) + 1;
+	//Sacar de la lista a los enemigos que estaran en combate
+	//Append del player en la lista de Contendants, revisar creacion del player
+
+	if (numberOfContendants > enemyPool.size())
+	{
+		numberOfContendants = enemyPool.size();
+	}
+	
+	list<Character*> listOfContendants;
+	list<Character*>::iterator range = next(enemyPool.begin(), numberOfContendants);
+
+	listOfContendants.splice(listOfContendants.end(), enemyPool, enemyPool.begin(), range);
+	listOfContendants.push_back(player);
+
+	interface.ShowMessage(to_string(numberOfContendants) + " are approaching you, let's let the battle begin!\n");
+	
+	while ((*player).GetHealth() > 0 && listOfContendants.size() > 1)
+	{
+		turn++;
+
+		listOfContendants.sort([](Character* a,  Character* b) {
+			return a->GetSpeed() > b->GetSpeed();
+			});
+
+		for (Character* attacker : listOfContendants)
+		{
+			if (attacker->GetHealth() <= 0) continue;
+			if (player->GetHealth() <= 0) 
+			{
+				endGame = true;
+				break;
+			} 
+
+			if (attacker->GetCharacterType() == CharacterType::Player)
+			{
+				bool playerTurnFinished = false;
+
+				while (!playerTurnFinished)
+				{
+					int choice = interface.ShowMenu(
+						"Your Turn! Battle Menu:",
+						{ "Attack", "Check Stats" }
+					);
+
+					switch (static_cast<BattleAction>(choice))
+					{
+					case BattleAction::Attack:
+						//select target
+						int choice = interface.ShowMenu(
+							"Select Your Target:",
+							{ 
+						);
+						player->Attack();
+						playerTurnFinished = true;
+						break;
+
+					case BattleAction::CheckPlayerStats:
+						interface.DisplayCharacterStats(player);
+						break;
+
+					case BattleAction::CheckBattleStats:
+						interface.DisplayBattleStatus(listOfContendants, turn);
+						break;
+					}
+				}
+			}
+			else 
+			{
+				//Decidir aleatoriamente a quien ataca cada enemigo o que accion va a tomar
+				Character* target = nullptr;
+
+				do
+				{
+					int targetIndex = rand() % listOfContendants.size();
+					target = *next(listOfContendants.begin(), targetIndex);
+
+				} while (target == attacker || target->GetHealth() <= 0);
+
+				attacker->Attack(target);
+			}
+
+		}
+		listOfContendants.remove_if([this](Character* c) {
+			if (c->GetHealth() <= 0)
+			{
+				if (c != player)
+				{
+					delete c;
+				}
+				return true;
+			}
+			return false;
+			});
+	}
+}
+
+bool GameManager::EndBattle()
+{
+	//Do you want to hide or seach for more battle? CIN
+
+	endBattleDecision = interface.AskBool(
+		"Do you rather hide and heal until tomorrow? Or go for another battle to gain strength?\n"
+	);
+
+	if (endBattleDecision)
+	{
+		// Heal
+		player->ModifyHealth(10);
+		return true;
+	}
+	else 
+	{
+		// Boost Player Stats
+		player->ModifyStrength(10.0);
+		return false;
+	}
+
+}
+
+void GameManager::OnDayFinished()
+{
+	// Clear from the pool and print some random deaths among the battlefield reset timers
+
+	if (enemyPool.empty())
+	{
+		endGame = true;
+	}
+	else
+	{
+		int numberOfRandomDeaths = (rand() % 10) + 1;
+
+		if (numberOfRandomDeaths > enemyPool.size())
+		{
+			numberOfRandomDeaths = enemyPool.size();
+		}
+		for (int i = 0; i < numberOfRandomDeaths; i++)
+		{
+			Character* enemyToKill = *enemyPool.begin();
+			string className = typeid(*enemyToKill).name();
+			interface.ShowMessage("This " + className + " haven't survived the day\n");
+			enemyPool.remove(enemyToKill);
+			delete enemyToKill;
+		}
+	}
+
+}
+
+void GameManager::EndGame()
+{
+	// No more enemies
+
+	// The Player Died
+
+	// Show Stats either way
+
 }

@@ -5,6 +5,19 @@
 #include "Wand.h"
 #include "Staff.h"
 
+WeaponManager* WeaponManager::instance = nullptr;
+
+WeaponManager* WeaponManager::getInstance()
+{
+    if (instance == nullptr)
+    {
+        instance = new WeaponManager();
+    }
+
+    return instance;
+
+}
+
 Weapon* WeaponManager::GetRandomWeapon()
 {
     WeaponType randomWeapon = WeaponType(rand() % 4);

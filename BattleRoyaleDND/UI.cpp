@@ -2,7 +2,7 @@
 
 using namespace std;
 
-int ShowMenu(string title, vector<string> options)
+int UI::ShowMenu(string title, vector<string> options)
 {
     ShowMessage("\n" + title + "\n");
 
@@ -16,12 +16,12 @@ int ShowMenu(string title, vector<string> options)
     return choice - 1;
 }
 
-void ShowMessage(string text)
+void UI::ShowMessage(string text)
 {
     cout << text;
 }
 
-void DisplayCharacterStats(Character* character)
+void UI::DisplayCharacterStats(Character* character)
 {
     ShowMessage("\n--- CHARACTER STATS ---\n");
 
@@ -33,7 +33,7 @@ void DisplayCharacterStats(Character* character)
     ShowMessage("-----------------------\n");
 }
 
-void DisplayBattleStatus(list<Character*> contendants, int turn)
+void UI::DisplayBattleStatus(list<Character*> contendants, int turn)
 {
     ShowMessage("\n=== TURN " + to_string(turn) + " STATUS ===\n");
     for (Character* c : contendants)
@@ -47,7 +47,7 @@ void DisplayBattleStatus(list<Character*> contendants, int turn)
     ShowMessage("=====================\n");
 }
 
-int AskInt(string reason, int min, int max)
+int UI::AskInt(string reason, int min, int max)
 {
     int value;
     while (true)
@@ -64,7 +64,7 @@ int AskInt(string reason, int min, int max)
     }
 }
 
-bool AskBool(string reason)
+bool UI::AskBool(string reason)
 {
     while (true)
     {
@@ -85,7 +85,7 @@ bool AskBool(string reason)
     }
 }
 
-string AskString(string reason)
+string UI::AskString(string reason)
 {
     string input;
     while (true)

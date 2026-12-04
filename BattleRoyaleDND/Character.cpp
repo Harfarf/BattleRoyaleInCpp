@@ -74,6 +74,10 @@ float Character::GetDefense()
 {
 	return defense;
 }
+Weapon* Character::GetCurrentWeapon()
+{
+	return currentWeapon;
+}
 CharacterType Character::GetCharacterType()
 {
 	return characterType;

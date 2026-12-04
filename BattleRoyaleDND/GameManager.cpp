@@ -142,10 +142,12 @@ void GameManager::StartBattle()
 	listOfContendants.splice(listOfContendants.end(), enemyPool, enemyPool.begin(), range);
 	listOfContendants.push_back(player);
 
-	interface.ShowMessage(to_string(numberOfContendants) + " are approaching you, let's let the battle begin!\n");
+	interface.ShowMessage(to_string(numberOfContendants) + " enemies are approaching you, let's let the battle begin!\n");
 	
 	while ((*player).GetHealth() > 0 && listOfContendants.size() > 1)
 	{
+		//skipear un turno de un enemigo
+		//gestionar defensa
 		turn++;
 
 		listOfContendants.sort([](Character* a,  Character* b) {
@@ -161,27 +163,29 @@ void GameManager::StartBattle()
 				break;
 			} 
 
-			if (attacker->GetCharacterType() == CharacterType::Player)
+			if (attacker->GetCharacterType() == CharacterType::Player)// NO ESTÁ ENTRANDO
 			{
+				Character* target = nullptr;
 				bool playerTurnFinished = false;
 
 				while (!playerTurnFinished)
 				{
 					int choice = interface.ShowMenu(
 						"Your Turn! Battle Menu:",
-						{ "Attack", "Check Stats" }
+						{ "Attack", "Special Attack" "Check Your Stats", "Check Battle Stats"}
 					);
 
 					switch (static_cast<BattleAction>(choice))
 					{
 					case BattleAction::Attack:
-						//select target
-						int choice = interface.ShowMenu(
-							"Select Your Target:",
-							{ 
-						);
-						player->Attack();
+						target = SelectPlayerTarget(listOfContendants);
+						player->Attack(target);
 						playerTurnFinished = true;
+						break;
+
+					case BattleAction::SpecialAttack:
+						target = SelectPlayerTarget(listOfContendants);
+						player->GetCurrentWeapon()->SpecialAttack(target);
 						break;
 
 					case BattleAction::CheckPlayerStats:
@@ -205,7 +209,7 @@ void GameManager::StartBattle()
 					target = *next(listOfContendants.begin(), targetIndex);
 
 				} while (target == attacker || target->GetHealth() <= 0);
-
+				//Inprimir Mensaje de ataque
 				attacker->Attack(target);
 			}
 
@@ -226,11 +230,31 @@ void GameManager::StartBattle()
 
 bool GameManager::EndBattle()
 {
+	// Mangar arma? y bajar durabilidad
+	
+	bool swapWeapon;
+	Weapon* fallenWeapon = WeaponManager::getInstance()->GetRandomWeapon();
+	string className = typeid(*fallenWeapon).name();
+	swapWeapon = interface.AskBool(
+		"You've found a " + className + " from the fallen enemies, do you want to swap it?\n"
+	);
+
+	if (swapWeapon)
+	{
+		player->AssignWeapon(fallenWeapon);
+	}
+	else
+	{
+		Weapon* currentWeapon = player->GetCurrentWeapon();
+		WeaponManager::getInstance()->ReduceWeaponDurability(currentWeapon, 1.0);
+	}
+
 	//Do you want to hide or seach for more battle? CIN
 
 	endBattleDecision = interface.AskBool(
 		"Do you rather hide and heal until tomorrow? Or go for another battle to gain strength?\n"
 	);
+
 
 	if (endBattleDecision)
 	{
@@ -283,4 +307,21 @@ void GameManager::EndGame()
 
 	// Show Stats either way
 
+}
+
+Character* GameManager::SelectPlayerTarget(list<Character*> listOfContendants) {
+	vector<Character*> validTargets;
+	vector<string> targetNames;
+
+	for (Character* c : listOfContendants) {
+		if (c != player && c->GetHealth() > 0) {
+			validTargets.push_back(c);
+			string className = typeid(c).name();
+			targetNames.push_back(className + " (HP: " + to_string((int)c->GetHealth()) + ")");
+		}
+	}
+
+	int choice = interface.ShowMenu("Select Your Target:", targetNames);
+
+	return validTargets[choice-1];
 }

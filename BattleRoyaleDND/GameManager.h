@@ -10,8 +10,9 @@
 
 enum class BattleAction {
 	Attack = 0,
-	CheckPlayerStats = 1,
-	CheckBattleStats = 2
+	SpecialAttack = 1,
+	CheckPlayerStats = 2,
+	CheckBattleStats = 3
 };
 
 class GameManager
@@ -42,6 +43,7 @@ class GameManager
 		bool EndBattle();
 		void OnDayFinished();
 		void EndGame();
+		Character* SelectPlayerTarget(std::list<Character*> listOfContendants);
 
 	public:
 		GameManager(const GameManager&) = delete;

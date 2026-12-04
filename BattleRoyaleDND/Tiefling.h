@@ -3,10 +3,10 @@
 class Tiefling: public Character
 {
 	public:
-		Tiefling(float str, float man, int hp, float spd, float def, Weapon* weapon, CharacterType type = CharacterType::Tiefling)
+		Tiefling(float str, float man, int hp, float spd, float def, Weapon* weapon)
 			: Character(str, man, hp, spd, def, weapon)
 		{
-			characterType = type;
+			characterType = CharacterType::Tiefling;
 		}
 		void Attack(Character* target) override;
 		void Die() override;

@@ -3,10 +3,10 @@
 class Dwarf : public Character
 {
 	public:
-		Dwarf(float str, float man, int hp, float spd, float def, Weapon* weapon, CharacterType type = CharacterType::Dwarf)
+		Dwarf(float str, float man, int hp, float spd, float def, Weapon* weapon)
 			: Character(str, man, hp, spd, def, weapon)
 		{
-			characterType = type;
+			characterType = CharacterType::Dwarf;
 		}
 		void Attack(Character* target) override;
 		void Die() override;

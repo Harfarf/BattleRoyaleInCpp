@@ -3,10 +3,10 @@
 class Goblin : public Character
 {
 	public:
-		Goblin(float str, float man, int hp, float spd, float def, Weapon* weapon, CharacterType type = CharacterType::Goblin)
+		Goblin(float str, float man, int hp, float spd, float def, Weapon* weapon)
 			: Character(str, man, hp, spd, def, weapon)
 		{
-			characterType = type;
+			characterType = CharacterType::Goblin;
 		}
 		void Attack(Character* target) override;
 		void Die() override;

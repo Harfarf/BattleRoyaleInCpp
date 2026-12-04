@@ -6,7 +6,11 @@ class Player : public Character
 		CharacterType characterType = CharacterType::Player;
 
 	public:
-		using Character::Character;
+		Player(float str, float man, int hp, float spd, float def, Weapon* weapon)
+			: Character(str, man, hp, spd, def, weapon)
+		{
+			characterType = CharacterType::Player;
+		}
 		void Attack(Character* target) override;
 		void Die() override;
 };

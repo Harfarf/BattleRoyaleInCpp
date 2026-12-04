@@ -6,7 +6,11 @@ class Tiefling: public Character
 		CharacterType characterType = CharacterType::Tiefling;
 
 	public:
-		using Character::Character;
+		Tiefling(float str, float man, int hp, float spd, float def, Weapon* weapon)
+			: Character(str, man, hp, spd, def, weapon)
+		{
+			characterType = CharacterType::Tiefling;
+		}
 		void Attack(Character* target) override;
 		void Die() override;
 };

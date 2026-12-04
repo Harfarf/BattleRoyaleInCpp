@@ -3,10 +3,10 @@
 class Player : public Character
 {
 	public:
-		Player(float str, float man, int hp, float spd, float def, Weapon* weapon, CharacterType type = CharacterType::Player)
+		Player(float str, float man, int hp, float spd, float def, Weapon* weapon)
 			: Character(str, man, hp, spd, def, weapon)
 		{
-			characterType = type;
+			characterType = CharacterType::Player;
 		}
 		void Attack(Character* target) override;
 		void Die() override;

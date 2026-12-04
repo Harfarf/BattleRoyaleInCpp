@@ -41,6 +41,7 @@ class Character
 		float GetStrength();
 		float GetSpeed();
 		float GetDefense();
+		Weapon* GetCurrentWeapon();
 		virtual void Attack(Character* target) = 0;
 		virtual void Die() = 0;
 };

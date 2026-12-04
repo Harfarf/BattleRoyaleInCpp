@@ -42,3 +42,23 @@ Character* CharacterManager::GetRandomEnemy()
             return new Tiefling(20.0f, 10.0f, 150, 0.5f, 10.0f, weaponManager.GetRandomWeapon());
     }
 }
+
+string CharacterManager::GetCharacterName(Character* character)
+{
+	if (character == nullptr) return "Unknown";
+	switch ((*character).GetCharacterType())
+	{
+	case CharacterType::Dwarf:
+		return "Dwarf";
+	case CharacterType::Giant:
+		return "Giant";
+	case CharacterType::Goblin:
+		return "Goblin";
+	case CharacterType::Tiefling:
+		return "Tiefling";
+	case CharacterType::Player:
+		return "Player";
+	default:
+		return "Unknown";
+	}
+}

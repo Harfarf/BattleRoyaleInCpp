@@ -2,14 +2,11 @@
 #include "Character.h"
 class Dwarf : public Character
 {
-	protected:
-		CharacterType characterType = CharacterType::Dwarf;
-
 	public:
-		Dwarf(float str, float man, int hp, float spd, float def, Weapon* weapon)
+		Dwarf(float str, float man, int hp, float spd, float def, Weapon* weapon, CharacterType type = CharacterType::Dwarf)
 			: Character(str, man, hp, spd, def, weapon)
 		{
-			characterType = CharacterType::Dwarf;
+			characterType = type;
 		}
 		void Attack(Character* target) override;
 		void Die() override;

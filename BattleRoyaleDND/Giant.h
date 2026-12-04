@@ -2,14 +2,11 @@
 #include "Character.h"
 class Giant: public Character
 {
-	protected:
-		CharacterType characterType = CharacterType::Giant;
-
 	public:
-		Giant(float str, float man, int hp, float spd, float def, Weapon* weapon)
+		Giant(float str, float man, int hp, float spd, float def, Weapon* weapon, CharacterType type = CharacterType::Giant)
 			: Character(str, man, hp, spd, def, weapon)
 		{
-			characterType = CharacterType::Giant;
+			characterType = type;
 		}
 		void Attack(Character* target) override;
 		void Die() override;

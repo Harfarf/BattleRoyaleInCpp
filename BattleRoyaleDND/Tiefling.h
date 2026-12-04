@@ -2,14 +2,11 @@
 #include "Character.h"
 class Tiefling: public Character
 {
-	protected:
-		CharacterType characterType = CharacterType::Tiefling;
-
 	public:
-		Tiefling(float str, float man, int hp, float spd, float def, Weapon* weapon)
+		Tiefling(float str, float man, int hp, float spd, float def, Weapon* weapon, CharacterType type = CharacterType::Tiefling)
 			: Character(str, man, hp, spd, def, weapon)
 		{
-			characterType = CharacterType::Tiefling;
+			characterType = type;
 		}
 		void Attack(Character* target) override;
 		void Die() override;

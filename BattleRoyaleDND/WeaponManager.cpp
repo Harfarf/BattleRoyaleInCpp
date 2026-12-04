@@ -59,7 +59,6 @@ bool WeaponManager::TriggerSpecialAttack(Weapon* weapon, Character* target)
 	if (weapon == nullptr || target == nullptr) return false;
 
 	(*weapon).SpecialAttack(target);
-    //devolver bool si no se puede o si si
     return true;
 }
 
@@ -69,10 +68,9 @@ bool WeaponManager::TriggerMagicalAttack(Weapon* weapon, Character* target)
 
     MagicalWeapon* magicalWeapon = dynamic_cast<MagicalWeapon*>(weapon);
 
-    if (magicalWeapon == nullptr) return; // Not a magical weapon
+    if (magicalWeapon == nullptr) return false; // Not a magical weapon
 
     (*magicalWeapon).MagicalAttack(target);
-    //devolver bool si no se puede o si si
 
     return true;
 }

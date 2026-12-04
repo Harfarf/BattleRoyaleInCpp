@@ -3,10 +3,10 @@
 class Giant: public Character
 {
 	public:
-		Giant(float str, float man, int hp, float spd, float def, Weapon* weapon, CharacterType type = CharacterType::Giant)
+		Giant(float str, float man, int hp, float spd, float def, Weapon* weapon )
 			: Character(str, man, hp, spd, def, weapon)
 		{
-			characterType = type;
+			characterType = CharacterType::Giant;
 		}
 		void Attack(Character* target) override;
 		void Die() override;

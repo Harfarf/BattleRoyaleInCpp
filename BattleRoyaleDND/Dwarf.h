@@ -6,7 +6,11 @@ class Dwarf : public Character
 		CharacterType characterType = CharacterType::Dwarf;
 
 	public:
-		using Character::Character;
+		Dwarf(float str, float man, int hp, float spd, float def, Weapon* weapon)
+			: Character(str, man, hp, spd, def, weapon)
+		{
+			characterType = CharacterType::Dwarf;
+		}
 		void Attack(Character* target) override;
 		void Die() override;
 };

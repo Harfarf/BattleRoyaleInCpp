@@ -5,7 +5,20 @@
 #include "Giant.h"
 #include "Goblin.h"
 #include "Tiefling.h"
+#include "Player.h"
 
+CharacterManager* CharacterManager::instance = nullptr;
+
+CharacterManager* CharacterManager::getInstance()
+{
+    if (instance == nullptr)
+    {
+        instance = new CharacterManager();
+    }
+
+    return instance;
+
+}
 
 void CharacterManager::ModifyCharacterHealth(Character*& character, int amount)
 {
@@ -25,21 +38,20 @@ void CharacterManager::ModifyCharacterHealth(Character*& character, int amount)
 Character* CharacterManager::GetRandomEnemy()
 {
     CharacterType randomEnemy = CharacterType(rand() % 4);
-    WeaponManager weaponManager;
 
     switch (randomEnemy)
     {
         case CharacterType::Dwarf:
-		    return new Dwarf(10.0f, 5.0f, 100, 1.0f, 5.0f, weaponManager.GetRandomWeapon()); //TODO: Adjust proper values randomized¿?
+		    return new Dwarf(10.0f, 5.0f, 100, 1.0f, 5.0f, WeaponManager::getInstance()->GetRandomWeapon()); //TODO: Adjust proper values randomized¿?
 
         case CharacterType::Giant:
-		    return new Giant(20.0f, 10.0f, 150, 0.5f, 10.0f, weaponManager.GetRandomWeapon());
+		    return new Giant(20.0f, 10.0f, 150, 0.5f, 10.0f, WeaponManager::getInstance()->GetRandomWeapon());
 
         case CharacterType::Goblin:
-            return new Goblin(20.0f, 10.0f, 150, 0.5f, 10.0f, weaponManager.GetRandomWeapon());
+            return new Goblin(20.0f, 10.0f, 150, 0.5f, 10.0f, WeaponManager::getInstance()->GetRandomWeapon());
 
         case CharacterType::Tiefling:
-            return new Tiefling(20.0f, 10.0f, 150, 0.5f, 10.0f, weaponManager.GetRandomWeapon());
+            return new Tiefling(20.0f, 10.0f, 150, 0.5f, 10.0f, WeaponManager::getInstance()->GetRandomWeapon());
     }
 }
 

@@ -54,20 +54,25 @@ void WeaponManager::ReduceWeaponDurability(Weapon*& weapon, float amount)
     }
 }
 
-void WeaponManager::TriggerSpecialAttack(Weapon* weapon, Character* target)
+bool WeaponManager::TriggerSpecialAttack(Weapon* weapon, Character* target)
 {
-	if (weapon == nullptr || target == nullptr) return;
+	if (weapon == nullptr || target == nullptr) return false;
 
 	(*weapon).SpecialAttack(target);
+    //devolver bool si no se puede o si si
+    return true;
 }
 
-void WeaponManager::TriggerMagicalAttack(Weapon* weapon, Character* target)
+bool WeaponManager::TriggerMagicalAttack(Weapon* weapon, Character* target)
 {
-	if (weapon == nullptr || target == nullptr) return;
+	if (weapon == nullptr || target == nullptr) return false;
 
     MagicalWeapon* magicalWeapon = dynamic_cast<MagicalWeapon*>(weapon);
 
     if (magicalWeapon == nullptr) return; // Not a magical weapon
 
     (*magicalWeapon).MagicalAttack(target);
+    //devolver bool si no se puede o si si
+
+    return true;
 }

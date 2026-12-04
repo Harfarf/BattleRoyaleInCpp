@@ -13,6 +13,6 @@ class WeaponManager
 		static WeaponManager* getInstance();
 		Weapon* GetRandomWeapon();
 		void ReduceWeaponDurability(Weapon*& weapon, float amount);
-		void TriggerSpecialAttack(Weapon* weapon, Character* target);
-		void TriggerMagicalAttack(Weapon* weapon, Character* target);
+		bool TriggerSpecialAttack(Weapon* weapon, Character* target);
+		bool TriggerMagicalAttack(Weapon* weapon, Character* target);
 };

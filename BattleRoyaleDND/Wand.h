@@ -4,7 +4,7 @@
 class Wand : public MagicalWeapon
 {
     private:
-        void SkipTurn();
+        void ReduceAttack(Character* target);
 
     protected:
         WeaponType weaponType = WeaponType::Wand;

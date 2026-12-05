@@ -3,8 +3,8 @@
 class Dwarf : public Character
 {
 	public:
-		Dwarf(float str, float man, int hp, float spd, float def, Weapon* weapon)
-			: Character(str, man, hp, spd, def, weapon)
+		Dwarf(float str, float man, int hp, float spd, float def, Weapon* weapon, string name)
+			: Character(str, man, hp, spd, def, weapon, name)
 		{
 			characterType = CharacterType::Dwarf;
 		}

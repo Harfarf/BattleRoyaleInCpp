@@ -1,5 +1,5 @@
 #pragma once
-#include <String>
+#include <string>
 #include "Weapon.h"
 
 class WeaponManager

@@ -67,7 +67,7 @@ string CharacterManager::GetCharacterName(Character* character)
 	case CharacterType::Tiefling:
 		return "Tiefling";
 	case CharacterType::Player:
-		return "Player";
+		return character->GetName();
 	default:
 		return "Unknown";
 	}

@@ -1,5 +1,7 @@
 #pragma once
 #include <cstdlib>
+#include <string>
+using namespace std;
 class Weapon;
 
 enum class CharacterType
@@ -15,6 +17,7 @@ enum class CharacterType
 class Character
 {
 	private:
+		string name;
 		int health = 100;
 		float strength;
 		float mana;
@@ -26,7 +29,7 @@ class Character
 		CharacterType characterType;
 
 	public:
-		Character(float str, float man, int hp, float spd, float def, Weapon* weapon);
+		Character(float str, float man, int hp, float spd, float def, Weapon* weapon, string name);
 		virtual ~Character() = default;
 
 		CharacterType GetCharacterType();
@@ -41,6 +44,7 @@ class Character
 		float GetStrength();
 		float GetSpeed();
 		float GetDefense();
+		string GetName();
 		Weapon* GetCurrentWeapon();
 		virtual void Attack(Character* target) = 0;
 };

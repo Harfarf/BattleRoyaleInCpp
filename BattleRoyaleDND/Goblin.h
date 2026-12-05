@@ -3,8 +3,8 @@
 class Goblin : public Character
 {
 	public:
-		Goblin(float str, float man, int hp, float spd, float def, Weapon* weapon)
-			: Character(str, man, hp, spd, def, weapon)
+		Goblin(float str, float man, int hp, float spd, float def, Weapon* weapon, string name)
+			: Character(str, man, hp, spd, def, weapon, name)
 		{
 			characterType = CharacterType::Goblin;
 		}

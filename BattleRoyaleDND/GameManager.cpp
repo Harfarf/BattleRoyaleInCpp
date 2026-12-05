@@ -71,7 +71,7 @@ void GameManager::ConfigurePlayer()
 	
 	//Manejar puntos de jugador e ir asignando al player las stats que queremos
 
-	player = new Player(20.0f, 10.0f, 150, 0.5f, 10.0f, WeaponManager::getInstance()->GetRandomWeapon());
+	player = new Player(20.0f, 10.0f, 150, 0.5f, 10.0f, WeaponManager::getInstance()->GetRandomWeapon(), "Player");
 
 	// Configure player stats
 	playerName = UI::getInstance()->AskString(

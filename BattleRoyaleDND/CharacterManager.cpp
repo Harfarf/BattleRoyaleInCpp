@@ -7,6 +7,25 @@
 #include "Tiefling.h"
 #include "Player.h"
 
+string adjectives[] =
+{
+    "White",
+    "Dark",
+    "Brave",
+    "Ancient",
+    "Golden",
+    "Silent"
+};
+
+string origins[] =
+{
+    "Of the forest",
+    "Of the mountains",
+    "Of the north",
+    "Of the shadows",
+    "Of the forgotten lands"
+};
+
 CharacterManager* CharacterManager::instance = nullptr;
 
 CharacterManager* CharacterManager::getInstance()
@@ -33,6 +52,39 @@ void CharacterManager::ModifyCharacterHealth(Character*& character, int amount)
     }
 }
 
+string CharacterManager::GetRandomEnemyName(CharacterType type)
+{
+    string race;
+
+    switch (type)
+    {
+    case CharacterType::Dwarf:
+        race = "Dwarf";
+        break;
+
+    case CharacterType::Giant:
+        race = "Giant";
+        break;
+
+    case CharacterType::Goblin:
+        race = "Goblin";
+        break;
+
+    case CharacterType::Tiefling:
+        race = "Tiefling";
+        break;
+
+    default:
+        race = "Unknown";
+        break;
+    }
+
+    string adjective = adjectives[rand() % 6];
+    string origin = origins[rand() % 5];
+
+    return adjective + " " + race + " " + origin;
+}
+
 Character* CharacterManager::GetRandomEnemy()
 {
     CharacterType randomEnemy = CharacterType(rand() % 4);
@@ -40,16 +92,16 @@ Character* CharacterManager::GetRandomEnemy()
     switch (randomEnemy)
     {
         case CharacterType::Dwarf:
-            return new Dwarf(12.0f, 5.0f, 130, 0.8f, 12.0f, WeaponManager::getInstance()->GetRandomWeapon());
+            return new Dwarf(12.0f, 5.0f, 130, 0.8f, 12.0f, WeaponManager::getInstance()->GetRandomWeapon(), GetRandomEnemyName(CharacterType::Dwarf));
 
         case CharacterType::Giant:
-            return new Giant(20.0f, 3.0f, 200, 0.4f, 15.0f, WeaponManager::getInstance()->GetRandomWeapon());
+            return new Giant(20.0f, 3.0f, 200, 0.4f, 15.0f, WeaponManager::getInstance()->GetRandomWeapon(), GetRandomEnemyName(CharacterType::Giant));
 
         case CharacterType::Goblin:
-            return new Goblin(8.0f, 8.0f, 90, 1.5f, 4.0f, WeaponManager::getInstance()->GetRandomWeapon());
+            return new Goblin(8.0f, 8.0f, 90, 1.5f, 4.0f, WeaponManager::getInstance()->GetRandomWeapon(), GetRandomEnemyName(CharacterType::Goblin));
 
         case CharacterType::Tiefling:
-            return new Tiefling(10.0f, 15.0f, 110, 1.0f, 7.0f, WeaponManager::getInstance()->GetRandomWeapon());
+            return new Tiefling(10.0f, 15.0f, 110, 1.0f, 7.0f, WeaponManager::getInstance()->GetRandomWeapon(), GetRandomEnemyName(CharacterType::Tiefling));
     }
 }
 
@@ -58,17 +110,17 @@ string CharacterManager::GetCharacterName(Character* character)
 	if (character == nullptr) return "Unknown";
 	switch ((*character).GetCharacterType())
 	{
-	case CharacterType::Dwarf:
-		return "Dwarf";
-	case CharacterType::Giant:
-		return "Giant";
-	case CharacterType::Goblin:
-		return "Goblin";
-	case CharacterType::Tiefling:
-		return "Tiefling";
-	case CharacterType::Player:
-		return character->GetName();
-	default:
-		return "Unknown";
+		case CharacterType::Dwarf:
+			return character->GetName();
+		case CharacterType::Giant:
+			return character->GetName();
+		case CharacterType::Goblin:
+			return character->GetName();
+		case CharacterType::Tiefling:
+			return character->GetName();
+		case CharacterType::Player:
+			return character->GetName();
+		default:
+			return "Unknown";
 	}
 }

@@ -14,6 +14,6 @@ class CharacterManager
         static CharacterManager* getInstance();
         Character* GetRandomEnemy();
         void ModifyCharacterHealth(Character*& character, int amount);
-        string GetCharacterName(Character* character);
+        std::string GetCharacterName(Character* character);
 };
 

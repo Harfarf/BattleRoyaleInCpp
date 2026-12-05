@@ -142,13 +142,15 @@ void GameManager::StartBattle()
 	listOfContendants.splice(listOfContendants.end(), enemyPool, enemyPool.begin(), range);
 	listOfContendants.push_back(player);
 
-	interface.ShowMessage(to_string(numberOfContendants) + " enemies are approaching you, let's let the battle begin!\n");
+	interface.ShowMessage(to_string(numberOfContendants) + " enemies are approaching you, let's let the battle begin!\n\n");
 	
 	while ((*player).GetHealth() > 0 && listOfContendants.size() > 1)
 	{
 		//skipear un turno de un enemigo
 		//gestionar defensa
 		turn++;
+
+		interface.ShowMessage("\n Battle turn: " + to_string(turn) + "\n\n");
 
 		listOfContendants.sort([](Character* a,  Character* b) {
 			return a->GetSpeed() > b->GetSpeed();
@@ -163,7 +165,7 @@ void GameManager::StartBattle()
 				break;
 			} 
 
-			if (attacker->GetCharacterType() == CharacterType::Player)// NO ESTÁ ENTRANDO
+			if (attacker->GetCharacterType() == CharacterType::Player)
 			{
 				Character* target = nullptr;
 				bool playerTurnFinished = false;
@@ -172,7 +174,7 @@ void GameManager::StartBattle()
 				{
 					int choice = interface.ShowMenu(
 						"Your Turn! Battle Menu:",
-						{ "Attack", "Special Attack" "Check Your Stats", "Check Battle Stats"}
+						{ "Attack", "Special Attack", "Check Your Stats", "Check Battle Stats"}
 					);
 
 					switch (static_cast<BattleAction>(choice))
@@ -180,12 +182,22 @@ void GameManager::StartBattle()
 					case BattleAction::Attack:
 						target = SelectPlayerTarget(listOfContendants);
 						player->Attack(target);
+						interface.ShowMessage("\n"+
+							CharacterManager::getInstance()->GetCharacterName(attacker) +
+							" attacked to " + CharacterManager::getInstance()->GetCharacterName(target) +
+							" (Remaining HP: " + to_string((int)target->GetHealth()) + ")\n"
+						);
 						playerTurnFinished = true;
 						break;
 
 					case BattleAction::SpecialAttack:
 						target = SelectPlayerTarget(listOfContendants);
-						player->GetCurrentWeapon()->SpecialAttack(target);
+						WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), target);
+						interface.ShowMessage("\n" +
+							CharacterManager::getInstance()->GetCharacterName(attacker) +
+							" used special attack against " + CharacterManager::getInstance()->GetCharacterName(target) +
+							" (Effect applied: " + to_string((int)target->GetHealth()) + ")\n"
+						);
 						break;
 
 					case BattleAction::CheckPlayerStats:
@@ -209,8 +221,13 @@ void GameManager::StartBattle()
 					target = *next(listOfContendants.begin(), targetIndex);
 
 				} while (target == attacker || target->GetHealth() <= 0);
-				//Inprimir Mensaje de ataque
+				//Imprimir Mensaje de ataque
 				attacker->Attack(target);
+				interface.ShowMessage(
+					CharacterManager::getInstance()->GetCharacterName(attacker) + 
+					" attacked to "+ CharacterManager::getInstance()->GetCharacterName(target) +
+					" (Remaining HP: " + to_string((int)target->GetHealth()) + ")\n"
+				);
 			}
 
 		}
@@ -234,9 +251,8 @@ bool GameManager::EndBattle()
 	
 	bool swapWeapon;
 	Weapon* fallenWeapon = WeaponManager::getInstance()->GetRandomWeapon();
-	string className = typeid(*fallenWeapon).name();
 	swapWeapon = interface.AskBool(
-		"You've found a " + className + " from the fallen enemies, do you want to swap it?\n"
+		"You've found a " + WeaponManager::getInstance()->GetWeaponName(fallenWeapon) + " from the fallen enemies, do you want to swap it?\n"
 	);
 
 	if (swapWeapon)
@@ -290,8 +306,7 @@ void GameManager::OnDayFinished()
 		for (int i = 0; i < numberOfRandomDeaths; i++)
 		{
 			Character* enemyToKill = *enemyPool.begin();
-			string className = typeid(*enemyToKill).name();
-			interface.ShowMessage("This " + className + " haven't survived the day\n");
+			interface.ShowMessage("This " + CharacterManager::getInstance()->GetCharacterName(enemyToKill) + " haven't survived the day\n");
 			enemyPool.remove(enemyToKill);
 			delete enemyToKill;
 		}
@@ -316,12 +331,11 @@ Character* GameManager::SelectPlayerTarget(list<Character*> listOfContendants) {
 	for (Character* c : listOfContendants) {
 		if (c != player && c->GetHealth() > 0) {
 			validTargets.push_back(c);
-			string className = typeid(c).name();
-			targetNames.push_back(className + " (HP: " + to_string((int)c->GetHealth()) + ")");
+			targetNames.push_back(CharacterManager::getInstance()->GetCharacterName(c) + " (HP: " + to_string((int)c->GetHealth()) + ")");
 		}
 	}
 
 	int choice = interface.ShowMenu("Select Your Target:", targetNames);
 
-	return validTargets[choice-1];
+	return validTargets[choice];
 }

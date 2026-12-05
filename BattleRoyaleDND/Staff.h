@@ -6,11 +6,11 @@ class Staff: public MagicalWeapon
     private:
         void Heal(Character* character);
 
-    protected:
-        WeaponType weaponType = WeaponType::Staff;
-
     public:
-        using MagicalWeapon::MagicalWeapon;
+        Staff(float damage, float durability) : MagicalWeapon(damage, durability)
+        {
+            weaponType = WeaponType::Staff;
+        }
         void SpecialAttack(Character* target) override;
 };
 

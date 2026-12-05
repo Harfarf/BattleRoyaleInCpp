@@ -6,11 +6,11 @@ class Sword : public PhysicalWeapon
     private:
         void ReduceSpeed(Character* character);
 
-    protected:
-        WeaponType weaponType = WeaponType::Sword;
-
     public:
-        using PhysicalWeapon::PhysicalWeapon;
+        Sword(float damage, float durability, float blockingProbability) : PhysicalWeapon(damage, durability, blockingProbability)
+        {
+            weaponType = WeaponType::Sword;
+        }
         void SpecialAttack(Character* target) override;
 };
 

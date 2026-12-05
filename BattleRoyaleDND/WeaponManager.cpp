@@ -1,4 +1,3 @@
-#include <string>
 #include "WeaponManager.h"
 
 #include "Sword.h"

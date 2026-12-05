@@ -4,6 +4,7 @@
 class Axe : public PhysicalWeapon
 {
     private:
+		float defenseReduction = -3.0f;
         void ReduceDefense(Character* character);
 
     public:

@@ -4,6 +4,7 @@
 class Wand : public MagicalWeapon
 {
     private:
+		float strengthReduction = -3.0f;
         void ReduceAttack(Character* target);
 
     public:

@@ -2,7 +2,7 @@
 
 void Wand::ReduceAttack(Character* target)
 {
-	target->ModifyStrength(-3.0f);
+	target->ModifyStrength(strengthReduction);
 }
 
 void Wand::SpecialAttack(Character* target)

@@ -4,6 +4,7 @@
 class Staff: public MagicalWeapon
 {
     private:
+		float healAmount = 20.0f;
         void Heal(Character* character);
 
     public:

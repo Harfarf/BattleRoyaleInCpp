@@ -2,7 +2,7 @@
 
 void Sword::ReduceSpeed(Character* character)
 {
-	(*character).ModifySpeed(-0.2f);
+	(*character).ModifySpeed(speedReduction);
 }
 
 void Sword::SpecialAttack(Character* target)

@@ -4,6 +4,7 @@
 class Sword : public PhysicalWeapon
 {
     private:
+		float speedReduction = -0.2f;
         void ReduceSpeed(Character* character);
 
     public:

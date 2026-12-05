@@ -2,7 +2,7 @@
 
 void Axe::ReduceDefense(Character* character)
 {
-	(*character).ModifyDefense(-3.0f);
+	(*character).ModifyDefense(defenseReduction);
 }
 
 void Axe::SpecialAttack(Character* target)

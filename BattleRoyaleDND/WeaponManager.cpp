@@ -74,3 +74,21 @@ bool WeaponManager::TriggerMagicalAttack(Weapon* weapon, Character* target)
 
     return true;
 }
+
+string WeaponManager::GetWeaponActionText(Weapon* weapon)
+{
+	if (weapon == nullptr) return "None";
+	switch (weapon->GetWeaponType())
+	{
+	case WeaponType::Sword:
+		return "Speed Decreased";
+	case WeaponType::Axe:
+		return "Reduced Defense";
+	case WeaponType::Wand:
+		return "Reduced Attack";
+	case WeaponType::Staff:
+		return "Healed!";
+	default:
+		return "Unknown";
+	}
+}

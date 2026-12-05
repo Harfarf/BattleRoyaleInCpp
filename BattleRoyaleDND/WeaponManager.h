@@ -19,4 +19,5 @@ class WeaponManager
 		bool TriggerMagicalAttack(Weapon* weapon, Character* target);
 		string GetWeaponActionText(Weapon* weapon);
 		string GetWeaponName(Weapon* weapon);
+		float GetWeaponDamage(Weapon* weapon);
 };

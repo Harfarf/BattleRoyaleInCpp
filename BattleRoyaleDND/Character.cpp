@@ -1,6 +1,7 @@
 #include "Character.h"
 #include "Weapon.h"
 #include "PhysicalWeapon.h"
+#include "WeaponManager.h"
 
 
 Character::Character(float str, float man, int hp, float spd, float def, Weapon* weapon)
@@ -81,4 +82,14 @@ Weapon* Character::GetCurrentWeapon()
 CharacterType Character::GetCharacterType()
 {
 	return characterType;
+}
+
+void Character::Attack(Character* target)
+{
+	if (target != nullptr)
+	{
+		float weaponDamage = WeaponManager::getInstance()->GetWeaponDamage(GetCurrentWeapon());
+		int totalDamage = weaponDamage + GetStrength();
+		(*target).ModifyHealth(-totalDamage);
+	}
 }

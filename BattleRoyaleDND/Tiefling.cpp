@@ -2,5 +2,5 @@
 
 void Tiefling::Attack(Character* target)
 {
-	(*target).ModifyHealth(-GetStrength()); //TODO: Adjust final value
+	Character::Attack(target);
 }

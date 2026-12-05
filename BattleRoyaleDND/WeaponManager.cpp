@@ -109,3 +109,9 @@ string WeaponManager::GetWeaponActionText(Weapon* weapon)
 		return "Unknown";
 	}
 }
+
+float WeaponManager::GetWeaponDamage(Weapon* weapon)
+{
+	if (weapon == nullptr) return 0.0f;
+	return weapon->GetDamage();
+}

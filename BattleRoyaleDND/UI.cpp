@@ -2,6 +2,20 @@
 
 using namespace std;
 
+
+UI* UI::instance = nullptr;
+
+UI* UI::getInstance()
+{
+    if (instance == nullptr)
+    {
+        instance = new UI();
+    }
+
+    return instance;
+
+}
+
 int UI::ShowMenu(string title, vector<string> options)
 {
     ShowMessage("\n" + title + "\n");
@@ -29,6 +43,8 @@ void UI::DisplayCharacterStats(Character* character)
     ShowMessage("Strenght: " + to_string(character->GetStrength()) + "\n");
     ShowMessage("Mana: " + to_string(character->GetMana()) + "\n");
     ShowMessage("Defense: " + to_string(character->GetDefense()) + "\n");
+
+    ShowMessage("\nWeapon: " + WeaponManager::getInstance()->GetWeaponName(character->GetCurrentWeapon()) + "\n");
     
     ShowMessage("-----------------------\n");
 }

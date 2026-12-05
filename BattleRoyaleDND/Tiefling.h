@@ -9,6 +9,5 @@ class Tiefling: public Character
 			characterType = CharacterType::Tiefling;
 		}
 		void Attack(Character* target) override;
-		void Die() override;
 };
 

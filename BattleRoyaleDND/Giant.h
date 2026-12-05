@@ -9,6 +9,5 @@ class Giant: public Character
 			characterType = CharacterType::Giant;
 		}
 		void Attack(Character* target) override;
-		void Die() override;
 };
 

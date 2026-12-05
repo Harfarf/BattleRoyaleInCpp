@@ -9,6 +9,5 @@ class Goblin : public Character
 			characterType = CharacterType::Goblin;
 		}
 		void Attack(Character* target) override;
-		void Die() override;
 };
 

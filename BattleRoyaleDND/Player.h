@@ -9,6 +9,5 @@ class Player : public Character
 			characterType = CharacterType::Player;
 		}
 		void Attack(Character* target) override;
-		void Die() override;
 };
 

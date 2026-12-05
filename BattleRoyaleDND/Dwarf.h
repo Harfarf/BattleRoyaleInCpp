@@ -9,6 +9,5 @@ class Dwarf : public Character
 			characterType = CharacterType::Dwarf;
 		}
 		void Attack(Character* target) override;
-		void Die() override;
 };
 

@@ -101,9 +101,9 @@ string WeaponManager::GetWeaponActionText(Weapon* weapon)
 	case WeaponType::Sword:
 		return "Speed Decreased";
 	case WeaponType::Axe:
-		return "Reduced Defense";
+		return "Defense Reduced";
 	case WeaponType::Wand:
-		return "Reduced Attack";
+		return "Attack Reduced";
 	case WeaponType::Staff:
 		return "Healed!";
 	default:

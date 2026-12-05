@@ -28,8 +28,6 @@ void CharacterManager::ModifyCharacterHealth(Character*& character, int amount)
 
     if ((*character).GetHealth() <= 0)
     {
-        (*character).Die();
-
         delete character;
         character = nullptr;
     }
@@ -42,16 +40,16 @@ Character* CharacterManager::GetRandomEnemy()
     switch (randomEnemy)
     {
         case CharacterType::Dwarf:
-		    return new Dwarf(10.0f, 5.0f, 100, 1.0f, 5.0f, WeaponManager::getInstance()->GetRandomWeapon()); //TODO: Adjust proper values randomized¿?
+            return new Dwarf(12.0f, 5.0f, 130, 0.8f, 12.0f, WeaponManager::getInstance()->GetRandomWeapon());
 
         case CharacterType::Giant:
-		    return new Giant(20.0f, 10.0f, 150, 0.5f, 10.0f, WeaponManager::getInstance()->GetRandomWeapon());
+            return new Giant(20.0f, 3.0f, 200, 0.4f, 15.0f, WeaponManager::getInstance()->GetRandomWeapon());
 
         case CharacterType::Goblin:
-            return new Goblin(20.0f, 10.0f, 150, 0.5f, 10.0f, WeaponManager::getInstance()->GetRandomWeapon());
+            return new Goblin(8.0f, 8.0f, 90, 1.5f, 4.0f, WeaponManager::getInstance()->GetRandomWeapon());
 
         case CharacterType::Tiefling:
-            return new Tiefling(20.0f, 10.0f, 150, 0.5f, 10.0f, WeaponManager::getInstance()->GetRandomWeapon());
+            return new Tiefling(10.0f, 15.0f, 110, 1.0f, 7.0f, WeaponManager::getInstance()->GetRandomWeapon());
     }
 }
 

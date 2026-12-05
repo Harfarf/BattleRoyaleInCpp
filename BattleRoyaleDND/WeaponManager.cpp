@@ -1,4 +1,5 @@
 #include "WeaponManager.h"
+#include "UI.h"
 
 #include "Sword.h"
 #include "Axe.h"
@@ -51,6 +52,9 @@ void WeaponManager::ReduceWeaponDurability(Weapon*& weapon, float amount)
     {
         delete weapon;
         weapon = nullptr;
+        UI::getInstance()->ShowMessage(
+            "Your weapon has broken!\n"
+        );
     }
 }
 

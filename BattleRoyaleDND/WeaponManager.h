@@ -15,4 +15,5 @@ class WeaponManager
 		void ReduceWeaponDurability(Weapon*& weapon, float amount);
 		void TriggerSpecialAttack(Weapon* weapon, Character* target);
 		void TriggerMagicalAttack(Weapon* weapon, Character* target);
+		std::string GetWeaponName(Weapon* weapon);
 };

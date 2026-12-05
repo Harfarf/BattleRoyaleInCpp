@@ -1,3 +1,4 @@
+#include <string>
 #include "WeaponManager.h"
 
 #include "Sword.h"
@@ -70,4 +71,22 @@ void WeaponManager::TriggerMagicalAttack(Weapon* weapon, Character* target)
     if (magicalWeapon == nullptr) return; // Not a magical weapon
 
     (*magicalWeapon).MagicalAttack(target);
+}
+
+std::string WeaponManager::GetWeaponName(Weapon* weapon)
+{
+    if (weapon == nullptr) return "Unknown";
+    switch ((*weapon).GetWeaponType())
+    {
+    case WeaponType::Sword:
+        return "Sword";
+    case WeaponType::Axe:
+        return "Axe";
+    case WeaponType::Wand:
+        return "Wand";
+    case WeaponType::Staff:
+        return "Staff";
+    default:
+        return "Unknown";
+    }
 }

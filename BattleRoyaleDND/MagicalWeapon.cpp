@@ -1,10 +1,10 @@
 #include "MagicalWeapon.h"
 
-void MagicalWeapon::MagicalAttack(Character* character)
+void MagicalWeapon::MagicalAttack(Character* target, Character* attacker)
 {
-	if ((*character).GetMana() > 0)
+	if ((*target).GetMana() > 0)
 	{
-		(*character).ModifyMana(-10.0f);
-		(*character).ModifyHealth(-25);
+		(*attacker).ModifyMana(manaCost); //this from the attacker not the target
+		(*target).ModifyHealth(healthDamage);
 	}
 }

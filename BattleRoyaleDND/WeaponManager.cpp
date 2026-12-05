@@ -66,7 +66,7 @@ bool WeaponManager::TriggerSpecialAttack(Weapon* weapon, Character* target)
     return true;
 }
 
-bool WeaponManager::TriggerMagicalAttack(Weapon* weapon, Character* target)
+bool WeaponManager::TriggerMagicalAttack(Weapon* weapon, Character* target, Character* attacker)
 {
 	if (weapon == nullptr || target == nullptr) return false;
 
@@ -74,7 +74,7 @@ bool WeaponManager::TriggerMagicalAttack(Weapon* weapon, Character* target)
 
     if (magicalWeapon == nullptr) return false; // Not a magical weapon
 
-    (*magicalWeapon).MagicalAttack(target);
+    (*magicalWeapon).MagicalAttack(target, attacker);
 }
 
 

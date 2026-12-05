@@ -54,27 +54,27 @@ void Character::AssignWeapon(Weapon* weapon)
 
 
 
-int Character::GetHealth()
+int Character::GetHealth() const
 {
 	return health;
 }
-float Character::GetMana()
+float Character::GetMana() const
 {
 	return mana;
 }
-float Character::GetStrength()
+float Character::GetStrength() const
 {
 	return strength;
 }
-float Character::GetSpeed()
+float Character::GetSpeed() const
 {
 	return speed;
 }
-float Character::GetDefense()
+float Character::GetDefense() const
 {
 	return defense;
 }
-CharacterType Character::GetCharacterType()
+CharacterType Character::GetCharacterType() const
 {
 	return characterType;
 }

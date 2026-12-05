@@ -2,11 +2,9 @@
 #include "Character.h"
 class Player : public Character
 {
-	protected:
-		CharacterType characterType = CharacterType::Player;
-
 	public:
-		using Character::Character;
+		Player(float str, float man, int hp, float spd, float def, Weapon* weapon);
+
 		void Attack(Character* target) override;
 		void Die() override;
 };

@@ -29,19 +29,20 @@ class Character
 		Character(float str, float man, int hp, float spd, float def, Weapon* weapon);
 		virtual ~Character() = default;
 
-		CharacterType GetCharacterType();
+		CharacterType GetCharacterType() const;
 		void ModifyHealth(int amount);
 		void ModifyStrength(float amount);
 		void ModifyMana(float amount);
 		void ModifySpeed(float amount);
 		void ModifyDefense(float amount);
 		void AssignWeapon(Weapon* weapon);
-		int GetHealth();
-		float GetMana();
-		float GetStrength();
-		float GetSpeed();
-		float GetDefense();
+
+		int GetHealth() const;
+		float GetMana() const;
+		float GetStrength() const;
+		float GetSpeed() const;
+		float GetDefense() const;
+
 		virtual void Attack(Character* target) = 0;
 		virtual void Die() = 0;
 };
-

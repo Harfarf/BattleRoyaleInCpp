@@ -2,7 +2,7 @@
 
 void Staff::Heal(Character* character)
 {
-	(*character).ModifyHealth(+10); //TODO: Adjust final value
+	(*character).ModifyHealth(+25);
 }
 
 void Staff::SpecialAttack(Character* target)

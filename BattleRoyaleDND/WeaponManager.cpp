@@ -55,25 +55,27 @@ void WeaponManager::ReduceWeaponDurability(Weapon*& weapon, float amount)
     }
 }
 
-void WeaponManager::TriggerSpecialAttack(Weapon* weapon, Character* target)
+bool WeaponManager::TriggerSpecialAttack(Weapon* weapon, Character* target)
 {
-	if (weapon == nullptr || target == nullptr) return;
+	if (weapon == nullptr || target == nullptr) return false;
 
 	(*weapon).SpecialAttack(target);
+    return true;
 }
 
-void WeaponManager::TriggerMagicalAttack(Weapon* weapon, Character* target)
+bool WeaponManager::TriggerMagicalAttack(Weapon* weapon, Character* target)
 {
-	if (weapon == nullptr || target == nullptr) return;
+	if (weapon == nullptr || target == nullptr) return false;
 
     MagicalWeapon* magicalWeapon = dynamic_cast<MagicalWeapon*>(weapon);
 
-    if (magicalWeapon == nullptr) return; // Not a magical weapon
+    if (magicalWeapon == nullptr) return false; // Not a magical weapon
 
     (*magicalWeapon).MagicalAttack(target);
 }
 
-std::string WeaponManager::GetWeaponName(Weapon* weapon)
+
+string WeaponManager::GetWeaponName(Weapon* weapon)
 {
     if (weapon == nullptr) return "Unknown";
     switch ((*weapon).GetWeaponType())
@@ -89,4 +91,22 @@ std::string WeaponManager::GetWeaponName(Weapon* weapon)
     default:
         return "Unknown";
     }
+}
+
+string WeaponManager::GetWeaponActionText(Weapon* weapon)
+{
+	if (weapon == nullptr) return "None";
+	switch (weapon->GetWeaponType())
+	{
+	case WeaponType::Sword:
+		return "Speed Decreased";
+	case WeaponType::Axe:
+		return "Defense Reduced";
+	case WeaponType::Wand:
+		return "Attack Reduced";
+	case WeaponType::Staff:
+		return "Healed!";
+	default:
+		return "Unknown";
+	}
 }

@@ -7,23 +7,34 @@
 #include "Tiefling.h"
 #include "Player.h"
 
-string adjectives[] =
+string names[] =
 {
     "White",
     "Dark",
     "Brave",
     "Ancient",
     "Golden",
-    "Silent"
+    "Silent",
+	"Cunning",
+	"Fierce",
+	"Reckless",
+    "Mysterious",
+	"Shadowy",
 };
 
-string origins[] =
+string surnames[] =
 {
-    "Of the forest",
-    "Of the mountains",
-    "Of the north",
-    "Of the shadows",
-    "Of the forgotten lands"
+    "Proud",
+    "Grim",
+    "Wicked",
+    "Humble",
+    "Greedy",
+    "Charming",
+    "Ruthless",
+    "Cheerful",
+    "Grumpy",
+    "Clever",
+    "Fearless"
 };
 
 CharacterManager* CharacterManager::instance = nullptr;
@@ -79,10 +90,10 @@ string CharacterManager::GetRandomEnemyName(CharacterType type)
         break;
     }
 
-    string adjective = adjectives[rand() % 6];
-    string origin = origins[rand() % 5];
+    string adjective = names[rand() % 11];
+    string adjective2 = surnames[rand() % 11];
 
-    return adjective + " " + race + " " + origin;
+    return adjective + " " + adjective2 + " " + race;
 }
 
 Character* CharacterManager::GetRandomEnemy()

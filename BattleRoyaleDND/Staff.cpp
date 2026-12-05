@@ -3,7 +3,7 @@
 void Staff::Heal(Character* character, Character* attacker)
 {
 	(*attacker).ModifyHealth(healAmount);
-	(*attacker).ModifyMana(-10.0f);
+	(*attacker).ModifyMana(manaCost);
 }
 
 void Staff::SpecialAttack(Character* target, Character* attacker)

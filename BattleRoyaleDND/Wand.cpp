@@ -3,7 +3,7 @@
 void Wand::ReduceAttack(Character* target, Character* attacker)
 {
 	target->ModifyStrength(strengthReduction);
-	(*attacker).ModifyMana(-10.0f);
+	(*attacker).ModifyMana(manaCost);
 }
 
 void Wand::SpecialAttack(Character* target, Character* attacker)

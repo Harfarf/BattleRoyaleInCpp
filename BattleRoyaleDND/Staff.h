@@ -5,6 +5,7 @@ class Staff: public MagicalWeapon
 {
     private:
 		float healAmount = 20.0f;
+		float manaCost = -1.0f;
         void Heal(Character* character, Character* attacker);
 
     public:

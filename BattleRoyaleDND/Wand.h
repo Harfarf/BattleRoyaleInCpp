@@ -5,6 +5,7 @@ class Wand : public MagicalWeapon
 {
     private:
 		float strengthReduction = -3.0f;
+        float manaCost = -1.0f;
         void ReduceAttack(Character* target, Character* attacker);
 
     public:

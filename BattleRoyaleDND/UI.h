@@ -4,12 +4,14 @@
 #include <list>
 #include <iostream>
 #include "Character.h"
+#include "WeaponManager.h"
 
 class UI
 {
 	friend class GameManager;
 
 	private:
+		static UI* instance;
 		int ShowMenu(std::string title, std::vector<std::string> options);
 		void ShowMessage(std::string text);
 		void DisplayCharacterStats(Character* character);
@@ -21,5 +23,6 @@ class UI
 
 	public:
 		~UI() = default;
+		static UI* getInstance();
 };
 

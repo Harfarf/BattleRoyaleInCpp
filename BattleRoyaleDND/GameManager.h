@@ -15,17 +15,23 @@ enum class BattleAction {
 	CheckBattleStats = 3
 };
 
+enum class RandomEvents {
+	ReduceAttack = 0,
+	ReduceDefense = 1,
+	ReduceMana = 2
+};
+
 class GameManager
 {
 	private:
 		static GameManager* instance;
-		UI interface;
 		bool battleEnded = false;
 		int numberOfEnemies = 99;
 		bool wantRandomEvents = false;
 		int probabilityOfRandomEvents = 50;
 		bool endBattleDecision;
 		bool endGame = false;
+		bool win = false;
 		Player* player;
 		std::string playerName;
 		std::list<Character*> enemyPool;

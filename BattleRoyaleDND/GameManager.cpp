@@ -224,7 +224,7 @@ void GameManager::StartBattle()
 
 					case BattleAction::SpecialAttack:
 						target = SelectPlayerTarget(listOfContendants);
-						WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), target);
+						WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), target, player);
 						UI::getInstance()->ShowMessage("\n" +
 							CharacterManager::getInstance()->GetCharacterName(attacker) +
 							" used special attack against " + CharacterManager::getInstance()->GetCharacterName(target) +

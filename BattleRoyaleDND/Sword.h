@@ -12,6 +12,6 @@ class Sword : public PhysicalWeapon
         {
             weaponType = WeaponType::Sword;
         }
-        void SpecialAttack(Character* target) override;
+        void SpecialAttack(Character* target, Character* attacker) override;
 };
 

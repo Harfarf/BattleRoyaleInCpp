@@ -58,11 +58,11 @@ void WeaponManager::ReduceWeaponDurability(Weapon*& weapon, float amount)
     }
 }
 
-bool WeaponManager::TriggerSpecialAttack(Weapon* weapon, Character* target)
+bool WeaponManager::TriggerSpecialAttack(Weapon* weapon, Character* target, Character* attacker)
 {
 	if (weapon == nullptr || target == nullptr) return false;
 
-	(*weapon).SpecialAttack(target);
+	(*weapon).SpecialAttack(target, attacker);
     return true;
 }
 

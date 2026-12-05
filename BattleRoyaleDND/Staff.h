@@ -5,13 +5,13 @@ class Staff: public MagicalWeapon
 {
     private:
 		float healAmount = 20.0f;
-        void Heal(Character* character);
+        void Heal(Character* character, Character* attacker);
 
     public:
         Staff(float damage, float durability) : MagicalWeapon(damage, durability)
         {
             weaponType = WeaponType::Staff;
         }
-        void SpecialAttack(Character* target) override;
+        void SpecialAttack(Character* target, Character* attacker) override;
 };
 

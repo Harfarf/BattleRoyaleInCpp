@@ -15,7 +15,7 @@ class WeaponManager
 		Weapon* GetRandomWeapon();
 		void ReduceWeaponDurability(Weapon*& weapon, float amount);
 
-		bool TriggerSpecialAttack(Weapon* weapon, Character* target);
+		bool TriggerSpecialAttack(Weapon* weapon, Character* target, Character* attacker);
 		bool TriggerMagicalAttack(Weapon* weapon, Character* target, Character* attacker);
 		string GetWeaponActionText(Weapon* weapon);
 		string GetWeaponName(Weapon* weapon);

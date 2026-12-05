@@ -108,7 +108,7 @@ string WeaponManager::GetWeaponActionText(Weapon* weapon)
 	case WeaponType::Wand:
 		return "Attack Reduced";
 	case WeaponType::Staff:
-		return "Healed!";
+		return "You Healed yourself!";
 	default:
 		return "Unknown";
 	}

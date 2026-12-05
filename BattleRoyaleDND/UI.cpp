@@ -13,7 +13,7 @@ int UI::ShowMenu(string title, vector<string> options)
 
     int choice = AskInt("Select an option: ", 1, static_cast<int>(options.size()));
 
-    return choice - 1;
+    return choice-1;
 }
 
 void UI::ShowMessage(string text)

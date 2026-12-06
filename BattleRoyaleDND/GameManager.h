@@ -38,6 +38,25 @@ class GameManager
 		int turn = 0;
 		int day = 0;
 
+		void DrawGameOverASCII() const
+		{
+			cout << R"(
+                 ___   _   __ __ ___    ___  _ _ ___ ___ 
+                /  _| / \ |  \  | __>  /   \| | | __| . \
+                | <_/| o ||     | _>   | O || ' | _>|   /
+                `___/|_n_||_|_|_|___>  \___/|__/|___|_\_\
+            )" << endl;
+		}
+		void DrawGameStartASCII() const
+		{
+			cout << R"(
+                 ___  _ _  ___    ___   _   ___ ___ _   ___    ___  ___ __ __  _   _   ___ 
+                 | . \| \ || . \  | . > / \ |_ _|_ _| | | __>  | . \|   |\ \ / / \ | | | __>
+                 | | ||   || | |  | . \| o | | | | || |_| _>   |   /| O | \ / | o || |_| _> 
+                 |___/|_\_||___/  |___/|_n_| |_| |_||___|___>  |_\_\`___' |_| |_n_||___|___>
+            )" << endl;
+		}
+
 		GameManager() = default;
 		void ConfigureGame();
 		void ConfigurePlayer();

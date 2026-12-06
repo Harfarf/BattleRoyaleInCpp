@@ -17,9 +17,7 @@ GameManager* GameManager::getInstance()
 
 void GameManager::StartGame()
 {
-	UI::getInstance()->ShowMessage(
-		"###### WELCOME TO D&D BATTLE ROYALE ######\n"
-	);
+	DrawGameStartASCII();
 	ConfigureGame();
 	ConfigurePlayer();
 	ConfigureWorld();
@@ -375,6 +373,7 @@ void GameManager::EndGame()
 			+ to_string(numberOfEnemies) + " enemies in " + to_string(day) + " days\n"
 		);
 	}
+	DrawGameOverASCII();
 }
 
 Character* GameManager::SelectPlayerTarget(list<Character*> listOfContendants) {

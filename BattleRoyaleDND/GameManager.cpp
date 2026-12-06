@@ -294,6 +294,7 @@ bool GameManager::EndBattle()
 	
 	bool swapWeapon;
 	Weapon* fallenWeapon = WeaponManager::getInstance()->GetRandomWeapon();
+	fallenWeapon->DrawAscii();
 	swapWeapon = UI::getInstance()->AskBool(
 		"\nYou've found a " + WeaponManager::getInstance()->GetWeaponName(fallenWeapon) + " from the fallen enemies, do you want to swap it?\n"
 	);

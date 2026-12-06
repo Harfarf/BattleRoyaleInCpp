@@ -130,12 +130,14 @@ void GameManager::ConfigureRandomEvent()
 	// Randomly Choose one event that will modify the battle
 
 	RandomEvents selection = RandomEvents(rand() % 4);
+
+	DrawRandomEventASCII(selection);
 	
 	for (Character* enemy : enemyPool)
 	{
 		switch (selection)
 		{
-			case RandomEvents::ReduceAttack:
+			case RandomEvents::ReduceAttack:  
 				enemy->ModifyStrength(-3);
 				UI::getInstance()->ShowMessage("\nIt started to snow, the strenght of all players will be reduced\n");
 				break;
@@ -391,4 +393,38 @@ Character* GameManager::SelectPlayerTarget(list<Character*> listOfContendants) {
 	int choice = UI::getInstance()->ShowMenu("\nSelect Your Target:", targetNames);
 
 	return validTargets[choice];
+}
+
+void GameManager::DrawRandomEventASCII(RandomEvents event)
+{
+	switch (event)
+	{
+		case RandomEvents::ReduceAttack:
+			cout << "\x1b[35m" << R"(
+                 .--.
+              .-(    ).
+             (___.__)__)
+              * . * . *
+            * . * . * . *
+			)" << "\x1b[0m" << endl;
+		break;
+		case RandomEvents::ReduceDefense:
+			cout << "\x1b[35m" << R"(
+                 .--.  ~ ~ ~>
+              .-(    ).  ~ ~ ~ ~>
+             (___.__)__) ~ ~ ~>
+			)" << "\x1b[0m" << endl;
+		break;
+		case RandomEvents::ReduceMana:
+			cout << "\x1b[35m" << R"(
+                  .--.
+               .-(    ).
+              (___.__)__)
+               ' ' ' ' '
+                ' ' ' ' '
+			)" << "\x1b[0m" << endl;
+		break;
+		default:
+		break;
+	}
 }

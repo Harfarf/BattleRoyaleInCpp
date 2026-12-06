@@ -65,6 +65,7 @@ class GameManager
 				<< "\x1b[94m" << R"(                 |___/|_\_||___/  |___/|_n_| |_| |_||___|___>  |_\_\`___' |_| |_n_||___|___>)"
 				<< "\x1b[0m" << endl;
 		}
+		void DrawRandomEventASCII(RandomEvents event);
 
 		GameManager() = default;
 		void ConfigureGame();

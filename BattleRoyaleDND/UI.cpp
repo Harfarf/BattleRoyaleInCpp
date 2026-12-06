@@ -107,7 +107,7 @@ string UI::AskString(string reason)
     while (true)
     {
         ShowMessage(reason);
-        getline(cin, input);
+        getline(cin >> ws, input);
 
         if (!input.empty())
         {

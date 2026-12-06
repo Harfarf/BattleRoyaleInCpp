@@ -9,5 +9,22 @@ class Dwarf : public Character
 			characterType = CharacterType::Dwarf;
 		}
 		void Attack(Character* target) override;
+
+		string GetASCII() const override
+		{
+			return R"(
+                            
+                       .8888.
+                     .'      '.
+                    /  _    _  \
+                   |  (0)  (0)  |
+                   |     /\     |
+                   8\  '8888'  /8
+                    __.888888-.__
+                  /    \8888/    \
+                 |    |  88  |    |
+                 |    |      |    |
+			)";
+		}
 };
 

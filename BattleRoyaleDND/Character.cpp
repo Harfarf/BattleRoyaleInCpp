@@ -2,6 +2,7 @@
 #include "Weapon.h"
 #include "PhysicalWeapon.h"
 #include "WeaponManager.h"
+#include <iostream>
 
 
 Character::Character(float str, float man, int hp, float spd, float def, Weapon* weapon, string name)
@@ -97,4 +98,9 @@ void Character::Attack(Character* target)
 		int totalDamage = weaponDamage + GetStrength();
 		(*target).ModifyHealth(-totalDamage);
 	}
+}
+
+void Character::DrawAscii()
+{
+	cout << GetASCII() << endl;
 }

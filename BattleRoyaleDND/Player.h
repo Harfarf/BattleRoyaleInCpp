@@ -9,5 +9,20 @@ class Player : public Character
 			characterType = CharacterType::Player;
 		}
 		void Attack(Character* target) override;
+
+		string GetASCII() const override
+		{
+			return R"(
+                                   
+                      .vvvvvv.
+                     /  _  _  \
+                    |  --  --  |
+                   (|    ..    |)
+                     \  \__/  /
+                   ___'-.  .-'___
+                 /`    \ \/ /    `\
+                /       |  |       \
+			)";
+		}
 };
 

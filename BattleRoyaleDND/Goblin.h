@@ -9,5 +9,22 @@ class Goblin : public Character
 			characterType = CharacterType::Goblin;
 		}
 		void Attack(Character* target) override;
+
+		string GetASCII() const override
+		{
+			return R"(
+                                    
+                      ,      ,
+                     /(.-""-.)\
+                 |\  \/      \/  /|
+                 | \ / =.  .= \ / |
+                 \( \   o\/o   / )/
+                  \_, '-/  \-' ,_/
+                    /   \__/   \
+                    \ \__/\__/ /
+                  ___\ \|--|/ /___
+                /`    \      /    `\
+			)";
+		}
 };
 

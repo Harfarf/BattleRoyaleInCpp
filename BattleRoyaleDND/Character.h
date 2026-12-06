@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdlib>
 #include <string>
+#include "IDrawable.h"
 using namespace std;
 class Weapon;
 
@@ -14,7 +15,7 @@ enum class CharacterType
 };
 
 
-class Character
+class Character : public IDrawable
 {
 	private:
 		string name;
@@ -31,6 +32,16 @@ class Character
 	public:
 		Character(float str, float man, int hp, float spd, float def, Weapon* weapon, string name);
 		virtual ~Character() = default;
+
+		void DrawAscii() override;
+		string GetASCII() const override
+		{
+			return R"(
+                 O
+                /|\
+                / \
+			)";
+		}
 
 		CharacterType GetCharacterType();
 		void ModifyHealth(int amount);

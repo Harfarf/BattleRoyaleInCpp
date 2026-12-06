@@ -9,5 +9,22 @@ class Giant: public Character
 			characterType = CharacterType::Giant;
 		}
 		void Attack(Character* target) override;
+
+		string GetASCII() const override
+		{
+			return R"(
+                              
+                       .----.
+                     .'      '.
+                    /  _    _  \
+                   |   ()  ()   |
+                   |     /\     |
+                    \  '----'  /
+                  ___'.      .'___
+                 /   / \____/ \   \
+                |   |  |    |  |   |
+                |   |  |    |  |   |
+			)";
+		}
 };
 

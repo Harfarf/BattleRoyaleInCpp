@@ -74,6 +74,7 @@ void GameManager::ConfigurePlayer()
 	player = new Player(20.0f, 10.0f, 150, 0.5f, 10.0f, WeaponManager::getInstance()->GetRandomWeapon(), "Player");
 
 	// Configure player stats
+	player->DrawAscii();
 	playerName = UI::getInstance()->AskString(
 		"\nWhat's gonna be your name?\n"
 	);
@@ -205,7 +206,7 @@ void GameManager::StartBattle()
 				while (!playerTurnFinished)
 				{
 					int choice = UI::getInstance()->ShowMenu(
-						"Your Turn! Battle Menu:",
+						"...\n Your Turn! Battle Menu:",
 						{ "Attack", "Special Attack", "Check Your Stats", "Check Battle Stats"}
 					);
 
@@ -214,6 +215,7 @@ void GameManager::StartBattle()
 					case BattleAction::Attack:
 						target = SelectPlayerTarget(listOfContendants);
 						player->Attack(target);
+						player->DrawAscii();
 						UI::getInstance()->ShowMessage("\n"+
 							CharacterManager::getInstance()->GetCharacterName(attacker) +
 							" attacked to " + CharacterManager::getInstance()->GetCharacterName(target) +
@@ -255,6 +257,7 @@ void GameManager::StartBattle()
 				} while (target == attacker || target->GetHealth() <= 0);
 				//Imprimir Mensaje de ataque
 				attacker->Attack(target);
+				attacker->DrawAscii();
 				UI::getInstance()->ShowMessage(
 					"\n"+ CharacterManager::getInstance()->GetCharacterName(attacker) + 
 					" attacked to "+ CharacterManager::getInstance()->GetCharacterName(target) +

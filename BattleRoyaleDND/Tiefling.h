@@ -9,5 +9,22 @@ class Tiefling: public Character
 			characterType = CharacterType::Tiefling;
 		}
 		void Attack(Character* target) override;
+
+		string GetASCII() const override
+		{
+			return R"(
+                                    
+                       .----.
+                     .'      '.
+                    /  _    _  \
+                   |  (o)  (o)  |
+                  /|     /\     |\
+                 / |   '----'   | \
+                 \/ '.        .' \/
+                   ___\ \__/ /___
+                 /`    \    /    `\
+                /       |  |       \
+			)";
+		}
 };
 

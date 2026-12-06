@@ -28,5 +28,5 @@ WeaponType Weapon::GetWeaponType() {
 
 void Weapon::DrawAscii()
 {
-	cout << GetASCII() << endl;
+	cout << "\x1b[34m" << GetASCII() << "\x1b[0m" << endl;
 }

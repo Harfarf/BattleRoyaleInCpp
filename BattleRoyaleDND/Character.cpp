@@ -102,5 +102,5 @@ void Character::Attack(Character* target)
 
 void Character::DrawAscii()
 {
-	cout << GetASCII() << endl;
+	cout << "\x1b[33m" << GetASCII() << "\x1b[0m" << endl;
 }

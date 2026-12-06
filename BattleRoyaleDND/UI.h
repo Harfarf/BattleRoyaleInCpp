@@ -3,12 +3,14 @@
 #include <vector>
 #include <list>
 #include <iostream>
+#include <stdexcept>
 #include "Character.h"
 #include "WeaponManager.h"
 
 class UI
 {
 	friend class GameManager;
+	friend class WeaponManager;
 
 	private:
 		static UI* instance;
@@ -25,4 +27,3 @@ class UI
 		static UI* getInstance();
 		void ShowMessage(std::string text);
 };
-

@@ -1,19 +1,18 @@
 #include "GameManager.h"
 #include "UI.h"
 
+
 using namespace std;
 
 GameManager* GameManager::instance = nullptr;
 
-GameManager* GameManager::getInstance() 
+GameManager* GameManager::getInstance()
 {
-	if(instance == nullptr)
+	if (instance == nullptr)
 	{
 		instance = new GameManager();
 	}
-
 	return instance;
-
 }
 
 void GameManager::StartGame()
@@ -23,24 +22,23 @@ void GameManager::StartGame()
 	ConfigurePlayer();
 	ConfigureWorld();
 
-	while (endGame != true)
+	while (!endGame)
 	{
 		NextDay();
 	}
 
 	EndGame();
+
+	delete player;
+	player = nullptr;
 }
 
 void GameManager::ConfigureGame()
 {
-	// Configure number of enemies
-	// Configure if you want Random Events or not and the %
-
 	UI::getInstance()->ShowMessage(
 		"\n------ Let's configure the game ------\n"
 	);
 
-	//Limitacion gestionarla en la interfaz grafica
 	numberOfEnemies = UI::getInstance()->AskInt(
 		"\nPlease, select the number of enemies\n",
 		1,
@@ -54,12 +52,11 @@ void GameManager::ConfigureGame()
 	if (wantRandomEvents)
 	{
 		probabilityOfRandomEvents = UI::getInstance()->AskInt(
-			"\nWhith what probability?\n",
+			"\nWith what probability?\n",
 			1,
 			100
 		);
 	}
-		
 }
 
 void GameManager::ConfigurePlayer()
@@ -67,12 +64,17 @@ void GameManager::ConfigurePlayer()
 	UI::getInstance()->ShowMessage(
 		"\n------ Let's configure your character ------\n"
 	);
-	
-	//Manejar puntos de jugador e ir asignando al player las stats que queremos
 
-	player = new Player(20.0f, 10.0f, 150, 0.5f, 10.0f, WeaponManager::getInstance()->GetRandomWeapon(), "Player");
+	player = new Player(
+		20.0f,
+		10.0f,
+		150,
+		0.5f,
+		10.0f,
+		WeaponManager::getInstance()->GetRandomWeapon(),
+		"Player"
+	);
 
-	// Configure player stats
 	player->DrawAscii();
 	playerName = UI::getInstance()->AskString(
 		"\nWhat's gonna be your name?\n"
@@ -81,8 +83,7 @@ void GameManager::ConfigurePlayer()
 
 void GameManager::ConfigureWorld()
 {
-	// Enemy and Weapon Factory
-	for(int i=0; i<numberOfEnemies;i++)
+	for (int i = 0; i < numberOfEnemies; i++)
 	{
 		Character* randomEnemy = CharacterManager::getInstance()->GetRandomEnemy();
 		enemyPool.push_back(randomEnemy);
@@ -92,24 +93,29 @@ void GameManager::ConfigureWorld()
 void GameManager::NextDay()
 {
 	OnSunrise();
-	do {
+
+	do
+	{
 		StartBattle();
-		if (endGame) 
+		if (endGame)
 		{
 			return;
 		}
 		battleEnded = EndBattle();
-	} while (battleEnded != true);
-	
-	OnDayFinished();
+	} while (!battleEnded && !enemyPool.empty());
 
+	if (enemyPool.empty())
+	{
+		endGame = true;
+		win = true;
+		return;
+	}
+
+	OnDayFinished();
 }
 
 void GameManager::OnSunrise()
 {
-	// Increase Daly counter
-	// Check if a random event could happen
-
 	day++;
 
 	UI::getInstance()->ShowMessage(
@@ -118,7 +124,7 @@ void GameManager::OnSunrise()
 
 	if (wantRandomEvents)
 	{
-		float probability = rand() % 100;
+		int probability = rand() % 100;
 		if (probability < probabilityOfRandomEvents)
 		{
 			ConfigureRandomEvent();
@@ -127,70 +133,78 @@ void GameManager::OnSunrise()
 }
 
 void GameManager::ConfigureRandomEvent()
-{
+{	
 	RandomEvents selection = RandomEvents(rand() % 3);
-
 	DrawRandomEventASCII(selection);
+	string eventMessage;
 
 	switch (selection)
 	{
+	case RandomEvents::ReduceAttack:
+		eventMessage = "\nIt started to snow, the strength of all fighters will be reduced\n";
+		player->ModifyStrength(-3);
+		break;
+	case RandomEvents::ReduceDefense:
+		eventMessage = "\nIt started to rain, the defense of all fighters will be reduced\n";
+		player->ModifyDefense(-3);
+		break;
+	case RandomEvents::ReduceMana:
+		eventMessage = "\nIt's very windy, the mana of all fighters will be reduced\n";
+		player->ModifyMana(-3);
+		break;
+	}
+
+	UI::getInstance()->ShowMessage(eventMessage);
+
+	for (Character* enemy : enemyPool)
+	{
+		switch (selection)
+		{
 		case RandomEvents::ReduceAttack:
-			UI::getInstance()->ShowMessage("\nIt started to snow, the strenght of all players will be reduced\n");
-			player->ModifyStrength(-3);
-			for (Character* enemy : enemyPool)
-			{
-				enemy->ModifyStrength(-3);
-			}
+			enemy->ModifyStrength(-3);
 			break;
 		case RandomEvents::ReduceDefense:
-			UI::getInstance()->ShowMessage("\nIt's very windy, the defense of all players will be reduced\n");
-			player->ModifyDefense(-3);
-			for (Character* enemy : enemyPool)
-			{
-				enemy->ModifyDefense(-3);
-			}
+			enemy->ModifyDefense(-3);
 			break;
 		case RandomEvents::ReduceMana:
-			UI::getInstance()->ShowMessage("\nIt started to rain, the mana of all players will be reduced\n");
-			player->ModifyMana(-3);
-			for (Character* enemy : enemyPool)
-			{
-				enemy->ModifyMana(-3);
-			}
+			enemy->ModifyMana(-3);
 			break;
+		}
 	}
 
 }
 
 void GameManager::StartBattle()
 {
-	// Reset turn counter
+	if (enemyPool.empty())
+	{
+		endGame = true;
+		win = true;
+		return;
+	}
+
 	turn = 0;
 	int numberOfContendants = (rand() % 3) + 1;
-	//Sacar de la lista a los enemigos que estaran en combate
-	//Append del player en la lista de Contendants, revisar creacion del player
-
 	if (numberOfContendants > enemyPool.size())
 	{
 		numberOfContendants = enemyPool.size();
 	}
-	
+
 	list<Character*> listOfContendants;
 	list<Character*>::iterator range = next(enemyPool.begin(), numberOfContendants);
-
 	listOfContendants.splice(listOfContendants.end(), enemyPool, enemyPool.begin(), range);
 	listOfContendants.push_back(player);
 
-	UI::getInstance()->ShowMessage("\n" + to_string(numberOfContendants) + " enemies are approaching you, let's let the battle begin!\n\n");
-	
+	UI::getInstance()->ShowMessage(
+		"\n" + to_string(numberOfContendants) + " enemies are approaching you, let's let the battle begin!\n\n"
+	);
+
 	while (listOfContendants.size() > 1)
 	{
-		//gestionar defensa - va a hacerse en las armas
 		turn++;
-
 		UI::getInstance()->ShowMessage("\n ------ Battle turn: " + to_string(turn) + " ------\n\n");
 
-		listOfContendants.sort([](Character* a,  Character* b) {
+		listOfContendants.sort([](Character* a, Character* b) {
 			return a->GetSpeed() > b->GetSpeed();
 			});
 
@@ -217,35 +231,51 @@ void GameManager::StartBattle()
 				{
 					int choice = UI::getInstance()->ShowMenu(
 						"...\n Your Turn! Battle Menu:",
-						{ "Attack", "Special Attack", "Check Your Stats", "Check Battle Stats"}
+						{ "Attack", "Special Attack", "Check Your Stats", "Check Battle Stats" }
 					);
 
 					switch (static_cast<BattleAction>(choice))
 					{
 					case BattleAction::Attack:
 						target = SelectPlayerTarget(listOfContendants);
-						player->Attack(target);
-						player->DrawAscii();
-						UI::getInstance()->ShowMessage("\n"+
-							CharacterManager::getInstance()->GetCharacterName(attacker) +
-							" attacked to " + CharacterManager::getInstance()->GetCharacterName(target) +
-							" (Remaining HP: " + to_string((int)target->GetHealth()) + ")\n"
-						);
-						if (target->GetHealth() <= 0)
+						if (target != nullptr)
 						{
-							UI::getInstance()->ShowMessage("\x1b[31m" + CharacterManager::getInstance()->GetCharacterName(target) + " has died\x1b[0m\n");
+							player->Attack(target);
+							player->DrawAscii();
+							UI::getInstance()->ShowMessage(
+								"\n" + CharacterManager::getInstance()->GetCharacterName(attacker) +
+								" attacked " + CharacterManager::getInstance()->GetCharacterName(target) +
+								" (Remaining HP: " + to_string((int)target->GetHealth()) + ")\n"
+							);
+							if (target->GetHealth() <= 0)
+							{
+								UI::getInstance()->ShowMessage("\x1b[31m" + CharacterManager::getInstance()->GetCharacterName(target) + " has died\x1b[0m\n");
+							}
 						}
 						playerTurnFinished = true;
 						break;
 
 					case BattleAction::SpecialAttack:
-						target = SelectPlayerTarget(listOfContendants);
-						WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), target, player);
-						UI::getInstance()->ShowMessage("\n" +
-							CharacterManager::getInstance()->GetCharacterName(attacker) +
-							" used special attack against " + CharacterManager::getInstance()->GetCharacterName(target) +
-							" (Effect applied: " + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + ")\n"
-						);
+						if (player->GetCurrentWeapon() != nullptr && player->GetCurrentWeapon()->GetWeaponType() == WeaponType::Staff)
+						{
+							WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), player, player);
+							UI::getInstance()->ShowMessage(
+								"\n" + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + "\n"
+							);
+						}
+						else
+						{
+							target = SelectPlayerTarget(listOfContendants);
+							if (target != nullptr)
+							{
+								WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), target, player);
+								UI::getInstance()->ShowMessage(
+									"\n" + CharacterManager::getInstance()->GetCharacterName(attacker) +
+									" used special attack against " + CharacterManager::getInstance()->GetCharacterName(target) +
+									" (Effect applied: " + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + ")\n"
+								);
+							}
+						}
 						playerTurnFinished = true;
 						break;
 
@@ -259,32 +289,35 @@ void GameManager::StartBattle()
 					}
 				}
 			}
-			else 
+			else
 			{
-				//Decidir aleatoriamente a quien ataca cada enemigo o que accion va a tomar
-				Character* target = nullptr;
-
-				do
+				vector<Character*> validTargets;
+				for (Character* candidate : listOfContendants)
 				{
-					int targetIndex = rand() % listOfContendants.size();
-					target = *next(listOfContendants.begin(), targetIndex);
+					if (candidate != attacker && candidate->GetHealth() > 0)
+					{
+						validTargets.push_back(candidate);
+					}
+				}
 
-				} while (target == attacker || target->GetHealth() <= 0);
-				//Imprimir Mensaje de ataque
-				attacker->Attack(target);
-				attacker->DrawAscii();
-				UI::getInstance()->ShowMessage(
-					"\n"+ CharacterManager::getInstance()->GetCharacterName(attacker) + 
-					" attacked to "+ CharacterManager::getInstance()->GetCharacterName(target) +
-					" (Remaining HP: " + to_string((int)target->GetHealth()) + ")\n"
-				);
-				if (target != player && target->GetHealth() <= 0)
+				if (!validTargets.empty())
 				{
-					UI::getInstance()->ShowMessage("\x1b[31m" + CharacterManager::getInstance()->GetCharacterName(target) + " has died\x1b[0m\n");
+					Character* target = validTargets[rand() % validTargets.size()];
+					attacker->Attack(target);
+					attacker->DrawAscii();
+					UI::getInstance()->ShowMessage(
+						"\n" + CharacterManager::getInstance()->GetCharacterName(attacker) +
+						" attacked " + CharacterManager::getInstance()->GetCharacterName(target) +
+						" (Remaining HP: " + to_string((int)target->GetHealth()) + ")\n"
+					);
+					if (target != player && target->GetHealth() <= 0)
+					{
+						UI::getInstance()->ShowMessage("\x1b[31m" + CharacterManager::getInstance()->GetCharacterName(target) + " has died\x1b[0m\n");
+					}
 				}
 			}
-
 		}
+
 		listOfContendants.remove_if([this](Character* c) {
 			if (c->GetHealth() <= 0)
 			{
@@ -309,20 +342,15 @@ void GameManager::StartBattle()
 	{
 		endGame = true;
 		win = true;
-		return;
 	}
 }
 
 bool GameManager::EndBattle()
 {
-
-	// Mangar arma? y bajar durabilidad
-	
-	bool swapWeapon;
 	Weapon* fallenWeapon = WeaponManager::getInstance()->GetRandomWeapon();
 	string currentWeaponName = WeaponManager::getInstance()->GetWeaponName(player->GetCurrentWeapon());
 	fallenWeapon->DrawAscii();
-	swapWeapon = UI::getInstance()->AskBool(
+	bool swapWeapon = UI::getInstance()->AskBool(
 		"\nYou've found a " + WeaponManager::getInstance()->GetWeaponName(fallenWeapon) + " from the fallen enemies. You are wearing a " + currentWeaponName + ", do you want to swap it?\n"
 	);
 
@@ -332,37 +360,32 @@ bool GameManager::EndBattle()
 	}
 	else
 	{
+		delete fallenWeapon;
 		Weapon* currentWeapon = player->GetCurrentWeapon();
 		WeaponManager::getInstance()->ReduceWeaponDurability(currentWeapon, 1.0);
 		player->AssignWeapon(currentWeapon);
 	}
 
-	//Do you want to hide or seach for more battle? CIN
-
-	endBattleDecision = UI::getInstance()->AskBool(
+	bool hideAndHeal = UI::getInstance()->AskBool(
 		"\nDo you rather hide and heal until tomorrow? Or go for another battle to gain strength?\n"
 	);
 
-
-	if (endBattleDecision)
+	if (hideAndHeal)
 	{
 		// Heal
 		CharacterManager::getInstance()->ModifyCharacterHealth(player, 10);
 		return true;
 	}
-	else 
+	else
 	{
 		player->ModifyStrength(3);
 		UI::getInstance()->ShowMessage("\nYou feel stronger. Strength +3\n");
 		return false;
 	}
-
 }
 
 void GameManager::OnDayFinished()
 {
-	// Clear from the pool and print some random deaths among the battlefield reset timers
-
 	if (enemyPool.empty())
 	{
 		endGame = true;
@@ -370,62 +393,74 @@ void GameManager::OnDayFinished()
 		return;
 	}
 
-	UI::getInstance()->ShowMessage("\n--#-- You've survived to day " + to_string(day) + " --#--\n");
+	UI::getInstance()->ShowMessage("\n--#-- You've survived day " + to_string(day) + " --#--\n");
 
 	int numberOfRandomDeaths = (rand() % 10) + 1;
-
 	if (numberOfRandomDeaths > enemyPool.size())
 	{
 		numberOfRandomDeaths = enemyPool.size();
 	}
+
 	for (int i = 0; i < numberOfRandomDeaths; i++)
 	{
 		Character* enemyToKill = *enemyPool.begin();
-		UI::getInstance()->ShowMessage("\nThis " + CharacterManager::getInstance()->GetCharacterName(enemyToKill) + " haven't survived the day\n");
+		UI::getInstance()->ShowMessage(
+			"\nThis " + CharacterManager::getInstance()->GetCharacterName(enemyToKill) + " didn't survive the day\n"
+		);
 		enemyPool.remove(enemyToKill);
 		delete enemyToKill;
 	}
-
+	
 	if (enemyPool.empty())
 	{
 		endGame = true;
 		win = true;
 	}
-
 }
 
 void GameManager::EndGame()
 {
-	if(win)
+	if (win)
 	{
 		UI::getInstance()->ShowMessage(
-			"\nCongrats! You have conquered the battlefild!!\n You survived " 
-			+ to_string(numberOfEnemies) + " enemies in " + to_string(day) + " days\n"
+			"\nCongrats! You have conquered the battlefield!!\nYou faced " +
+			to_string(numberOfEnemies) + " enemies in " + to_string(day) + " days\n"
 		);
 		DrawGameWonASCII();
 	}
 	else
 	{
-		UI::getInstance()->ShowMessage("\nSorry, you have lost\n You survived "
-			+ to_string(numberOfEnemies) + " enemies in " + to_string(day) + " days\n"
+		UI::getInstance()->ShowMessage(
+			"\nSorry, you have lost\nYou lasted " +
+			to_string(day) + " days, " + to_string(numberOfEnemies) + " enemies remained\n"
 		);
 		DrawGameOverASCII();
 	}
 }
 
-Character* GameManager::SelectPlayerTarget(list<Character*> listOfContendants) {
+Character* GameManager::SelectPlayerTarget(list<Character*> listOfContendants)
+{
 	vector<Character*> validTargets;
 	vector<string> targetNames;
 
-	for (Character* c : listOfContendants) {
-		if (c != player && c->GetHealth() > 0) {
+	for (Character* c : listOfContendants)
+	{
+		if (c != player && c->GetHealth() > 0)
+		{
 			validTargets.push_back(c);
-			targetNames.push_back(CharacterManager::getInstance()->GetCharacterName(c) + " (HP: " + to_string((int)c->GetHealth()) + ")");
+			targetNames.push_back(
+				CharacterManager::getInstance()->GetCharacterName(c) +
+				" (HP: " + to_string((int)c->GetHealth()) + ")"
+			);
 		}
 	}
 
-	int choice = UI::getInstance()->ShowMenu("\nSelect Your Target:", targetNames);
+	if (validTargets.empty())
+	{
+		return nullptr;
+	}
 
+	int choice = UI::getInstance()->ShowMenu("\nSelect Your Target:", targetNames);
 	return validTargets[choice];
 }
 

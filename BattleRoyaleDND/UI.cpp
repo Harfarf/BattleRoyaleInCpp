@@ -1,104 +1,131 @@
 #include "UI.h"
+#include "CharacterManager.h"
+#include <limits>
 
 using namespace std;
-
 
 UI* UI::instance = nullptr;
 
 UI* UI::getInstance()
 {
-    if (instance == nullptr)
-    {
-        instance = new UI();
-    }
-
-    return instance;
-
+	if (instance == nullptr)
+	{
+		instance = new UI();
+	}
+	return instance;
 }
 
 int UI::ShowMenu(string title, vector<string> options)
 {
-    ShowMessage("\n" + title + "\n");
+	if (options.empty())
+	{
+		return -1;
+	}
 
-    for (int i = 0; i < options.size(); ++i)
-    {
-        ShowMessage(std::to_string(i + 1) + ". " + options[i] + "\n");
-    }
+	ShowMessage("\n" + title + "\n");
 
-    int choice = AskInt("Select an option: ", 1, static_cast<int>(options.size()));
+	for (int i = 0; i < options.size(); ++i)
+	{
+		ShowMessage(to_string(i + 1) + ". " + options[i] + "\n");
+	}
 
-    return choice-1;
+	int choice = AskInt("Select an option: ", 1, static_cast<int>(options.size()));
+	return choice - 1;
 }
 
 void UI::ShowMessage(string text)
 {
-    cout << text;
+	cout << text;
 }
 
 void UI::DisplayCharacterStats(Character* character)
 {
-    ShowMessage("\n--- CHARACTER STATS ---\n");
+	if (character == nullptr)
+	{
+		return;
+	}
 
-    ShowMessage("Health: " + to_string(character->GetHealth()) + "\n");
-    ShowMessage("Strenght: " + to_string(character->GetStrength()) + "\n");
-    ShowMessage("Mana: " + to_string(character->GetMana()) + "\n");
-    ShowMessage("Defense: " + to_string(character->GetDefense()) + "\n");
-
-    ShowMessage("\nWeapon: " + WeaponManager::getInstance()->GetWeaponName(character->GetCurrentWeapon()) + "\n");
-    
-    ShowMessage("-----------------------\n");
+	ShowMessage("\n--- CHARACTER STATS ---\n");
+	ShowMessage("Health: " + to_string(character->GetHealth()) + "\n");
+	ShowMessage("Strength: " + to_string(character->GetStrength()) + "\n");
+	ShowMessage("Mana: " + to_string(character->GetMana()) + "\n");
+	ShowMessage("Defense: " + to_string(character->GetDefense()) + "\n");
+	ShowMessage("\nWeapon: " + WeaponManager::getInstance()->GetWeaponName(character->GetCurrentWeapon()) + "\n");
+	ShowMessage("-----------------------\n");
 }
 
 void UI::DisplayBattleStatus(list<Character*> contendants, int turn)
 {
-    ShowMessage("\n=== TURN " + to_string(turn) + " STATUS ===\n");
-    for (Character* c : contendants)
-    {
-        if (c->GetHealth() > 0)
-        {
-            string type = (c->GetCharacterType() == CharacterType::Player) ? "[YOU] " : "[ENEMY] ";
-            ShowMessage(type + "HP: " + to_string(c->GetHealth()) + "\n");
-        }
-    }
-    ShowMessage("=====================\n");
+	ShowMessage("\n=== TURN " + to_string(turn) + " STATUS ===\n");
+	for (Character* c : contendants)
+	{
+		if (c->GetHealth() > 0)
+		{
+			string type = (c->GetCharacterType() == CharacterType::Player) ? "\n[YOU] " : "\n[ENEMY] ";
+			ShowMessage(type + CharacterManager::getInstance()->GetCharacterName(c) 
+				+ "\n - HP: " + to_string(c->GetHealth()) + "\n"+
+				+ " - Strength: " + to_string(c->GetStrength()) + "\n" +
+				+ " - Speed: " + to_string(c->GetSpeed()) + "\n" +
+				+ " - Defense: " + to_string(c->GetDefense()) + "\n" +
+				+ " - Mana: " + to_string(c->GetMana())
+				+ "\n");
+		}
+	}
+	ShowMessage("\n Current Attack Order: ");
+
+	int num = 0;
+	for (Character* c : contendants)
+	{
+		ShowMessage(" " + to_string(num++)+ " " + c->GetName() + " ");
+	}
+
+	ShowMessage("\n=====================\n");
 }
 
 int UI::AskInt(string reason, int min, int max)
 {
-    int value;
-    while (true)
-    {
-        ShowMessage(reason + " (" + to_string(min) + "-" + to_string(max) + "): ");
+	int value;
+	while (true)
+	{
+		ShowMessage(reason + " (" + to_string(min) + "-" + to_string(max) + "): ");
+		try
+		{
+			if (cin >> value && value >= min && value <= max)
+			{
+				cin.ignore(numeric_limits<streamsize>::max(), '\n');
+				return value;
+			}
+		}
+		catch (exception)
+		{
+			ShowMessage("Invalid input. Please enter a valid number between " + to_string(min) + " and " + to_string(max) + ".\n");
+		}
 
-        if (cin >> value && value >= min && value <= max)
-        {
-            return value;
-        }
-
-        ShowMessage("Invalid input. Please enter a valid number between " + to_string(min) + " and " + to_string(max) + ".\n");
-        cin.clear();
-    }
+		ShowMessage("Invalid input. Please enter a valid number between " + to_string(min) + " and " + to_string(max) + ".\n");
+		cin.clear();
+		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+	}
 }
 
 bool UI::AskBool(string reason)
 {
-    while (true)
+	while (true)
     {
         ShowMessage(reason + " (y/n): ");
         string input;
         getline(cin >> ws, input);
 
-        if (input == "y")
-        {
-            return true;
-        }
-        if (input == "n")
-        {
-            return false;
-        }
+		if (input == "y")
+		{
+			return true;
+		}
+		if (input == "n")
+		{
+			return false;
+		}
 
-        ShowMessage("Invalid input. Please answer with 'y' (yes) or 'n' (no).\n");
-    }
+		ShowMessage("Invalid input. Please answer with 'y' (yes) or 'n' (no).\n");
+	}
 }
 
 string UI::AskString(string reason)
@@ -108,12 +135,12 @@ string UI::AskString(string reason)
     {
         ShowMessage(reason);
         getline(cin >> ws, input);
+		
+		if (!input.empty())
+		{
+			return input;
+		}
 
-        if (!input.empty())
-        {
-            return input;
-        }
-
-        ShowMessage("Input cannot be empty. Please try again.\n");
-    }
+		ShowMessage("Input cannot be empty. Please try again.\n");
+	}
 }

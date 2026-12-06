@@ -3,6 +3,7 @@
 #include <list>
 #include <cstdlib>
 #include <typeinfo>
+#include "UI.h"
 #include "CharacterManager.h"
 #include "WeaponManager.h"
 #include "Player.h"
@@ -28,7 +29,6 @@ class GameManager
 		int numberOfEnemies = 99;
 		bool wantRandomEvents = false;
 		int probabilityOfRandomEvents = 50;
-		bool endBattleDecision;
 		bool endGame = false;
 		bool win = false;
 		Player* player;
@@ -62,4 +62,3 @@ class GameManager
 		static GameManager* getInstance();
 		void StartGame();
 };
-

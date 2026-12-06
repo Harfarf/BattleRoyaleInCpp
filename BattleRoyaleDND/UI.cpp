@@ -160,18 +160,18 @@ void UI::DrawRandomEventASCII(RandomEvents event)
 		break;
 		case RandomEvents::ReduceDefense:
 			ShowMessage("\x1b[35m" + string(R"(
-                 .--.  ~ ~ ~>
-              .-(    ).  ~ ~ ~ ~>
-             (___.__)__) ~ ~ ~>
-			)") + "\x1b[0m\n");
-		break;
-		case RandomEvents::ReduceMana:
-			ShowMessage("\x1b[35m" + string(R"(
                   .--.
                .-(    ).
               (___.__)__)
                ' ' ' ' '
                 ' ' ' ' '
+			)") + "\x1b[0m\n");
+		break;
+		case RandomEvents::ReduceMana:
+			ShowMessage("\x1b[35m" + string(R"(
+                 .--.  ~ ~ ~>
+              .-(    ).  ~ ~ ~ ~>
+             (___.__)__) ~ ~ ~>
 			)") + "\x1b[0m\n");
 		break;
 	}

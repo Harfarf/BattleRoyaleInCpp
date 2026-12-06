@@ -112,7 +112,7 @@ void GameManager::OnSunrise()
 	day++;
 
 	UI::getInstance()->ShowMessage(
-		"\n-#-#-# Day " +to_string(day)+ " #-#-#-\n"
+		"\n\n---------------------\n|#-#-#- Day " +to_string(day)+ " -#-#-#|\n---------------------"
 	);
 
 	if (wantRandomEvents)

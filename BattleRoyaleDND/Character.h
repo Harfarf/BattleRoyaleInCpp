@@ -1,5 +1,8 @@
 #pragma once
 #include <cstdlib>
+#include <string>
+#include "IDrawable.h"
+using namespace std;
 class Weapon;
 
 enum class CharacterType
@@ -12,9 +15,10 @@ enum class CharacterType
 };
 
 
-class Character
+class Character : public IDrawable
 {
 	private:
+		string name;
 		int health = 100;
 		float strength;
 		float mana;
@@ -26,8 +30,18 @@ class Character
 		CharacterType characterType;
 
 	public:
-		Character(float str, float man, int hp, float spd, float def, Weapon* weapon);
+		Character(float str, float man, int hp, float spd, float def, Weapon* weapon, string name);
 		virtual ~Character() = default;
+
+		void DrawAscii() override;
+		string GetASCII() const override
+		{
+			return R"(
+                 O
+                /|\
+                / \
+			)";
+		}
 
 		CharacterType GetCharacterType();
 		void ModifyHealth(int amount);
@@ -41,8 +55,8 @@ class Character
 		float GetStrength();
 		float GetSpeed();
 		float GetDefense();
+		string GetName();
 		Weapon* GetCurrentWeapon();
 		virtual void Attack(Character* target) = 0;
-		virtual void Die() = 0;
 };
 

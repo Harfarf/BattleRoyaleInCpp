@@ -1,4 +1,5 @@
 #include "WeaponManager.h"
+#include "UI.h"
 
 #include "Sword.h"
 #include "Axe.h"
@@ -25,16 +26,16 @@ Weapon* WeaponManager::GetRandomWeapon()
     switch (randomWeapon)
     {
         case WeaponType::Sword:
-            return new Sword(15.0f, 100.0f, 0.5f); //TODO: Adjust proper values randomized¿?
+            return new Sword(15.0f, 120.0f, 0.25f);
 
         case WeaponType::Axe:
-			return new Axe(20.0f, 120.0f, 0.3f);
+            return new Axe(22.0f, 100.0f, 0.10f);
 
         case WeaponType::Wand:
-			return new Wand(12.0f, 80.0f);
+            return new Wand(12.0f, 80.0f);
 
         case WeaponType::Staff:
-			return new Staff(18.0f, 110.0f);
+            return new Staff(16.0f, 130.0f);
 
         default:
             return nullptr; // No weapon
@@ -51,18 +52,21 @@ void WeaponManager::ReduceWeaponDurability(Weapon*& weapon, float amount)
     {
         delete weapon;
         weapon = nullptr;
+        UI::getInstance()->ShowMessage(
+            "Your weapon has broken!\n"
+        );
     }
 }
 
-bool WeaponManager::TriggerSpecialAttack(Weapon* weapon, Character* target)
+bool WeaponManager::TriggerSpecialAttack(Weapon* weapon, Character* target, Character* attacker)
 {
 	if (weapon == nullptr || target == nullptr) return false;
 
-	(*weapon).SpecialAttack(target);
+	(*weapon).SpecialAttack(target, attacker);
     return true;
 }
 
-bool WeaponManager::TriggerMagicalAttack(Weapon* weapon, Character* target)
+bool WeaponManager::TriggerMagicalAttack(Weapon* weapon, Character* target, Character* attacker)
 {
 	if (weapon == nullptr || target == nullptr) return false;
 
@@ -70,7 +74,7 @@ bool WeaponManager::TriggerMagicalAttack(Weapon* weapon, Character* target)
 
     if (magicalWeapon == nullptr) return false; // Not a magical weapon
 
-    (*magicalWeapon).MagicalAttack(target);
+    (*magicalWeapon).MagicalAttack(target, attacker);
 }
 
 
@@ -104,8 +108,14 @@ string WeaponManager::GetWeaponActionText(Weapon* weapon)
 	case WeaponType::Wand:
 		return "Attack Reduced";
 	case WeaponType::Staff:
-		return "Healed!";
+		return "You Healed yourself!";
 	default:
 		return "Unknown";
 	}
+}
+
+float WeaponManager::GetWeaponDamage(Weapon* weapon)
+{
+	if (weapon == nullptr) return 0.0f;
+	return weapon->GetDamage();
 }

@@ -2,10 +2,5 @@
 
 void Giant::Attack(Character* target)
 {
-	(*target).ModifyHealth(-GetStrength()); //TODO: Adjust final value
-}
-
-void Giant::Die()
-{
-
+	Character::Attack(target);
 }

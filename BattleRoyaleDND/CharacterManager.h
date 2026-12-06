@@ -1,5 +1,6 @@
 #pragma once
-#include <String>
+using namespace std;
+#include <string>
 #include "Character.h"
 
 class CharacterManager
@@ -7,6 +8,7 @@ class CharacterManager
     private:
         static CharacterManager* instance;
         CharacterManager() = default;
+        string GetRandomEnemyName(CharacterType type);
 
     public:
         CharacterManager(const CharacterManager&) = delete;

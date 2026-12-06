@@ -166,6 +166,7 @@
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="Giant.h" />
     <ClInclude Include="Goblin.h" />
+    <ClInclude Include="IDrawable.h" />
     <ClInclude Include="MagicalWeapon.h" />
     <ClInclude Include="PhysicalWeapon.h" />
     <ClInclude Include="Player.h" />

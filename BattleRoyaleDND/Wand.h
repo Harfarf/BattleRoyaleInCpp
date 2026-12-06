@@ -14,5 +14,16 @@ class Wand : public MagicalWeapon
             weaponType = WeaponType::Wand;
         }
         void SpecialAttack(Character* target, Character* attacker) override;
+
+        string GetASCII() const override
+        {
+            return R"(
+                                        *        *     *
+                                       / \    *
+                    O===============< * > *    *
+                                       \ /    *       *
+                                        *          *     *
+			)";
+        }
 };
 

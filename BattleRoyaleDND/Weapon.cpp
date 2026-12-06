@@ -1,4 +1,5 @@
 #include "Weapon.h"
+#include <iostream>
 
 Weapon::Weapon(float damage, float durability)
 	: damage(damage), durability(durability)
@@ -23,4 +24,9 @@ void Weapon::ReduceDurability(float amount) {
 
 WeaponType Weapon::GetWeaponType() {
 	return weaponType;
+}
+
+void Weapon::DrawAscii()
+{
+	cout << GetASCII() << endl;
 }

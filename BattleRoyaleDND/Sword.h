@@ -13,5 +13,15 @@ class Sword : public PhysicalWeapon
             weaponType = WeaponType::Sword;
         }
         void SpecialAttack(Character* target, Character* attacker) override;
+
+        string GetASCII() const override
+        {
+            return R"( 
+                         __
+                  ____  |  |______________________
+                 (____)=|  |______________________\
+                        |__|
+			)";
+        }
 };
 

@@ -366,14 +366,15 @@ void GameManager::EndGame()
 			"\nCongrats! You have conquered the battlefild!!\n You survived " 
 			+ to_string(numberOfEnemies) + " enemies in " + to_string(day) + " days\n"
 		);
+		DrawGameWonASCII();
 	}
 	else
 	{
 		UI::getInstance()->ShowMessage("\nSorry, you have lost\n You survived "
 			+ to_string(numberOfEnemies) + " enemies in " + to_string(day) + " days\n"
 		);
+		DrawGameOverASCII();
 	}
-	DrawGameOverASCII();
 }
 
 Character* GameManager::SelectPlayerTarget(list<Character*> listOfContendants) {

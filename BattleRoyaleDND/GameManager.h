@@ -47,6 +47,15 @@ class GameManager
                 `___/|_n_||_|_|_|___>  \___/|__/|___|_\_\
             )" << endl;
 		}
+		void DrawGameWonASCII() const
+		{
+			cout << R"(
+                  _ _ _  ___  ___  ___  ___ __ __  ___
+                 | | | |/  _||_ _||   || . \\ \ /  | |
+                 | ' | || <_/ | | | O ||   / \ /   | |
+                  \_/|_|\___/ |_| `___'|_\_\ |_|    O
+            )" << endl;
+		}
 		void DrawGameStartASCII() const
 		{
 			cout << R"(

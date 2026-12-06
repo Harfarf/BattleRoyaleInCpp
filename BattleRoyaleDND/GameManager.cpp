@@ -127,7 +127,7 @@ void GameManager::OnSunrise()
 
 void GameManager::ConfigureRandomEvent()
 {
-	RandomEvents selection = RandomEvents(rand() % 4);
+	RandomEvents selection = RandomEvents(rand() % 3);
 
 	DrawRandomEventASCII(selection);
 
@@ -142,8 +142,6 @@ void GameManager::ConfigureRandomEvent()
 		case RandomEvents::ReduceMana:
 			UI::getInstance()->ShowMessage("\nIt statred to rain, the defense of all players will be reduced\n");
 			break;
-		default:
-			UI::getInstance()->ShowMessage("\nIt started to snow, the strenght of all players will be reduced\n");
 	}
 	
 	for (Character* enemy : enemyPool)
@@ -159,8 +157,6 @@ void GameManager::ConfigureRandomEvent()
 			case RandomEvents::ReduceMana:
 				enemy->ModifyMana(-3);
 				break;
-			default:
-				enemy->ModifyStrength(-3);
 		}
 	}
 
@@ -205,6 +201,11 @@ void GameManager::StartBattle()
 				endGame = true;
 				UI::getInstance()->ShowMessage("\n\nThe player has died\n\n");
 				return;
+			}
+
+			if (attacker->GetHealth() <= 0)
+			{
+				continue;
 			} 
 
 			if (attacker->GetCharacterType() == CharacterType::Player)
@@ -230,6 +231,10 @@ void GameManager::StartBattle()
 							" attacked to " + CharacterManager::getInstance()->GetCharacterName(target) +
 							" (Remaining HP: " + to_string((int)target->GetHealth()) + ")\n"
 						);
+						if (target->GetHealth() <= 0)
+						{
+							UI::getInstance()->ShowMessage(CharacterManager::getInstance()->GetCharacterName(target) + " has died\n");
+						}
 						playerTurnFinished = true;
 						break;
 
@@ -272,6 +277,10 @@ void GameManager::StartBattle()
 					" attacked to "+ CharacterManager::getInstance()->GetCharacterName(target) +
 					" (Remaining HP: " + to_string((int)target->GetHealth()) + ")\n"
 				);
+				if (target != player && target->GetHealth() <= 0)
+				{
+					UI::getInstance()->ShowMessage(CharacterManager::getInstance()->GetCharacterName(target) + " has died\n");
+				}
 			}
 
 		}
@@ -328,13 +337,13 @@ bool GameManager::EndBattle()
 	if (endBattleDecision)
 	{
 		// Heal
-		player->ModifyHealth(10);
+		CharacterManager::getInstance()->ModifyCharacterHealth(player, 10);
 		return true;
 	}
 	else 
 	{
 		// Boost Player Stats
-		player->ModifyStrength(10.0);
+		CharacterManager::getInstance()->ModifyCharacterHealth(player, 10);
 		return false;
 	}
 
@@ -432,8 +441,6 @@ void GameManager::DrawRandomEventASCII(RandomEvents event)
                ' ' ' ' '
                 ' ' ' ' '
 			)" << "\x1b[0m" << endl;
-		break;
-		default:
 		break;
 	}
 }

@@ -1,4 +1,5 @@
 #include "Character.h"
+#include "CharacterManager.h"
 #include "Weapon.h"
 #include "PhysicalWeapon.h"
 #include "WeaponManager.h"
@@ -30,7 +31,7 @@ void Character::ModifyMana(float amount)
 		mana = 0;
 	}
 }
-void Character::ModifyHealth(int amount)
+bool Character::ModifyHealth(int amount)
 {
     if (amount < 0 && currentWeapon != nullptr)
     {
@@ -38,7 +39,7 @@ void Character::ModifyHealth(int amount)
 
         if (physicalWeapon != nullptr && (*physicalWeapon).CanBlockAttack())
         {
-            return; // Attack blocked
+            return false; // Attack blocked
         }
     }
 
@@ -48,6 +49,7 @@ void Character::ModifyHealth(int amount)
     {
         health = 0;
     }
+	return true;
 }
 void Character::AssignWeapon(Weapon* weapon)
 {
@@ -96,7 +98,7 @@ void Character::Attack(Character* target)
 	{
 		float weaponDamage = WeaponManager::getInstance()->GetWeaponDamage(GetCurrentWeapon());
 		int totalDamage = weaponDamage + GetStrength();
-		(*target).ModifyHealth(-totalDamage);
+		CharacterManager::getInstance()->ModifyCharacterHealth(target, -totalDamage);
 	}
 }
 

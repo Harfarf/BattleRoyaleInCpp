@@ -10,6 +10,7 @@ class UI
 {
 	friend class GameManager;
 	friend class WeaponManager;
+	friend class CharacterManager;
 
 	private:
 		static UI* instance;

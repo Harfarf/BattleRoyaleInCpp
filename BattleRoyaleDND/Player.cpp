@@ -1,6 +1,11 @@
 #include "Player.h"
+#include <iostream>
 
 void Player::Attack(Character* target)
 {
-	(*target).ModifyHealth(-GetStrength());//TODO: define what is exactly attack
+	Character::Attack(target);
+}
+
+void Player::DrawAscii() {
+	std::cout << "\x1b[36m" << GetASCII() << "\x1b[0m\n";
 }

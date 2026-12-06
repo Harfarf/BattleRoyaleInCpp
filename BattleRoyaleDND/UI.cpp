@@ -63,10 +63,10 @@ void UI::DisplayBattleStatus(list<Character*> contendants, int turn)
 		{
 			string type = (c->GetCharacterType() == CharacterType::Player) ? "[YOU] " : "[ENEMY] ";
 			ShowMessage(type + CharacterManager::getInstance()->GetCharacterName(c) 
-				+ " - HP: " + to_string(c->GetHealth()) 
-				+ " - Strength: " + to_string(c->GetStrength()) 
-				+ " - Speed: " + to_string(c->GetDefense())
-				+ " - Defense: " + to_string(c->GetDefense())
+				+ " - HP: " + to_string(c->GetHealth()) + "\n"+
+				+ " - Strength: " + to_string(c->GetStrength()) + "\n" +
+				+ " - Speed: " + to_string(c->GetSpeed()) + "\n" +
+				+ " - Defense: " + to_string(c->GetDefense()) + "\n" +
 				+ " - Mana: " + to_string(c->GetMana())
 				+ "\n");
 		}

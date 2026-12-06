@@ -126,8 +126,8 @@ void GameManager::OnSunrise()
 
 	if (wantRandomEvents)
 	{
-		int roll = rand() % 100;
-		if (roll < probabilityOfRandomEvents)
+		int probability = rand() % 100;
+		if (probability < probabilityOfRandomEvents)
 		{
 			ConfigureRandomEvent();
 		}
@@ -213,7 +213,7 @@ void GameManager::StartBattle()
 		UI::getInstance()->ShowMessage("\n ------ Battle turn: " + to_string(turn) + " ------\n\n");
 
 		listOfContendants.sort([](Character* a, Character* b) {
-			return a->GetSpeed() < b->GetSpeed();
+			return a->GetSpeed() > b->GetSpeed();
 			});
 
 		for (Character* attacker : listOfContendants)
@@ -249,13 +249,22 @@ void GameManager::StartBattle()
 						break;
 
 					case BattleAction::SpecialAttack:
-						target = SelectPlayerTarget(listOfContendants);
-						WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), target, player);
-						UI::getInstance()->ShowMessage(
-							"\n" + CharacterManager::getInstance()->GetCharacterName(attacker) +
-							" used special attack against " + CharacterManager::getInstance()->GetCharacterName(target) +
-							" (Effect applied: " + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + ")\n"
-						);
+						if (player->GetCurrentWeapon()->GetWeaponType() != WeaponType::Staff)
+						{
+							target = SelectPlayerTarget(listOfContendants);
+							WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), target, player);
+							UI::getInstance()->ShowMessage(
+								"\n" + CharacterManager::getInstance()->GetCharacterName(attacker) +
+								" used special attack against " + CharacterManager::getInstance()->GetCharacterName(target) +
+								" (Effect applied: " + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + ")\n"
+							);
+						}
+						else {
+							WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), player, player);
+							UI::getInstance()->ShowMessage(
+								"\n"+WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + "\n"
+							);
+						}
 						playerTurnFinished = true;
 						break;
 

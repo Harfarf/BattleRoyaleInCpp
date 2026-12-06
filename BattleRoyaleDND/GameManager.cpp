@@ -199,7 +199,7 @@ void GameManager::StartBattle()
 			if (player->GetHealth() <= 0) 
 			{
 				endGame = true;
-				UI::getInstance()->ShowMessage("\n\nThe player has died\n\n");
+				UI::getInstance()->ShowMessage("\n\n\x1b[31mThe player has died\x1b[0m\n\n");
 				return;
 			}
 
@@ -233,7 +233,7 @@ void GameManager::StartBattle()
 						);
 						if (target->GetHealth() <= 0)
 						{
-							UI::getInstance()->ShowMessage(CharacterManager::getInstance()->GetCharacterName(target) + " has died\n");
+							UI::getInstance()->ShowMessage("\x1b[31m" + CharacterManager::getInstance()->GetCharacterName(target) + " has died\x1b[0m\n");
 						}
 						playerTurnFinished = true;
 						break;
@@ -279,7 +279,7 @@ void GameManager::StartBattle()
 				);
 				if (target != player && target->GetHealth() <= 0)
 				{
-					UI::getInstance()->ShowMessage(CharacterManager::getInstance()->GetCharacterName(target) + " has died\n");
+					UI::getInstance()->ShowMessage("\x1b[31m" + CharacterManager::getInstance()->GetCharacterName(target) + " has died\x1b[0m\n");
 				}
 			}
 
@@ -295,6 +295,13 @@ void GameManager::StartBattle()
 			}
 			return false;
 			});
+
+		if (player->GetHealth() <= 0)
+		{
+			endGame = true;
+			UI::getInstance()->ShowMessage("\n\n\x1b[31mThe player has died\x1b[0m\n\n");
+			return;
+		}
 	}
 
 	if (enemyPool.empty())
@@ -312,9 +319,10 @@ bool GameManager::EndBattle()
 	
 	bool swapWeapon;
 	Weapon* fallenWeapon = WeaponManager::getInstance()->GetRandomWeapon();
+	string currentWeaponName = WeaponManager::getInstance()->GetWeaponName(player->GetCurrentWeapon());
 	fallenWeapon->DrawAscii();
 	swapWeapon = UI::getInstance()->AskBool(
-		"\nYou've found a " + WeaponManager::getInstance()->GetWeaponName(fallenWeapon) + " from the fallen enemies, do you want to swap it?\n"
+		"\nYou've found a " + WeaponManager::getInstance()->GetWeaponName(fallenWeapon) + " from the fallen enemies. You are wearing a " + currentWeaponName + ", do you want to swap it?\n"
 	);
 
 	if (swapWeapon)

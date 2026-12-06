@@ -247,6 +247,7 @@ void GameManager::StartBattle()
 							" used special attack against " + CharacterManager::getInstance()->GetCharacterName(target) +
 							" (Effect applied: " + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + ")\n"
 						);
+						playerTurnFinished = true;
 						break;
 
 					case BattleAction::CheckPlayerStats:

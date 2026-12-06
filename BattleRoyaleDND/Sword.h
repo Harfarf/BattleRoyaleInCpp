@@ -4,6 +4,7 @@
 class Sword : public PhysicalWeapon
 {
     private:
+		float speedReduction = -0.2f;
         void ReduceSpeed(Character* character);
 
     public:
@@ -11,6 +12,6 @@ class Sword : public PhysicalWeapon
         {
             weaponType = WeaponType::Sword;
         }
-        void SpecialAttack(Character* target) override;
+        void SpecialAttack(Character* target, Character* attacker) override;
 };
 

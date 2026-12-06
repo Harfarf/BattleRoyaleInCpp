@@ -1,11 +1,12 @@
 #include "Wand.h"
 
-void Wand::ReduceAttack(Character* target)
+void Wand::ReduceAttack(Character* target, Character* attacker)
 {
-	target->ModifyStrength(-5); // Reduce the target's strength by 5 points
+	target->ModifyStrength(strengthReduction);
+	(*attacker).ModifyMana(manaCost);
 }
 
-void Wand::SpecialAttack(Character* target)
+void Wand::SpecialAttack(Character* target, Character* attacker)
 {
-	ReduceAttack(target);
+	ReduceAttack(target, attacker);
 }

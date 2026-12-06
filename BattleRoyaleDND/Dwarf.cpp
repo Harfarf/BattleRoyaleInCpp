@@ -2,10 +2,5 @@
 
 void Dwarf::Attack(Character* target)
 {
-	(*target).ModifyHealth(-GetStrength()); //TODO: Adjust final value
-}
-
-void Dwarf::Die()
-{
-
+	Character::Attack(target);
 }

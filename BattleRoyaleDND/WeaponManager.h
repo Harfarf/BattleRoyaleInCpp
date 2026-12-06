@@ -1,5 +1,5 @@
 #pragma once
-#include <String>
+#include <string>
 #include "Weapon.h"
 
 class WeaponManager
@@ -15,8 +15,9 @@ class WeaponManager
 		Weapon* GetRandomWeapon();
 		void ReduceWeaponDurability(Weapon*& weapon, float amount);
 
-		bool TriggerSpecialAttack(Weapon* weapon, Character* target);
-		bool TriggerMagicalAttack(Weapon* weapon, Character* target);
+		bool TriggerSpecialAttack(Weapon* weapon, Character* target, Character* attacker);
+		bool TriggerMagicalAttack(Weapon* weapon, Character* target, Character* attacker);
 		string GetWeaponActionText(Weapon* weapon);
 		string GetWeaponName(Weapon* weapon);
+		float GetWeaponDamage(Weapon* weapon);
 };

@@ -2,10 +2,10 @@
 
 void Axe::ReduceDefense(Character* character)
 {
-	(*character).ModifyDefense(-10); //TODO: Adjust final value
+	(*character).ModifyDefense(defenseReduction);
 }
 
-void Axe::SpecialAttack(Character* target)
+void Axe::SpecialAttack(Character* target, Character* attacker)
 {
 	ReduceDefense(target);
 }

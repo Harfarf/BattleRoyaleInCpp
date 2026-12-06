@@ -57,17 +57,9 @@ class Character : public IDrawable
 		float GetStrength() const;
 		float GetSpeed() const;
 		float GetDefense() const;
+		string GetName() const;
+		Weapon* GetCurrentWeapon() const;
 
-		virtual void Attack(Character* target) = 0;
-		virtual void Die() = 0;
-};
-		int GetHealth();
-		float GetMana();
-		float GetStrength();
-		float GetSpeed();
-		float GetDefense();
-		string GetName();
-		Weapon* GetCurrentWeapon();
 		virtual void Attack(Character* target) = 0;
 };
 

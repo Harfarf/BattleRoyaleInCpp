@@ -356,6 +356,7 @@ bool GameManager::EndBattle()
 
 	if (swapWeapon)
 	{
+		delete player->GetCurrentWeapon();
 		player->AssignWeapon(fallenWeapon);
 	}
 	else

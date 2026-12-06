@@ -56,14 +56,14 @@ void UI::DisplayCharacterStats(Character* character)
 
 void UI::DisplayBattleStatus(list<Character*> contendants, int turn)
 {
-	ShowMessage("\n=== TURN " + to_string(turn) + " STATUS ===\n\n");
+	ShowMessage("\n=== TURN " + to_string(turn) + " STATUS ===\n");
 	for (Character* c : contendants)
 	{
 		if (c->GetHealth() > 0)
 		{
-			string type = (c->GetCharacterType() == CharacterType::Player) ? "[YOU] " : "[ENEMY] ";
+			string type = (c->GetCharacterType() == CharacterType::Player) ? "\n[YOU] " : "\n[ENEMY] ";
 			ShowMessage(type + CharacterManager::getInstance()->GetCharacterName(c) 
-				+ " - HP: " + to_string(c->GetHealth()) + "\n"+
+				+ "\n - HP: " + to_string(c->GetHealth()) + "\n"+
 				+ " - Strength: " + to_string(c->GetStrength()) + "\n" +
 				+ " - Speed: " + to_string(c->GetSpeed()) + "\n" +
 				+ " - Defense: " + to_string(c->GetDefense()) + "\n" +

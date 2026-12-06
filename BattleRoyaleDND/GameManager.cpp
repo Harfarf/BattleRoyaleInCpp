@@ -407,7 +407,7 @@ void GameManager::EndGame()
 	{
 		UI::getInstance()->ShowMessage(
 			"\nSorry, you have lost\nYou lasted " +
-			to_string(day) + " days against " + to_string(numberOfEnemies) + " enemies\n"
+			to_string(day) + " days, " + to_string(numberOfEnemies) + " enemies remained\n"
 		);
 	}
 }

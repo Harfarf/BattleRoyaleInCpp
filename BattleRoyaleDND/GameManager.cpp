@@ -17,7 +17,7 @@ GameManager* GameManager::getInstance()
 
 void GameManager::StartGame()
 {
-	DrawGameStartASCII();
+	UI::getInstance()->DrawGameStartASCII();
 	ConfigureGame();
 	ConfigurePlayer();
 	ConfigureWorld();
@@ -135,7 +135,7 @@ void GameManager::OnSunrise()
 void GameManager::ConfigureRandomEvent()
 {	
 	RandomEvents selection = RandomEvents(rand() % 3);
-	DrawRandomEventASCII(selection);
+	UI::getInstance()->DrawRandomEventASCII(selection);
 	string eventMessage;
 
 	switch (selection)
@@ -426,7 +426,7 @@ void GameManager::EndGame()
 			"\nCongrats! You have conquered the battlefield!!\nYou faced " +
 			to_string(numberOfEnemies) + " enemies in " + to_string(day) + " days\n"
 		);
-		DrawGameWonASCII();
+		UI::getInstance()->DrawGameWonASCII();
 	}
 	else
 	{
@@ -434,7 +434,7 @@ void GameManager::EndGame()
 			"\nSorry, you have lost\nYou lasted " +
 			to_string(day) + " days, " + to_string(numberOfEnemies) + " enemies remained\n"
 		);
-		DrawGameOverASCII();
+		UI::getInstance()->DrawGameOverASCII();
 	}
 }
 
@@ -462,65 +462,4 @@ Character* GameManager::SelectPlayerTarget(list<Character*> listOfContendants)
 
 	int choice = UI::getInstance()->ShowMenu("\nSelect Your Target:", targetNames);
 	return validTargets[choice];
-}
-
-void GameManager::DrawRandomEventASCII(RandomEvents event)
-{
-	switch (event)
-	{
-		case RandomEvents::ReduceAttack:
-			UI::getInstance()->ShowMessage("\x1b[35m" + string(R"(
-                 .--.
-              .-(    ).
-             (___.__)__)
-              * . * . *
-            * . * . * . *
-			)") + "\x1b[0m\n");
-		break;
-		case RandomEvents::ReduceDefense:
-			UI::getInstance()->ShowMessage("\x1b[35m" + string(R"(
-                 .--.  ~ ~ ~>
-              .-(    ).  ~ ~ ~ ~>
-             (___.__)__) ~ ~ ~>
-			)") + "\x1b[0m\n");
-		break;
-		case RandomEvents::ReduceMana:
-			UI::getInstance()->ShowMessage("\x1b[35m" + string(R"(
-                  .--.
-               .-(    ).
-              (___.__)__)
-               ' ' ' ' '
-                ' ' ' ' '
-			)") + "\x1b[0m\n");
-		break;
-	}
-}
-
-void GameManager::DrawGameStartASCII()
-{
-	UI::getInstance()->ShowMessage(
-		"\x1b[91m" + string(R"(                  ___  _ _  ___    ___   _   ___ ___ _   ___    ___  ___ __ __  _   _   ___ )") + "\n"
-		+ "\x1b[93m" + string(R"(                 | . \| \ || . \  | . > / \ |_ _|_ _| | | __>  | . \|   |\ \ / / \ | | | __>)") + "\n"
-		+ "\x1b[92m" + string(R"(                 | | ||   || | |  | . \| o | | | | || |_| _>   |   /| O | \ / | o || |_| _> )") + "\n"
-		+ "\x1b[94m" + string(R"(                 |___/|_\_||___/  |___/|_n_| |_| |_||___|___>  |_\_\`___' |_| |_n_||___|___>)")
-		+ "\x1b[0m\n"
-	);
-}
-void GameManager::DrawGameWonASCII()
-{
-	UI::getInstance()->ShowMessage("\x1b[32m" + string(R"(
-                  _ _ _  ___  ___  ___  ___ __ __  ___
-                 | | | |/  _||_ _||   || . \\ \ /  | |
-                 | ' | || |_  | | | O ||   / \ /   | |
-                  \_/|_|\___/ |_| `___'|_\_\ |_|    O
-            )") + "\x1b[0m\n");
-}
-void GameManager::DrawGameOverASCII()
-{
-	UI::getInstance()->ShowMessage("\x1b[31m" + string(R"(
-                 ___   _   __ __ ___    ___  _ _ ___ ___ 
-                /  _| / \ |  \  | __>  /   \| | | __| . \
-                | <_ | o ||     | _>   | O || ' | _>|   /
-                `___/|_n_||_|_|_|___>  \___/|__/|___|_\_\
-            )") + "\x1b[0m\n");
 }

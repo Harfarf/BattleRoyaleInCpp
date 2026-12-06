@@ -15,12 +15,6 @@ enum class BattleAction {
 	CheckBattleStats = 3
 };
 
-enum class RandomEvents {
-	ReduceAttack = 0,
-	ReduceDefense = 1,
-	ReduceMana = 2
-};
-
 class GameManager
 {
 	private:
@@ -36,11 +30,6 @@ class GameManager
 		std::list<Character*> enemyPool;
 		int turn = 0;
 		int day = 0;
-
-		void DrawGameOverASCII();
-		void DrawGameWonASCII();
-		void DrawGameStartASCII();
-		void DrawRandomEventASCII(RandomEvents event);
 
 		GameManager() = default;
 		void ConfigureGame();

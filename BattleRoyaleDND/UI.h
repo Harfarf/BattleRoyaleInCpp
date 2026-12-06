@@ -7,6 +7,12 @@
 #include "Character.h"
 #include "WeaponManager.h"
 
+enum class RandomEvents {
+	ReduceAttack = 0,
+	ReduceDefense = 1,
+	ReduceMana = 2
+};
+
 class UI
 {
 	friend class GameManager;
@@ -20,6 +26,10 @@ class UI
 		int AskInt(std::string reason, int min, int max);
 		bool AskBool(std::string reason);
 		std::string AskString(std::string reason);
+		void DrawGameOverASCII();
+		void DrawGameWonASCII();
+		void DrawGameStartASCII();
+		void DrawRandomEventASCII(RandomEvents event);
 		UI() = default;
 
 	public:

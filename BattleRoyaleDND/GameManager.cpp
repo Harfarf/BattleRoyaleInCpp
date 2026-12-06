@@ -386,6 +386,12 @@ void GameManager::OnDayFinished()
 		delete enemyToKill;
 	}
 
+	if (enemyPool.empty())
+	{
+		endGame = true;
+		win = true;
+	}
+
 }
 
 void GameManager::EndGame()

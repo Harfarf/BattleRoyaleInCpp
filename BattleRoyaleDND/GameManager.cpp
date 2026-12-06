@@ -136,29 +136,28 @@ void GameManager::ConfigureRandomEvent()
 	{
 		case RandomEvents::ReduceAttack:
 			UI::getInstance()->ShowMessage("\nIt started to snow, the strenght of all players will be reduced\n");
+			player->ModifyStrength(-3);
+			for (Character* enemy : enemyPool)
+			{
+				enemy->ModifyStrength(-3);
+			}
 			break;
 		case RandomEvents::ReduceDefense:
-			UI::getInstance()->ShowMessage("\nIt's very windy, the mana of all players will be reduced\n");
+			UI::getInstance()->ShowMessage("\nIt's very windy, the defense of all players will be reduced\n");
+			player->ModifyDefense(-3);
+			for (Character* enemy : enemyPool)
+			{
+				enemy->ModifyDefense(-3);
+			}
 			break;
 		case RandomEvents::ReduceMana:
-			UI::getInstance()->ShowMessage("\nIt statred to rain, the defense of all players will be reduced\n");
-			break;
-	}
-	
-	for (Character* enemy : enemyPool)
-	{
-		switch (selection)
-		{
-			case RandomEvents::ReduceAttack:  
-				enemy->ModifyStrength(-3);
-				break;
-			case RandomEvents::ReduceDefense:
-				enemy->ModifyDefense(-3);
-				break;
-			case RandomEvents::ReduceMana:
+			UI::getInstance()->ShowMessage("\nIt started to rain, the mana of all players will be reduced\n");
+			player->ModifyMana(-3);
+			for (Character* enemy : enemyPool)
+			{
 				enemy->ModifyMana(-3);
-				break;
-		}
+			}
+			break;
 	}
 
 }

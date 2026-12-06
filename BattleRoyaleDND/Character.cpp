@@ -18,18 +18,17 @@ void Character::ModifySpeed(float amount)
 void Character::ModifyDefense(float amount)
 {
 	defense += amount;
+	if (defense < 0) defense = 0;
 }
 void Character::ModifyStrength(float amount)
 {
 	strength += amount;
+	if (strength < 0) strength = 0;
 }
 void Character::ModifyMana(float amount)
 {
 	mana += amount;
-	if (mana < 0)
-	{
-		mana = 0;
-	}
+	if (mana < 0) mana = 0;
 }
 bool Character::ModifyHealth(int amount)
 {
@@ -45,10 +44,7 @@ bool Character::ModifyHealth(int amount)
 
     health += amount;
 
-    if (health < 0)
-    {
-        health = 0;
-    }
+    if (health < 0) health = 0;
 	return true;
 }
 void Character::AssignWeapon(Weapon* weapon)

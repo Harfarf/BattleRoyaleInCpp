@@ -2,12 +2,29 @@
 #include "Character.h"
 class Giant: public Character
 {
-	protected:
-		CharacterType characterType = CharacterType::Giant;
-
 	public:
-		using Character::Character;
+		Giant(float str, float man, int hp, float spd, float def, Weapon* weapon, string name)
+			: Character(str, man, hp, spd, def, weapon, name)
+		{
+			characterType = CharacterType::Giant;
+		}
 		void Attack(Character* target) override;
-		void Die() override;
+
+		string GetASCII() const override
+		{
+			return R"(
+                              
+                       .----.
+                     .'      '.
+                    /  _    _  \
+                   |   ()  ()   |
+                   |     /\     |
+                    \  '----'  /
+                  ___'.      .'___
+                 /   / \____/ \   \
+                |   |  |    |  |   |
+                |   |  |    |  |   |
+			)";
+		}
 };
 

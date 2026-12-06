@@ -32,6 +32,6 @@ class Weapon
 		virtual ~Weapon() = default;
 
 		WeaponType GetWeaponType();
-		virtual void SpecialAttack(Character* target) = 0;
+		virtual void SpecialAttack(Character* target, Character* attacker) = 0;
 };
 

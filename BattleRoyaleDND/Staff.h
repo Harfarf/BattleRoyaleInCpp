@@ -4,13 +4,15 @@
 class Staff: public MagicalWeapon
 {
     private:
-        void Heal(Character* character);
-
-    protected:
-        WeaponType weaponType = WeaponType::Staff;
+		float healAmount = 20.0f;
+		float manaCost = -1.0f;
+        void Heal(Character* character, Character* attacker);
 
     public:
-        using MagicalWeapon::MagicalWeapon;
-        void SpecialAttack(Character* target) override;
+        Staff(float damage, float durability) : MagicalWeapon(damage, durability)
+        {
+            weaponType = WeaponType::Staff;
+        }
+        void SpecialAttack(Character* target, Character* attacker) override;
 };
 

@@ -1,31 +1,72 @@
 #pragma once
-#include <memory>
+#include <string>
+#include <list>
+#include <cstdlib>
+#include <typeinfo>
+#include "UI.h"
+#include "CharacterManager.h"
+#include "WeaponManager.h"
+#include "Player.h"
 
-class Player;
+enum class BattleAction {
+	Attack = 0,
+	SpecialAttack = 1,
+	CheckPlayerStats = 2,
+	CheckBattleStats = 3
+};
+
+enum class RandomEvents {
+	ReduceAttack = 0,
+	ReduceDefense = 1,
+	ReduceMana = 2
+};
 
 class GameManager
 {
-public:
-    GameManager();
-    ~GameManager();
-    void StartGame();
-
-private:
-    // Constantes del reparto (Opción B)
+	private:
     static constexpr int kBaseStat = 1;
     static constexpr int kExtraPoints = 16;
     static constexpr int kMaxStat = 10;
+		static GameManager* instance;
+		bool battleEnded = false;
+		int numberOfEnemies = 99;
+		bool wantRandomEvents = false;
+		int probabilityOfRandomEvents = 50;
+		bool endBattleDecision;
+		bool endGame = false;
+		bool win = false;
+		Player* player;
+		std::string playerName;
+		std::list<Character*> enemyPool;
+		int turn = 0;
+		int day = 0;
 
-    std::unique_ptr<Player> player;
-
-    void ConfigurePlayer();
+		GameManager() = default;
+		void ConfigureGame();
+		void ConfigurePlayer();
+		void ConfigureWorld();
+		void NextDay();
+		void OnSunrise();
+		void ConfigureRandomEvent();
+		void StartBattle();
+		bool EndBattle();
+		void OnDayFinished();
+		void EndGame();
+		Character* SelectPlayerTarget(std::list<Character*> listOfContendants);
     void PrintRules() const;
     void PrintStatsPreview(int str, int man, int spd, int def) const;
     int  ComputeHealth(int strength, int defense) const;
-
     // Pide al usuario cuántos puntos meter en una stat concreta.
     // Devuelve los puntos asignados (0 si el usuario decide no meter).
     int  AskPointsForStat(const char* statName, int currentValue, int remainingPoints) const;
+
+	public:
+		GameManager(const GameManager&) = delete;
+		GameManager& operator=(const GameManager&) = delete;
+		~GameManager() = default;
+		static GameManager* getInstance();
+		void StartGame();
+};
 
     // Lee un entero por consola con validación. Devuelve false si la entrada no es válida.
     bool ReadInt(int& out) const;

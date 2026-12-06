@@ -1,11 +1,12 @@
 #include "Wand.h"
 
-void Wand::SkipTurn()
+void Wand::ReduceAttack(Character* target, Character* attacker)
 {
-	//TODO: Wait for Turn system to be ready
+	target->ModifyStrength(strengthReduction);
+	(*attacker).ModifyMana(manaCost);
 }
 
-void Wand::SpecialAttack(Character* target)
+void Wand::SpecialAttack(Character* target, Character* attacker)
 {
-	SkipTurn();
+	ReduceAttack(target, attacker);
 }

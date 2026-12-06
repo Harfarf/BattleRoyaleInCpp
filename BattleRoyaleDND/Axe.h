@@ -4,13 +4,15 @@
 class Axe : public PhysicalWeapon
 {
     private:
+		float defenseReduction = -3.0f;
         void ReduceDefense(Character* character);
-
-    protected:
-        WeaponType weaponType = WeaponType::Axe;
 
     public:
         using PhysicalWeapon::PhysicalWeapon;
-        void SpecialAttack(Character* target) override;
+        Axe(float damage, float durability, float blockingProbability) : PhysicalWeapon(damage, durability, blockingProbability)
+        {
+            weaponType = WeaponType::Axe;
+        }
+        void SpecialAttack(Character* target, Character* attacker) override;
 };
 

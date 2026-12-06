@@ -8,10 +8,5 @@ Player::Player(float str, float man, int hp, float spd, float def, Weapon* weapo
 
 void Player::Attack(Character* target)
 {
-    // TODO
-}
-
-void Player::Die()
-{
-    // TODO
+	(*target).ModifyHealth(-GetStrength());//TODO: define what is exactly attack
 }

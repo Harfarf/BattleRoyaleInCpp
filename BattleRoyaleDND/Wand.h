@@ -4,13 +4,15 @@
 class Wand : public MagicalWeapon
 {
     private:
-        void SkipTurn();
-
-    protected:
-        WeaponType weaponType = WeaponType::Wand;
+		float strengthReduction = -3.0f;
+        float manaCost = -1.0f;
+        void ReduceAttack(Character* target, Character* attacker);
 
     public:
-        using MagicalWeapon::MagicalWeapon;
-        void SpecialAttack(Character* target) override;
+        Wand(float damage, float durability) : MagicalWeapon(damage, durability)
+        {
+            weaponType = WeaponType::Wand;
+        }
+        void SpecialAttack(Character* target, Character* attacker) override;
 };
 

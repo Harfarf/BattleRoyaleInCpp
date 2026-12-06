@@ -1,11 +1,12 @@
 #include "Staff.h"
 
-void Staff::Heal(Character* character)
+void Staff::Heal(Character* character, Character* attacker)
 {
-	(*character).ModifyHealth(+10); //TODO: Adjust final value
+	(*attacker).ModifyHealth(healAmount);
+	(*attacker).ModifyMana(manaCost);
 }
 
-void Staff::SpecialAttack(Character* target)
+void Staff::SpecialAttack(Character* target, Character* attacker)
 {
-	Heal(target);
+	Heal(target, attacker);
 }

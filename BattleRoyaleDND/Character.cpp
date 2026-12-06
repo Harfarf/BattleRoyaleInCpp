@@ -1,10 +1,12 @@
 #include "Character.h"
 #include "Weapon.h"
 #include "PhysicalWeapon.h"
+#include "WeaponManager.h"
+#include <iostream>
 
 
-Character::Character(float str, float man, int hp, float spd, float def, Weapon* weapon)
-	: strength(str), mana(man), health(hp), speed(spd), defense(def), currentWeapon(weapon)
+Character::Character(float str, float man, int hp, float spd, float def, Weapon* weapon, string name)
+	: strength(str), mana(man), health(hp), speed(spd), defense(def), currentWeapon(weapon), name(name)
 {}
 
 
@@ -75,6 +77,31 @@ float Character::GetDefense() const
 	return defense;
 }
 CharacterType Character::GetCharacterType() const
+Weapon* Character::GetCurrentWeapon()
+{
+	return currentWeapon;
+}
+CharacterType Character::GetCharacterType()
 {
 	return characterType;
+}
+
+string Character::GetName()
+{
+	return name;
+}
+
+void Character::Attack(Character* target)
+{
+	if (target != nullptr)
+	{
+		float weaponDamage = WeaponManager::getInstance()->GetWeaponDamage(GetCurrentWeapon());
+		int totalDamage = weaponDamage + GetStrength();
+		(*target).ModifyHealth(-totalDamage);
+	}
+}
+
+void Character::DrawAscii()
+{
+	cout << GetASCII() << endl;
 }

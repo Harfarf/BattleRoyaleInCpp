@@ -153,6 +153,7 @@
     <ClCompile Include="Staff.cpp" />
     <ClCompile Include="Sword.cpp" />
     <ClCompile Include="Tiefling.cpp" />
+    <ClCompile Include="UI.cpp" />
     <ClCompile Include="Wand.cpp" />
     <ClCompile Include="Weapon.cpp" />
     <ClCompile Include="WeaponManager.cpp" />
@@ -165,12 +166,14 @@
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="Giant.h" />
     <ClInclude Include="Goblin.h" />
+    <ClInclude Include="IDrawable.h" />
     <ClInclude Include="MagicalWeapon.h" />
     <ClInclude Include="PhysicalWeapon.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Staff.h" />
     <ClInclude Include="Sword.h" />
     <ClInclude Include="Tiefling.h" />
+    <ClInclude Include="UI.h" />
     <ClInclude Include="Wand.h" />
     <ClInclude Include="Weapon.h" />
     <ClInclude Include="WeaponManager.h" />

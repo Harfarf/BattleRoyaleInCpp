@@ -7,8 +7,7 @@ int main()
 	srand(static_cast<unsigned int>(time(nullptr)));
 
 	//---- Start Game Loop
-	GameManager gameManager;
-	gameManager.StartGame();
+	GameManager::getInstance()->StartGame();
 
     return 0;
 }

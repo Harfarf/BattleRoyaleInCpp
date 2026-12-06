@@ -352,8 +352,8 @@ bool GameManager::EndBattle()
 	}
 	else 
 	{
-		// Boost Player Stats
-		CharacterManager::getInstance()->ModifyCharacterHealth(player, 10);
+		player->ModifyStrength(3);
+		UI::getInstance()->ShowMessage("\nYou feel stronger. Strength +3\n");
 		return false;
 	}
 

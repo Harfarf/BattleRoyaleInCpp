@@ -1,5 +1,5 @@
 #include "Player.h"
-#include <iostream>
+#include "UI.h"
 
 void Player::Attack(Character* target)
 {
@@ -7,5 +7,5 @@ void Player::Attack(Character* target)
 }
 
 void Player::DrawAscii() {
-	std::cout << "\x1b[36m" << GetASCII() << "\x1b[0m\n";
+	UI::getInstance()->ShowMessage("\x1b[36m" + GetASCII() + "\x1b[0m\n");
 }

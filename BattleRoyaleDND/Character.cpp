@@ -3,7 +3,7 @@
 #include "Weapon.h"
 #include "PhysicalWeapon.h"
 #include "WeaponManager.h"
-#include <iostream>
+#include "UI.h"
 
 
 Character::Character(float str, float man, int hp, float spd, float def, Weapon* weapon, string name)
@@ -104,5 +104,5 @@ void Character::Attack(Character* target)
 
 void Character::DrawAscii()
 {
-	cout << "\x1b[33m" << GetASCII() << "\x1b[0m" << endl;
+	UI::getInstance()->ShowMessage("\x1b[33m" + GetASCII() + "\x1b[0m\n");
 }

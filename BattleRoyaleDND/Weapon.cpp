@@ -1,5 +1,5 @@
 #include "Weapon.h"
-#include <iostream>
+#include "UI.h"
 
 Weapon::Weapon(float damage, float durability)
 	: damage(damage), durability(durability)
@@ -28,5 +28,5 @@ WeaponType Weapon::GetWeaponType() {
 
 void Weapon::DrawAscii()
 {
-	cout << "\x1b[34m" << GetASCII() << "\x1b[0m" << endl;
+	UI::getInstance()->ShowMessage("\x1b[34m" + GetASCII() + "\x1b[0m\n");
 }

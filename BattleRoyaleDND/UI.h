@@ -9,13 +9,10 @@
 class UI
 {
 	friend class GameManager;
-	friend class WeaponManager;
-	friend class CharacterManager;
 
 	private:
 		static UI* instance;
 		int ShowMenu(std::string title, std::vector<std::string> options);
-		void ShowMessage(std::string text);
 		void DisplayCharacterStats(Character* character);
 		void DisplayBattleStatus(std::list<Character*> contendants, int turn);
 		int AskInt(std::string reason, int min, int max);
@@ -26,5 +23,6 @@ class UI
 	public:
 		~UI() = default;
 		static UI* getInstance();
+		void ShowMessage(std::string text);
 };
 

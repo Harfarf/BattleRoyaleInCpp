@@ -3,7 +3,6 @@
 #include <list>
 #include <cstdlib>
 #include <typeinfo>
-#include "UI.h"
 #include "CharacterManager.h"
 #include "WeaponManager.h"
 #include "Player.h"

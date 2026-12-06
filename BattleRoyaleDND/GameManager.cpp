@@ -28,7 +28,7 @@ void GameManager::StartGame()
         "###### WELCOME TO D&D BATTLE ROYALE ######\n"
     );
     ConfigureGame();
-    ConfigurePlayer();   // <-- esta será la versión fusionada
+    ConfigurePlayer();
     ConfigureWorld();
 
     while (endGame != true)
@@ -70,18 +70,18 @@ void GameManager::ConfigureGame()
 		
 }
 
-  // ---------------------------------------------------------------------------
-// Reparto de características
+// ---------------------------------------------------------------------------
+// Ability Stats Distribution
 // ---------------------------------------------------------------------------
 
 void GameManager::PrintRules() const
 {
-    std::cout << "REPARTO DE CARACTERISTICAS" << std::endl;
-    std::cout << "Cada caracteristica empieza en " << kBaseStat << "." << std::endl;
-    std::cout << "Tienes " << kExtraPoints << " puntos adicionales para repartir." << std::endl;
-    std::cout << "Maximo por caracteristica: " << kMaxStat << "." << std::endl;
-    std::cout << "Caracteristicas: strength, mana, speed, defense." << std::endl;
-    std::cout << "La vida se calcula automaticamente: 80 + defense * 4 + strength * 2." << std::endl;
+    std::cout << "ABILITY STATS DISTRIBUTION" << std::endl;
+    std::cout << "Each score starts in " << kBaseStat << "." << std::endl;
+    std::cout << "You have " << kExtraPoints << " additional points to distribute." << std::endl;
+    std::cout << "Maximum per characteristic: " << kMaxStat << "." << std::endl;
+    std::cout << "Ability stats: strength, mana, speed, defense." << std::endl;
+    std::cout << "Health is calculated automatically: 80 + defense * 4 + strength * 2." << std::endl;
 }
 
 int GameManager::ComputeHealth(int strength, int defense) const
@@ -91,12 +91,12 @@ int GameManager::ComputeHealth(int strength, int defense) const
 
 void GameManager::PrintStatsPreview(int str, int man, int spd, int def) const
 {
-    std::cout << "Resumen actual" << std::endl;
+    std::cout << "Summary" << std::endl;
     std::cout << "Strength: " << str << std::endl;
     std::cout << "Mana:     " << man << std::endl;
     std::cout << "Speed:    " << spd << std::endl;
     std::cout << "Defense:  " << def << std::endl;
-    std::cout << "Health:   " << ComputeHealth(str, def) << " (derivada)" << std::endl;
+    std::cout << "Health:   " << ComputeHealth(str, def) << " (derived)" << std::endl;
 }
 
 bool GameManager::ReadInt(int& out) const
@@ -115,7 +115,7 @@ int GameManager::AskPointsForStat(const char* statName, int currentValue, int re
     const int maxAddable = kMaxStat - currentValue;
     if (maxAddable <= 0)
     {
-        std::cout << statName << " ya esta al maximo (" << kMaxStat << ")." << std::endl;
+        std::cout << statName << " is already at maximum (" << kMaxStat << ")." << std::endl;
         return 0;
     }
 
@@ -123,21 +123,21 @@ int GameManager::AskPointsForStat(const char* statName, int currentValue, int re
 
     while (true)
     {
-        std::cout << "Puntos para " << statName
-            << " (actual " << currentValue
-            << ", puedes anadir 0.." << cap
-            << ", te quedan " << remainingPoints << "): ";
+        std::cout << "Points at " << statName
+            << " (current " << currentValue
+            << ", you can add 0.." << cap
+            << ", you have " << remainingPoints << "): ";
 
         int input = 0;
         if (!ReadInt(input))
         {
-            std::cout << "Entrada no valida. Introduce un numero entero." << std::endl;
+            std::cout << "Invalid input. Enter an integer." << std::endl;
             continue;
         }
 
         if (input < 0 || input > cap)
         {
-            std::cout << "Cantidad fuera de rango. Debe estar entre 0 y " << cap << "." << std::endl;
+            std::cout << "Quantity out of range. Must be between 0 and " << cap << "." << std::endl;
             continue;
         }
         return input;
@@ -174,15 +174,15 @@ void GameManager::ConfigurePlayer()
     {
         PrintStatsPreview(strength, mana, speed, defense);
         UI::getInstance()->ShowMessage(
-            "Te quedan " + std::to_string(remaining) + " puntos sin repartir.\n"
+            "You have " + std::to_string(remaining) + " points left.\n"
         );
         bool repartir = UI::getInstance()->AskBool(
-            "Quieres repartirlos?\n"
+            "Do you want to distribute them?\n"
         );
         if (!repartir) break;
 
         int which = UI::getInstance()->ShowMenu(
-            "Elige stat:",
+            "Choose a stat:",
             {"strength", "mana", "speed", "defense"}
         );
 

@@ -127,11 +127,24 @@ void GameManager::OnSunrise()
 
 void GameManager::ConfigureRandomEvent()
 {
-	// Randomly Choose one event that will modify the battle
-
 	RandomEvents selection = RandomEvents(rand() % 4);
 
 	DrawRandomEventASCII(selection);
+
+	switch (selection)
+	{
+		case RandomEvents::ReduceAttack:
+			UI::getInstance()->ShowMessage("\nIt started to snow, the strenght of all players will be reduced\n");
+			break;
+		case RandomEvents::ReduceDefense:
+			UI::getInstance()->ShowMessage("\nIt's very windy, the mana of all players will be reduced\n");
+			break;
+		case RandomEvents::ReduceMana:
+			UI::getInstance()->ShowMessage("\nIt statred to rain, the defense of all players will be reduced\n");
+			break;
+		default:
+			UI::getInstance()->ShowMessage("\nIt started to snow, the strenght of all players will be reduced\n");
+	}
 	
 	for (Character* enemy : enemyPool)
 	{
@@ -139,19 +152,15 @@ void GameManager::ConfigureRandomEvent()
 		{
 			case RandomEvents::ReduceAttack:  
 				enemy->ModifyStrength(-3);
-				UI::getInstance()->ShowMessage("\nIt started to snow, the strenght of all players will be reduced\n");
 				break;
 			case RandomEvents::ReduceDefense:
 				enemy->ModifyDefense(-3);
-				UI::getInstance()->ShowMessage("\nIt's very windy, the mana of all players will be reduced\n");
 				break;
 			case RandomEvents::ReduceMana:
 				enemy->ModifyMana(-3);
-				UI::getInstance()->ShowMessage("\nIt statred to rain, the defense of all players will be reduced\n");
 				break;
-			defalt:
+			default:
 				enemy->ModifyStrength(-3);
-				UI::getInstance()->ShowMessage("\nIt started to snow, the strenght of all players will be reduced\n");
 		}
 	}
 

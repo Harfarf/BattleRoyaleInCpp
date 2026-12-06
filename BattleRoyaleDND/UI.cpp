@@ -86,7 +86,7 @@ bool UI::AskBool(string reason)
     {
         ShowMessage(reason + " (y/n): ");
         string input;
-        getline(cin, input);
+        getline(cin >> ws, input);
 
         if (input == "y")
         {

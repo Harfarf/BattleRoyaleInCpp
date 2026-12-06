@@ -334,6 +334,7 @@ bool GameManager::EndBattle()
 	{
 		Weapon* currentWeapon = player->GetCurrentWeapon();
 		WeaponManager::getInstance()->ReduceWeaponDurability(currentWeapon, 1.0);
+		player->AssignWeapon(currentWeapon);
 	}
 
 	//Do you want to hide or seach for more battle? CIN

@@ -1,8 +1,4 @@
 #include "GameManager.h"
-#include "UI.h"
-#include <chrono>
-#include <thread>
-
 
 using namespace std;
 
@@ -61,26 +57,152 @@ void GameManager::ConfigureGame()
 	}
 }
 
+// ---------------------------------------------------------------------------
+// Ability Stats Distribution
+// ---------------------------------------------------------------------------
+
+void GameManager::PrintRules() const
+{
+    std::cout << "ABILITY STATS DISTRIBUTION" << std::endl;
+    std::cout << "Each score starts in " << kBaseStat << "." << std::endl;
+    std::cout << "You have " << kExtraPoints << " additional points to distribute." << std::endl;
+    std::cout << "Maximum per characteristic: " << kMaxStat << "." << std::endl;
+    std::cout << "Ability stats: strength, mana, speed, defense." << std::endl;
+    std::cout << "Health is calculated automatically: 80 + defense * 4 + strength * 2." << std::endl;
+}
+
+int GameManager::ComputeHealth(int strength, int defense) const
+{
+    return 80 + defense * 4 + strength * 2;
+}
+
+void GameManager::PrintStatsPreview(int str, int man, int spd, int def) const
+{
+    std::cout << "Summary" << std::endl;
+    std::cout << "Strength: " << str << std::endl;
+    std::cout << "Mana:     " << man << std::endl;
+    std::cout << "Speed:    " << spd << std::endl;
+    std::cout << "Defense:  " << def << std::endl;
+    std::cout << "Health:   " << ComputeHealth(str, def) << " (derived)" << std::endl;
+}
+
+bool GameManager::ReadInt(int& out) const
+{
+    if (!(std::cin >> out))
+    {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        return false;
+    }
+    return true;
+}
+
+int GameManager::AskPointsForStat(const char* statName, int currentValue, int remainingPoints) const
+{
+    const int maxAddable = kMaxStat - currentValue;
+    if (maxAddable <= 0)
+    {
+        std::cout << statName << " is already at maximum (" << kMaxStat << ")." << std::endl;
+        return 0;
+    }
+
+    const int cap = std::min(maxAddable, remainingPoints);
+
+    while (true)
+    {
+        std::cout << "Points at " << statName
+            << " (current " << currentValue
+            << ", you can add 0.." << cap
+            << ", you have " << remainingPoints << "): ";
+
+        int input = 0;
+        if (!ReadInt(input))
+        {
+            std::cout << "Invalid input. Enter an integer." << std::endl;
+            continue;
+        }
+
+        if (input < 0 || input > cap)
+        {
+            std::cout << "Quantity out of range. Must be between 0 and " << cap << "." << std::endl;
+            continue;
+        }
+        return input;
+    }
+}
+  
 void GameManager::ConfigurePlayer()
 {
 	UI::getInstance()->ShowMessage(
 		"\n------ Let's configure your character ------\n"
 	);
 
-	player = new Player(
-		20.0f,
-		10.0f,
-		150,
-		0.5f,
-		10.0f,
-		WeaponManager::getInstance()->GetRandomWeapon(),
-		"Player"
-	);
+    PrintRules();
 
-	player->DrawAscii();
-	playerName = UI::getInstance()->AskString(
-		"\nWhat's gonna be your name?\n"
-	);
+    int strength = kBaseStat;
+    int mana     = kBaseStat;
+    int speed    = kBaseStat;
+    int defense  = kBaseStat;
+    int remaining = kExtraPoints;
+
+    auto allocate = [&](int& stat, const char* name) {
+        if (remaining <= 0) return;
+        int add = AskPointsForStat(name, stat, remaining);
+        stat += add;
+        remaining -= add;
+    };
+
+    allocate(strength, "strength");
+    allocate(mana, "mana");
+    allocate(speed, "speed");
+    allocate(defense, "defense");
+
+    while (remaining > 0)
+    {
+        PrintStatsPreview(strength, mana, speed, defense);
+        UI::getInstance()->ShowMessage(
+            "You have " + std::to_string(remaining) + " points left.\n"
+        );
+        bool repartir = UI::getInstance()->AskBool(
+            "Do you want to distribute them?\n"
+        );
+        if (!repartir) break;
+
+        int which = UI::getInstance()->ShowMenu(
+            "Choose a stat:",
+            {"strength", "mana", "speed", "defense"}
+        );
+
+        int* target = nullptr;
+        const char* targetName = "";
+        switch (which) {
+            case 0: target = &strength; targetName = "strength"; break;
+            case 1: target = &mana;     targetName = "mana";     break;
+            case 2: target = &speed;    targetName = "speed";    break;
+            case 3: target = &defense;  targetName = "defense";  break;
+        }
+        int add = AskPointsForStat(targetName, *target, remaining);
+        *target += add;
+        remaining -= add;
+    }
+
+    const int health = ComputeHealth(strength, defense);
+    PrintStatsPreview(strength, mana, speed, defense);
+
+    player = new Player(
+        static_cast<float>(strength),
+        static_cast<float>(mana),
+        health,
+        static_cast<float>(speed),
+        static_cast<float>(defense),
+        WeaponManager::getInstance()->GetRandomWeapon(),
+        "Player"
+    );
+
+    player->DrawAscii();
+    playerName = UI::getInstance()->AskString(
+        "\nWhat's gonna be your name?\n"
+    );
 }
 
 void GameManager::ConfigureWorld()

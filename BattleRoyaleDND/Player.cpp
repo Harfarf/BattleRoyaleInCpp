@@ -1,5 +1,10 @@
 #include "Player.h"
-#include "UI.h"
+
+Player::Player(float str, float man, int hp, float spd, float def, Weapon* weapon, std::string name)
+    : Character(str, man, hp, spd, def, weapon, name)
+{
+    characterType = CharacterType::Player;
+}
 
 void Player::Attack(Character* target)
 {

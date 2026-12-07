@@ -1,14 +1,11 @@
 #pragma once
 #include "Character.h"
+#include "UI.h"
 
 class Player : public Character
 {
 	public:
-		Player(float str, float man, int hp, float spd, float def, Weapon* weapon, string name)
-			: Character(str, man, hp, spd, def, weapon, name)
-		{
-			characterType = CharacterType::Player;
-		}
+        Player(float str, float man, int hp, float spd, float def, Weapon* weapon, std::string name = "Player");
 		void Attack(Character* target) override;
 
 		void DrawAscii() override;

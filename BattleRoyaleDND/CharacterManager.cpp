@@ -1,6 +1,7 @@
 #include "CharacterManager.h"
-
 #include "WeaponManager.h"
+#include "UI.h"
+
 #include "Dwarf.h"
 #include "Giant.h"
 #include "Goblin.h"
@@ -50,17 +51,14 @@ CharacterManager* CharacterManager::getInstance()
 
 }
 
-void CharacterManager::ModifyCharacterHealth(Character*& character, int amount)
+void CharacterManager::ModifyCharacterHealth(Character* character, int amount)
 {
     if (character == nullptr) return;
 
-    (*character).ModifyHealth(amount);
-
-    if ((*character).GetHealth() <= 0)
-    {
-        delete character;
-        character = nullptr;
-    }
+    bool attackPerformed = character->ModifyHealth(amount);
+    if (!attackPerformed) UI::getInstance()->ShowMessage(
+        "Attack Blocked!\n"
+    );
 }
 
 string CharacterManager::GetRandomEnemyName(CharacterType type)

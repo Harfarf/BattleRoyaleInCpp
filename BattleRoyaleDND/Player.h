@@ -1,5 +1,6 @@
 #pragma once
 #include "Character.h"
+
 class Player : public Character
 {
 	public:
@@ -10,6 +11,7 @@ class Player : public Character
 		}
 		void Attack(Character* target) override;
 
+		void DrawAscii() override;
 		string GetASCII() const override
 		{
 			return R"(

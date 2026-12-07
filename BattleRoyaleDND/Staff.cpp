@@ -1,8 +1,9 @@
 #include "Staff.h"
+#include "CharacterManager.h"
 
 void Staff::Heal(Character* character, Character* attacker)
 {
-	(*attacker).ModifyHealth(healAmount);
+	CharacterManager::getInstance()->ModifyCharacterHealth(attacker, healAmount);
 	(*attacker).ModifyMana(manaCost);
 }
 

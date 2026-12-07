@@ -110,10 +110,10 @@ int UI::AskInt(string reason, int min, int max)
 bool UI::AskBool(string reason)
 {
 	while (true)
-	{
-		ShowMessage(reason + " (y/n): ");
-		string input;
-		getline(cin, input);
+    {
+        ShowMessage(reason + " (y/n): ");
+        string input;
+        getline(cin >> ws, input);
 
 		if (input == "y")
 		{
@@ -130,12 +130,12 @@ bool UI::AskBool(string reason)
 
 string UI::AskString(string reason)
 {
-	string input;
-	while (true)
-	{
-		ShowMessage(reason);
-		getline(cin, input);
-
+    string input;
+    while (true)
+    {
+        ShowMessage(reason);
+        getline(cin >> ws, input);
+		
 		if (!input.empty())
 		{
 			return input;
@@ -143,4 +143,67 @@ string UI::AskString(string reason)
 
 		ShowMessage("Input cannot be empty. Please try again.\n");
 	}
+}
+
+void UI::DrawRandomEventASCII(RandomEvents event)
+{
+	switch (event)
+	{
+		case RandomEvents::ReduceAttack:
+			ShowMessage("\x1b[35m" + string(R"(
+                 .--.
+              .-(    ).
+             (___.__)__)
+              * . * . *
+            * . * . * . *
+			)") + "\x1b[0m\n");
+		break;
+		case RandomEvents::ReduceDefense:
+			ShowMessage("\x1b[35m" + string(R"(
+                  .--.
+               .-(    ).
+              (___.__)__)
+               ' ' ' ' '
+                ' ' ' ' '
+			)") + "\x1b[0m\n");
+		break;
+		case RandomEvents::ReduceMana:
+			ShowMessage("\x1b[35m" + string(R"(
+                 .--.  ~ ~ ~>
+              .-(    ).  ~ ~ ~ ~>
+             (___.__)__) ~ ~ ~>
+			)") + "\x1b[0m\n");
+		break;
+	}
+}
+
+void UI::DrawGameStartASCII()
+{
+	ShowMessage(
+		"\x1b[91m" + string(R"(                  ___  _ _  ___    ___   _   ___ ___ _   ___    ___  ___ __ __  _   _   ___ )") + "\n"
+		+ "\x1b[93m" + string(R"(                 | . \| \ || . \  | . > / \ |_ _|_ _| | | __>  | . \|   |\ \ / / \ | | | __>)") + "\n"
+		+ "\x1b[92m" + string(R"(                 | | ||   || | |  | . \| o | | | | || |_| _>   |   /| O | \ / | o || |_| _> )") + "\n"
+		+ "\x1b[94m" + string(R"(                 |___/|_\_||___/  |___/|_n_| |_| |_||___|___>  |_\_\`___' |_| |_n_||___|___>)")
+		+ "\x1b[0m\n"
+	);
+}
+
+void UI::DrawGameWonASCII()
+{
+	ShowMessage("\x1b[32m" + string(R"(
+                  _ _ _  ___  ___  ___  ___ __ __  ___
+                 | | | |/  _||_ _||   || . \\ \ /  | |
+                 | ' | || |_  | | | O ||   / \ /   | |
+                  \_/|_|\___/ |_| `___'|_\_\ |_|    O
+            )") + "\x1b[0m\n");
+}
+
+void UI::DrawGameOverASCII()
+{
+	ShowMessage("\x1b[31m" + string(R"(
+                 ___   _   __ __ ___    ___  _ _ ___ ___ 
+                /  _| / \ |  \  | __>  /   \| | | __| . \
+                | <_ | o ||     | _>   | O || ' | _>|   /
+                `___/|_n_||_|_|_|___>  \___/|__/|___|_\_\
+            )") + "\x1b[0m\n");
 }

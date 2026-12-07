@@ -44,7 +44,7 @@ class Character : public IDrawable
 		}
 
 		CharacterType GetCharacterType();
-		void ModifyHealth(int amount);
+		bool ModifyHealth(int amount);
 		void ModifyStrength(float amount);
 		void ModifyMana(float amount);
 		void ModifySpeed(float amount);

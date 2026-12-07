@@ -1,7 +1,10 @@
 #pragma once
 #include "Character.h"
+#include "IDrawable.h"
 #include <cstdlib>
+#include <string>
 using namespace std;
+class Weapon;
 
 enum class WeaponType
 {
@@ -11,7 +14,7 @@ enum class WeaponType
 	Staff = 3
 };
 
-class Weapon
+class Weapon : public IDrawable
 {
 	private:
 		friend class WeaponManager;
@@ -30,6 +33,14 @@ class Weapon
 
 		Weapon(float damage, float durability);
 		virtual ~Weapon() = default;
+
+		void DrawAscii() override;
+		string GetASCII() const override
+		{
+			return R"(
+                o==|====>
+			)";
+		}
 
 		WeaponType GetWeaponType();
 		virtual void SpecialAttack(Character* target, Character* attacker) = 0;

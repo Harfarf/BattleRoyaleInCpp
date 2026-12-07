@@ -15,7 +15,7 @@ class CharacterManager
         CharacterManager& operator=(const CharacterManager&) = delete;
         static CharacterManager* getInstance();
         Character* GetRandomEnemy();
-        void ModifyCharacterHealth(Character*& character, int amount);
+        void ModifyCharacterHealth(Character* character, int amount);
         std::string GetCharacterName(Character* character);
 };
 

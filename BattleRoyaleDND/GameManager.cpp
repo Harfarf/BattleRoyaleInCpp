@@ -1,4 +1,5 @@
 #include "GameManager.h"
+#include "UI.h"
 
 
 using namespace std;
@@ -16,10 +17,7 @@ GameManager* GameManager::getInstance()
 
 void GameManager::StartGame()
 {
-	UI::getInstance()->ShowMessage(
-		"###### WELCOME TO D&D BATTLE ROYALE ######\n"
-	);
-
+	UI::getInstance()->DrawGameStartASCII();
 	ConfigureGame();
 	ConfigurePlayer();
 	ConfigureWorld();
@@ -121,7 +119,7 @@ void GameManager::OnSunrise()
 	day++;
 
 	UI::getInstance()->ShowMessage(
-		"\n-#-#-# Day " + to_string(day) + " #-#-#-\n"
+		"\n\n---------------------\n|#-#-#- Day " +to_string(day)+ " -#-#-#|\n---------------------"
 	);
 
 	if (wantRandomEvents)
@@ -135,8 +133,9 @@ void GameManager::OnSunrise()
 }
 
 void GameManager::ConfigureRandomEvent()
-{
-	RandomEvents selection = RandomEvents(rand() % 4);
+{	
+	RandomEvents selection = RandomEvents(rand() % 3);
+	UI::getInstance()->DrawRandomEventASCII(selection);
 	string eventMessage;
 
 	switch (selection)
@@ -152,10 +151,6 @@ void GameManager::ConfigureRandomEvent()
 	case RandomEvents::ReduceMana:
 		eventMessage = "\nIt's very windy, the mana of all fighters will be reduced\n";
 		player->ModifyMana(-3);
-		break;
-	default:
-		eventMessage = "\nIt started to snow, the strength of all fighters will be reduced\n";
-		player->ModifyStrength(-3);
 		break;
 	}
 
@@ -173,9 +168,6 @@ void GameManager::ConfigureRandomEvent()
 			break;
 		case RandomEvents::ReduceMana:
 			enemy->ModifyMana(-3);
-			break;
-		default:
-			enemy->ModifyStrength(-3);
 			break;
 		}
 	}
@@ -218,6 +210,17 @@ void GameManager::StartBattle()
 
 		for (Character* attacker : listOfContendants)
 		{
+			if (player->GetHealth() <= 0) 
+			{
+				endGame = true;
+				UI::getInstance()->ShowMessage("\n\n\x1b[31mThe player has died\x1b[0m\n\n");
+				return;
+			}
+
+			if (attacker->GetHealth() <= 0)
+			{
+				continue;
+			} 
 
 			if (attacker->GetCharacterType() == CharacterType::Player)
 			{
@@ -244,26 +247,34 @@ void GameManager::StartBattle()
 								" attacked " + CharacterManager::getInstance()->GetCharacterName(target) +
 								" (Remaining HP: " + to_string((int)target->GetHealth()) + ")\n"
 							);
-							playerTurnFinished = true;
+							if (target->GetHealth() <= 0)
+							{
+								UI::getInstance()->ShowMessage("\x1b[31m" + CharacterManager::getInstance()->GetCharacterName(target) + " has died\x1b[0m\n");
+							}
 						}
+						playerTurnFinished = true;
 						break;
 
 					case BattleAction::SpecialAttack:
-						if (player->GetCurrentWeapon()->GetWeaponType() != WeaponType::Staff)
+						if (player->GetCurrentWeapon() != nullptr && player->GetCurrentWeapon()->GetWeaponType() == WeaponType::Staff)
 						{
-							target = SelectPlayerTarget(listOfContendants);
-							WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), target, player);
-							UI::getInstance()->ShowMessage(
-								"\n" + CharacterManager::getInstance()->GetCharacterName(attacker) +
-								" used special attack against " + CharacterManager::getInstance()->GetCharacterName(target) +
-								" (Effect applied: " + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + ")\n"
-							);
-						}
-						else {
 							WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), player, player);
 							UI::getInstance()->ShowMessage(
-								"\n"+WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + "\n"
+								"\n" + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + "\n"
 							);
+						}
+						else
+						{
+							target = SelectPlayerTarget(listOfContendants);
+							if (target != nullptr)
+							{
+								WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), target, player);
+								UI::getInstance()->ShowMessage(
+									"\n" + CharacterManager::getInstance()->GetCharacterName(attacker) +
+									" used special attack against " + CharacterManager::getInstance()->GetCharacterName(target) +
+									" (Effect applied: " + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + ")\n"
+								);
+							}
 						}
 						playerTurnFinished = true;
 						break;
@@ -299,55 +310,61 @@ void GameManager::StartBattle()
 						" attacked " + CharacterManager::getInstance()->GetCharacterName(target) +
 						" (Remaining HP: " + to_string((int)target->GetHealth()) + ")\n"
 					);
-
-					if (player->GetHealth() <= 0)
+					if (target != player && target->GetHealth() <= 0)
 					{
-						endGame = true;
-						UI::getInstance()->ShowMessage("\n\nThe player has died\n\n");
-						return;
+						UI::getInstance()->ShowMessage("\x1b[31m" + CharacterManager::getInstance()->GetCharacterName(target) + " has died\x1b[0m\n");
 					}
 				}
 			}
-
-			listOfContendants.remove_if([this](Character* c) {
-				if (c->GetHealth() <= 0)
-				{
-					if (c != player)
-					{
-						delete c;
-					}
-					return true;
-				}
-				return false;
-				});
 		}
 
-		if (enemyPool.empty())
+		listOfContendants.remove_if([this](Character* c) {
+			if (c->GetHealth() <= 0)
+			{
+				if (c != player)
+				{
+					delete c;
+				}
+				return true;
+			}
+			return false;
+			});
+
+		if (player->GetHealth() <= 0)
 		{
 			endGame = true;
-			win = true;
+			UI::getInstance()->ShowMessage("\n\n\x1b[31mThe player has died\x1b[0m\n\n");
 			return;
 		}
+	}
+
+	if (enemyPool.empty())
+	{
+		endGame = true;
+		win = true;
 	}
 }
 
 bool GameManager::EndBattle()
 {
 	Weapon* fallenWeapon = WeaponManager::getInstance()->GetRandomWeapon();
+	string currentWeaponName = WeaponManager::getInstance()->GetWeaponName(player->GetCurrentWeapon());
+	fallenWeapon->DrawAscii();
 	bool swapWeapon = UI::getInstance()->AskBool(
-		"\nYou've found a " + WeaponManager::getInstance()->GetWeaponName(fallenWeapon) +
-		" from the fallen enemies, do you want to swap it?\n"
+		"\nYou've found a " + WeaponManager::getInstance()->GetWeaponName(fallenWeapon) + " from the fallen enemies. You are wearing a " + currentWeaponName + ", do you want to swap it?\n"
 	);
 
 	if (swapWeapon)
 	{
+		delete player->GetCurrentWeapon();
 		player->AssignWeapon(fallenWeapon);
 	}
 	else
 	{
 		delete fallenWeapon;
 		Weapon* currentWeapon = player->GetCurrentWeapon();
-		WeaponManager::getInstance()->ReduceWeaponDurability(currentWeapon, 1.0f);
+		WeaponManager::getInstance()->ReduceWeaponDurability(currentWeapon, 1.0);
+		player->AssignWeapon(currentWeapon);
 	}
 
 	bool hideAndHeal = UI::getInstance()->AskBool(
@@ -356,12 +373,14 @@ bool GameManager::EndBattle()
 
 	if (hideAndHeal)
 	{
-		player->ModifyHealth(10.0f);
+		// Heal
+		CharacterManager::getInstance()->ModifyCharacterHealth(player, 10);
 		return true;
 	}
 	else
 	{
-		player->ModifyStrength(10.0f);
+		player->ModifyStrength(3);
+		UI::getInstance()->ShowMessage("\nYou feel stronger. Strength +3\n");
 		return false;
 	}
 }
@@ -392,6 +411,12 @@ void GameManager::OnDayFinished()
 		enemyPool.remove(enemyToKill);
 		delete enemyToKill;
 	}
+	
+	if (enemyPool.empty())
+	{
+		endGame = true;
+		win = true;
+	}
 }
 
 void GameManager::EndGame()
@@ -402,6 +427,7 @@ void GameManager::EndGame()
 			"\nCongrats! You have conquered the battlefield!!\nYou faced " +
 			to_string(numberOfEnemies) + " enemies in " + to_string(day) + " days\n"
 		);
+		UI::getInstance()->DrawGameWonASCII();
 	}
 	else
 	{
@@ -409,6 +435,7 @@ void GameManager::EndGame()
 			"\nSorry, you have lost\nYou lasted " +
 			to_string(day) + " days, " + to_string(numberOfEnemies) + " enemies remained\n"
 		);
+		UI::getInstance()->DrawGameOverASCII();
 	}
 }
 

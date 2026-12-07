@@ -1,8 +1,9 @@
 #include "Character.h"
+#include "CharacterManager.h"
 #include "Weapon.h"
 #include "PhysicalWeapon.h"
 #include "WeaponManager.h"
-#include <iostream>
+#include "UI.h"
 
 
 Character::Character(float str, float man, int hp, float spd, float def, Weapon* weapon, string name)
@@ -17,20 +18,19 @@ void Character::ModifySpeed(float amount)
 void Character::ModifyDefense(float amount)
 {
 	defense += amount;
+	if (defense < 0) defense = 0;
 }
 void Character::ModifyStrength(float amount)
 {
 	strength += amount;
+	if (strength < 0) strength = 0;
 }
 void Character::ModifyMana(float amount)
 {
 	mana += amount;
-	if (mana < 0)
-	{
-		mana = 0;
-	}
+	if (mana < 0) mana = 0;
 }
-void Character::ModifyHealth(int amount)
+bool Character::ModifyHealth(int amount)
 {
     if (amount < 0 && currentWeapon != nullptr)
     {
@@ -38,16 +38,14 @@ void Character::ModifyHealth(int amount)
 
         if (physicalWeapon != nullptr && (*physicalWeapon).CanBlockAttack())
         {
-            return; // Attack blocked
+            return false; // Attack blocked
         }
     }
 
     health += amount;
 
-    if (health < 0)
-    {
-        health = 0;
-    }
+    if (health < 0) health = 0;
+	return true;
 }
 void Character::AssignWeapon(Weapon* weapon)
 {
@@ -96,11 +94,11 @@ void Character::Attack(Character* target)
 	{
 		float weaponDamage = WeaponManager::getInstance()->GetWeaponDamage(GetCurrentWeapon());
 		int totalDamage = weaponDamage + GetStrength();
-		(*target).ModifyHealth(-totalDamage);
+		CharacterManager::getInstance()->ModifyCharacterHealth(target, -totalDamage);
 	}
 }
 
 void Character::DrawAscii()
 {
-	cout << GetASCII() << endl;
+	UI::getInstance()->ShowMessage("\x1b[33m" + GetASCII() + "\x1b[0m\n");
 }

@@ -1,5 +1,7 @@
 #include "GameManager.h"
 #include "UI.h"
+#include <chrono>
+#include <thread>
 
 
 using namespace std;
@@ -201,6 +203,10 @@ void GameManager::StartBattle()
 
 	while (listOfContendants.size() > 1)
 	{
+		if (turn > 0)
+		{
+			this_thread::sleep_for(chrono::milliseconds(1800));
+		}
 		turn++;
 		UI::getInstance()->ShowMessage("\n ------ Battle turn: " + to_string(turn) + " ------\n\n");
 
@@ -251,6 +257,7 @@ void GameManager::StartBattle()
 							{
 								UI::getInstance()->ShowMessage("\x1b[31m" + CharacterManager::getInstance()->GetCharacterName(target) + " has died\x1b[0m\n");
 							}
+							this_thread::sleep_for(chrono::milliseconds(1200));
 						}
 						playerTurnFinished = true;
 						break;
@@ -262,6 +269,7 @@ void GameManager::StartBattle()
 							UI::getInstance()->ShowMessage(
 								"\n" + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + "\n"
 							);
+							this_thread::sleep_for(chrono::milliseconds(1200));
 						}
 						else
 						{
@@ -274,6 +282,7 @@ void GameManager::StartBattle()
 									" used special attack against " + CharacterManager::getInstance()->GetCharacterName(target) +
 									" (Effect applied: " + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + ")\n"
 								);
+								this_thread::sleep_for(chrono::milliseconds(1200));
 							}
 						}
 						playerTurnFinished = true;
@@ -314,6 +323,7 @@ void GameManager::StartBattle()
 					{
 						UI::getInstance()->ShowMessage("\x1b[31m" + CharacterManager::getInstance()->GetCharacterName(target) + " has died\x1b[0m\n");
 					}
+					this_thread::sleep_for(chrono::milliseconds(1200));
 				}
 			}
 		}

@@ -21,10 +21,9 @@ enum class BattleAction {
 
 class GameManager
 {
+	friend class UI;
+
 	private:
-	    static constexpr int kBaseStat = 1;
-	    static constexpr int kExtraPoints = 16;
-	    static constexpr int kMaxStat = 10;
 		static constexpr int turnPauseMs = 1800;
 		static constexpr int actionPauseMs = 1200;
 		static GameManager* instance;
@@ -54,14 +53,8 @@ class GameManager
 		void EndGame();
 		int CountEnemiesAlive(const std::list<Character*>& battle) const;
 		Character* SelectPlayerTarget(std::list<Character*> listOfContendants);
-	    void PrintRules() const;
-	    void PrintStatsPreview(int str, int man, int spd, int def) const;
 	    int  ComputeHealth(int strength, int defense) const;
-	    // Asks the user how many points to allocate to a specific stat.
-		// Returns the allocated points (0 if the user decides not to allocate any).
-	    int  AskPointsForStat(const char* statName, int currentValue, int remainingPoints) const;
-		// Reads an integer from the console with validation. Returns false if the input is invalid.
-	    bool ReadInt(int& out) const;
+
 
 	public:
 		GameManager(const GameManager&) = delete;

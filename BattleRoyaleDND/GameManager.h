@@ -39,6 +39,7 @@ class GameManager
 		std::list<Character*> enemyPool;
 		int turn = 0;
 		int day = 0;
+		int enemiesRemaining = 0;
 
 		GameManager() = default;
 		void ConfigureGame();
@@ -51,6 +52,7 @@ class GameManager
 		bool EndBattle();
 		void OnDayFinished();
 		void EndGame();
+		int CountEnemiesAlive(const std::list<Character*>& battle) const;
 		Character* SelectPlayerTarget(std::list<Character*> listOfContendants);
 	    void PrintRules() const;
 	    void PrintStatsPreview(int str, int man, int spd, int def) const;

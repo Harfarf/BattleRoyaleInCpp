@@ -7,7 +7,9 @@ void Staff::Heal(Character* character, Character* attacker)
 	(*attacker).ModifyMana(manaCost);
 }
 
-void Staff::SpecialAttack(Character* target, Character* attacker)
+bool Staff::SpecialAttack(Character* target, Character* attacker)
 {
+	if (attacker == nullptr || !attacker->HasEnoughMana(manaCost)) return false;
 	Heal(target, attacker);
+	return true;
 }

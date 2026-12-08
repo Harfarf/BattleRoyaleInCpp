@@ -327,7 +327,7 @@ void GameManager::StartBattle()
 	{
 		if (turn > 0)
 		{
-			this_thread::sleep_for(chrono::milliseconds(1800));
+			this_thread::sleep_for(chrono::milliseconds(turnPauseMs));
 		}
 		turn++;
 		UI::getInstance()->ShowMessage("\n ------ Battle turn: " + to_string(turn) + " ------\n\n");
@@ -341,6 +341,7 @@ void GameManager::StartBattle()
 			if (player->GetHealth() <= 0) 
 			{
 				endGame = true;
+				enemiesRemaining = CountEnemiesAlive(listOfContendants);
 				UI::getInstance()->ShowMessage("\n\n\x1b[31mThe player has died\x1b[0m\n\n");
 				return;
 			}
@@ -379,7 +380,7 @@ void GameManager::StartBattle()
 							{
 								UI::getInstance()->ShowMessage("\x1b[31m" + CharacterManager::getInstance()->GetCharacterName(target) + " has died\x1b[0m\n");
 							}
-							this_thread::sleep_for(chrono::milliseconds(1200));
+							this_thread::sleep_for(chrono::milliseconds(actionPauseMs));
 						}
 						playerTurnFinished = true;
 						break;
@@ -387,27 +388,38 @@ void GameManager::StartBattle()
 					case BattleAction::SpecialAttack:
 						if (player->GetCurrentWeapon() != nullptr && player->GetCurrentWeapon()->GetWeaponType() == WeaponType::Staff)
 						{
-							WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), player, player);
-							UI::getInstance()->ShowMessage(
-								"\n" + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + "\n"
-							);
-							this_thread::sleep_for(chrono::milliseconds(1200));
+							bool performed = WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), player, player);
+							if (performed)
+							{
+								UI::getInstance()->ShowMessage(
+									"\n" + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + "\n"
+								);
+								this_thread::sleep_for(chrono::milliseconds(actionPauseMs));
+								playerTurnFinished = true;
+							}
 						}
 						else
 						{
 							target = SelectPlayerTarget(listOfContendants);
 							if (target != nullptr)
 							{
-								WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), target, player);
-								UI::getInstance()->ShowMessage(
-									"\n" + CharacterManager::getInstance()->GetCharacterName(attacker) +
-									" used special attack against " + CharacterManager::getInstance()->GetCharacterName(target) +
-									" (Effect applied: " + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + ")\n"
-								);
-								this_thread::sleep_for(chrono::milliseconds(1200));
+								bool performed = WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), target, player);
+								if (performed)
+								{
+									UI::getInstance()->ShowMessage(
+										"\n" + CharacterManager::getInstance()->GetCharacterName(attacker) +
+										" used special attack against " + CharacterManager::getInstance()->GetCharacterName(target) +
+										" (Effect applied: " + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + ")\n"
+									);
+									this_thread::sleep_for(chrono::milliseconds(actionPauseMs));
+									playerTurnFinished = true;
+								}
+							}
+							else
+							{
+								playerTurnFinished = true;
 							}
 						}
-						playerTurnFinished = true;
 						break;
 
 					case BattleAction::CheckPlayerStats:
@@ -445,7 +457,7 @@ void GameManager::StartBattle()
 					{
 						UI::getInstance()->ShowMessage("\x1b[31m" + CharacterManager::getInstance()->GetCharacterName(target) + " has died\x1b[0m\n");
 					}
-					this_thread::sleep_for(chrono::milliseconds(1200));
+					this_thread::sleep_for(chrono::milliseconds(actionPauseMs));
 				}
 			}
 		}
@@ -465,6 +477,7 @@ void GameManager::StartBattle()
 		if (player->GetHealth() <= 0)
 		{
 			endGame = true;
+			enemiesRemaining = CountEnemiesAlive(listOfContendants);
 			UI::getInstance()->ShowMessage("\n\n\x1b[31mThe player has died\x1b[0m\n\n");
 			return;
 		}
@@ -551,6 +564,19 @@ void GameManager::OnDayFinished()
 	}
 }
 
+int GameManager::CountEnemiesAlive(const std::list<Character*>& battle) const
+{
+	int alive = static_cast<int>(enemyPool.size());
+	for (Character* c : battle)
+	{
+		if (c != player && c->GetHealth() > 0)
+		{
+			alive++;
+		}
+	}
+	return alive;
+}
+
 void GameManager::EndGame()
 {
 	if (win)
@@ -565,7 +591,7 @@ void GameManager::EndGame()
 	{
 		UI::getInstance()->ShowMessage(
 			"\nSorry, you have lost\nYou lasted " +
-			to_string(day) + " days, " + to_string(numberOfEnemies) + " enemies remained\n"
+			to_string(day) + " days, " + to_string(enemiesRemaining) + " enemies remained\n"
 		);
 		UI::getInstance()->DrawGameOverASCII();
 	}

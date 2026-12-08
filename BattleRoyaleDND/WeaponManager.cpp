@@ -26,16 +26,16 @@ Weapon* WeaponManager::GetRandomWeapon()
     switch (randomWeapon)
     {
         case WeaponType::Sword:
-            return new Sword(15.0f, 120.0f, 0.25f);
+            return new Sword(15.0f, 5.0f, 0.25f);
 
         case WeaponType::Axe:
-            return new Axe(22.0f, 100.0f, 0.10f);
+            return new Axe(22.0f, 5.0f, 0.10f);
 
         case WeaponType::Wand:
-            return new Wand(12.0f, 80.0f);
+            return new Wand(12.0f, 5.0f);
 
         case WeaponType::Staff:
-            return new Staff(16.0f, 130.0f);
+            return new Staff(16.0f, 5.0f);
 
         default:
             return nullptr; // No weapon
@@ -62,8 +62,7 @@ bool WeaponManager::TriggerSpecialAttack(Weapon* weapon, Character* target, Char
 {
 	if (weapon == nullptr || target == nullptr) return false;
 
-	(*weapon).SpecialAttack(target, attacker);
-    return true;
+	return (*weapon).SpecialAttack(target, attacker);
 }
 
 bool WeaponManager::TriggerMagicalAttack(Weapon* weapon, Character* target, Character* attacker)

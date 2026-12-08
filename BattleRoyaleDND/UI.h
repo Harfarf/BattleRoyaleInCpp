@@ -6,6 +6,7 @@
 #include <stdexcept>
 #include "Character.h"
 #include "WeaponManager.h"
+#include "CharacterManager.h"
 
 enum class RandomEvents {
 	ReduceAttack = 0,
@@ -19,6 +20,9 @@ class UI
 	friend class WeaponManager;
 
 	private:
+		static constexpr int kBaseStat = 1;
+		static constexpr int kExtraPoints = 16;
+		static constexpr int kMaxStat = 10;
 		static UI* instance;
 		int ShowMenu(std::string title, std::vector<std::string> options);
 		void DisplayCharacterStats(Character* character);
@@ -31,6 +35,10 @@ class UI
 		void DrawGameStartASCII();
 		void DrawRandomEventASCII(RandomEvents event);
 		UI() = default;
+		void PrintRules();
+		void PrintStatsPreview(int str, int man, int spd, int def);
+		int  AskPointsForStat(std::string statName, int currentValue, int remainingPoints);
+		bool ReadInt(int& out);
 
 	public:
 		~UI() = default;

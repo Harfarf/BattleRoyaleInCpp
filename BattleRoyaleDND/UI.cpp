@@ -1,6 +1,6 @@
 #include "UI.h"
-#include "CharacterManager.h"
 #include <limits>
+#include "GameManager.h"
 
 using namespace std;
 
@@ -107,6 +107,17 @@ int UI::AskInt(string reason, int min, int max)
 	}
 }
 
+bool UI::ReadInt(int& out)
+{
+	if (!(std::cin >> out))
+	{
+		std::cin.clear();
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+		return false;
+	}
+	return true;
+}
+
 bool UI::AskBool(string reason)
 {
 	while (true)
@@ -207,3 +218,59 @@ void UI::DrawGameOverASCII()
                 `___/|_n_||_|_|_|___>  \___/|__/|___|_\_\
             )") + "\x1b[0m\n");
 }
+
+void UI::PrintRules()
+{
+	ShowMessage("ABILITY STATS DISTRIBUTION\n");
+	ShowMessage("Each score starts in " + to_string(kBaseStat) + ".\n");
+	ShowMessage("You have " + to_string(kExtraPoints) + " additional points to distribute.\n") ;
+	ShowMessage("Maximum per characteristic: " + to_string(kMaxStat) + ".\n") ;
+	ShowMessage("Ability stats: strength, mana, speed, defense.\n") ;
+	ShowMessage("Health is calculated automatically: 80 + defense * 4 + strength * 2.\n") ;
+}
+
+void UI::PrintStatsPreview(int str, int man, int spd, int def)
+{
+	ShowMessage("Summary\n") ;
+	ShowMessage("Strength: "+ to_string(str)+ "\n");
+	ShowMessage("Mana: " + to_string(man) + "\n");
+	ShowMessage("Speed: " + to_string(spd) + "\n");
+	ShowMessage("Defense: " + to_string(def) + "\n");
+	ShowMessage("Health: " + to_string(GameManager::getInstance()->ComputeHealth(str, def)) + " (derived)\n");
+}
+
+int UI::AskPointsForStat(std::string statName, int currentValue, int remainingPoints)
+{
+	const int maxAddable = kMaxStat - currentValue;
+	if (maxAddable <= 0)
+	{
+		ShowMessage(statName + " is already at maximum (" + to_string(kMaxStat) + ").\n");
+		return 0;
+	}
+
+	const int cap = std::min(maxAddable, remainingPoints);
+
+	while (true)
+	{
+		ShowMessage("Points at " + statName
+			+ " (current " + to_string(currentValue)
+			+ ", you can add 0.." + to_string(cap)
+			+ ", you have " + to_string(remainingPoints) + "): \n");
+
+		int input = 0;
+		if (!ReadInt(input))
+		{
+			ShowMessage("Invalid input. Enter an integer.\n") ;
+			continue;
+		}
+
+		if (input < 0 || input > cap)
+		{
+			ShowMessage("Quantity out of range. Must be between 0 and " + to_string(cap) + ".\n");
+			continue;
+		}
+		return input;
+	}
+}
+
+

@@ -8,7 +8,8 @@
 
 Character::Character(float str, float man, int hp, float spd, float def, Weapon* weapon, string name)
 	: strength(str), mana(man), health(hp), speed(spd), defense(def), currentWeapon(weapon), name(name)
-{}
+{
+}
 
 
 void Character::ModifySpeed(float amount)
@@ -32,19 +33,19 @@ void Character::ModifyMana(float amount)
 }
 bool Character::ModifyHealth(int amount)
 {
-    if (amount < 0 && currentWeapon != nullptr)
-    {
-        PhysicalWeapon* physicalWeapon = dynamic_cast<PhysicalWeapon*>(currentWeapon);
+	if (amount < 0 && currentWeapon != nullptr)
+	{
+		PhysicalWeapon* physicalWeapon = dynamic_cast<PhysicalWeapon*>(currentWeapon);
 
-        if (physicalWeapon != nullptr && (*physicalWeapon).CanBlockAttack())
-        {
-            return false; // Attack blocked
-        }
-    }
+		if (physicalWeapon != nullptr && (*physicalWeapon).CanBlockAttack())
+		{
+			return false; // Attack blocked
+		}
+	}
 
-    health += amount;
+	health += amount;
 
-    if (health < 0) health = 0;
+	if (health < 0) health = 0;
 	return true;
 }
 void Character::AssignWeapon(Weapon* weapon)

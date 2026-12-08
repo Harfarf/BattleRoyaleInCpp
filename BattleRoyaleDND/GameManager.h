@@ -3,6 +3,10 @@
 #include <list>
 #include <cstdlib>
 #include <typeinfo>
+#include <chrono>
+#include <thread>
+#include <iostream>
+#include <limits>
 #include "UI.h"
 #include "CharacterManager.h"
 #include "WeaponManager.h"
@@ -18,6 +22,9 @@ enum class BattleAction {
 class GameManager
 {
 	private:
+	    static constexpr int kBaseStat = 1;
+	    static constexpr int kExtraPoints = 16;
+	    static constexpr int kMaxStat = 10;
 		static GameManager* instance;
 		bool battleEnded = false;
 		int numberOfEnemies = 99;
@@ -43,6 +50,14 @@ class GameManager
 		void OnDayFinished();
 		void EndGame();
 		Character* SelectPlayerTarget(std::list<Character*> listOfContendants);
+	    void PrintRules() const;
+	    void PrintStatsPreview(int str, int man, int spd, int def) const;
+	    int  ComputeHealth(int strength, int defense) const;
+	    // Asks the user how many points to allocate to a specific stat.
+		// Returns the allocated points (0 if the user decides not to allocate any).
+	    int  AskPointsForStat(const char* statName, int currentValue, int remainingPoints) const;
+		// Reads an integer from the console with validation. Returns false if the input is invalid.
+	    bool ReadInt(int& out) const;
 
 	public:
 		GameManager(const GameManager&) = delete;
@@ -51,3 +66,4 @@ class GameManager
 		static GameManager* getInstance();
 		void StartGame();
 };
+

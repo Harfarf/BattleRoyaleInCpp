@@ -145,3 +145,20 @@ Los atributos de `Character` son privados. Las razas solo tocan `characterType`,
 La entrada del usuario está centralizada en `UI`, y la creación aleatoria de enemigos y armas en `CharacterManager` y `WeaponManager`. Varias clases documentan el contrato en el propio código: la fórmula de vida, el rango de la probabilidad de bloqueo y qué devuelve el reparto de puntos.
 
 La privacidad no es uniforme. `Weapon::durability` es público, y `UI` declara `friend` a `GameManager` y `WeaponManager` para que usen métodos que están en la parte privada. Los comentarios cubren la configuración del jugador y algunas armas, y no el flujo de `StartBattle`.
+
+
+---
+
+## Autores
+
+Jose Luis Fernandez, Luis Javier Moreno y Lucía Fernández.
+
+Asignatura: Programación Avanzada C++.
+
+Diagrama UML: [UMLD&D.drawio](UMLD%26D.drawio)
+
+---
+
+Tecnologías usadas:
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" width="36"/> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" alt="Visual Studio Community" width="36"/>

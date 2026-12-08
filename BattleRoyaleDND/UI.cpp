@@ -45,13 +45,13 @@ void UI::DisplayCharacterStats(Character* character)
 		return;
 	}
 
-	ShowMessage("\n--- CHARACTER STATS ---\n");
+	ShowMessage("\x1b[36m\n--- CHARACTER STATS ---\n");
 	ShowMessage("Health: " + to_string(character->GetHealth()) + "\n");
 	ShowMessage("Strength: " + to_string(character->GetStrength()) + "\n");
 	ShowMessage("Mana: " + to_string(character->GetMana()) + "\n");
 	ShowMessage("Defense: " + to_string(character->GetDefense()) + "\n");
 	ShowMessage("\nWeapon: " + WeaponManager::getInstance()->GetWeaponName(character->GetCurrentWeapon()) + "\n");
-	ShowMessage("-----------------------\n");
+	ShowMessage("-----------------------\n\x1b[0m");
 }
 
 void UI::DisplayBattleStatus(list<Character*> contendants, int turn)

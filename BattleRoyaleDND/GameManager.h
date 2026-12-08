@@ -25,6 +25,8 @@ class GameManager
 	    static constexpr int kBaseStat = 1;
 	    static constexpr int kExtraPoints = 16;
 	    static constexpr int kMaxStat = 10;
+		static constexpr int turnPauseMs = 1800;
+		static constexpr int actionPauseMs = 1200;
 		static GameManager* instance;
 		bool battleEnded = false;
 		int numberOfEnemies = 99;

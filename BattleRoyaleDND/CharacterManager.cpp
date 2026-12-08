@@ -57,7 +57,7 @@ void CharacterManager::ModifyCharacterHealth(Character* character, int amount)
 
     bool attackPerformed = character->ModifyHealth(amount);
     if (!attackPerformed) UI::getInstance()->ShowMessage(
-        "Attack Blocked!\n"
+        "\x1b[32mAttack Blocked!\x1b[0m\n"
     );
 }
 

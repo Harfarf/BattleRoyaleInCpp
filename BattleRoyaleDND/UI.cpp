@@ -56,7 +56,7 @@ void UI::DisplayCharacterStats(Character* character)
 
 void UI::DisplayBattleStatus(list<Character*> contendants, int turn)
 {
-	ShowMessage("\n=== TURN " + to_string(turn) + " STATUS ===\n");
+	ShowMessage("\x1b[33m\n=== TURN " + to_string(turn) + " STATUS ===\n");
 	for (Character* c : contendants)
 	{
 		if (c->GetHealth() > 0)
@@ -79,7 +79,7 @@ void UI::DisplayBattleStatus(list<Character*> contendants, int turn)
 		ShowMessage(" " + to_string(num++)+ " " + c->GetName() + " ");
 	}
 
-	ShowMessage("\n=====================\n");
+	ShowMessage("\n=====================\n\x1b[0m");
 }
 
 int UI::AskInt(string reason, int min, int max)

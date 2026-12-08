@@ -258,6 +258,7 @@ void GameManager::StartBattle()
 	{
 		if (turn > 0)
 		{
+			UI::getInstance()->ShowMessage("\n --- Turn finished ---\n\n");
 			this_thread::sleep_for(chrono::milliseconds(turnPauseMs));
 		}
 		turn++;

@@ -146,16 +146,17 @@ La entrada del usuario está centralizada en `UI`, y la creación aleatoria de e
 
 La privacidad no es uniforme. `Weapon::durability` es público, y `UI` declara `friend` a `GameManager` y `WeaponManager` para que usen métodos que están en la parte privada. Los comentarios cubren la configuración del jugador y algunas armas, y no el flujo de `StartBattle`.
 
-
----
+<br>
 
 ## Autores
 
-Jose Luis Fernandez, Luis Javier Moreno y Lucía Fernández.
+- Jose Luis Fernandez
+- Luis Javier Moreno
+- Lucía Fernández
 
 Asignatura: Programación Avanzada C++.
 
-Diagrama UML: [UMLD&D.drawio](UMLD%26D.drawio)
+Diagrama UML: [UMLD&D.drawio](https://app.diagrams.net/#HHarfarf/BattleRoyaleInCpp/battleRoyale_Lucia/UMLD%26D.drawio)
 
 ---
 

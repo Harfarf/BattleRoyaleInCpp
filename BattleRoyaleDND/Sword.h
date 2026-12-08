@@ -12,7 +12,7 @@ class Sword : public PhysicalWeapon
         {
             weaponType = WeaponType::Sword;
         }
-        void SpecialAttack(Character* target, Character* attacker) override;
+        bool SpecialAttack(Character* target, Character* attacker) override;
 
         string GetASCII() const override
         {

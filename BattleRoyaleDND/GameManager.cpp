@@ -387,27 +387,38 @@ void GameManager::StartBattle()
 					case BattleAction::SpecialAttack:
 						if (player->GetCurrentWeapon() != nullptr && player->GetCurrentWeapon()->GetWeaponType() == WeaponType::Staff)
 						{
-							WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), player, player);
-							UI::getInstance()->ShowMessage(
-								"\n" + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + "\n"
-							);
-							this_thread::sleep_for(chrono::milliseconds(1200));
+							bool performed = WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), player, player);
+							if (performed)
+							{
+								UI::getInstance()->ShowMessage(
+									"\n" + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + "\n"
+								);
+								this_thread::sleep_for(chrono::milliseconds(1200));
+								playerTurnFinished = true;
+							}
 						}
 						else
 						{
 							target = SelectPlayerTarget(listOfContendants);
 							if (target != nullptr)
 							{
-								WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), target, player);
-								UI::getInstance()->ShowMessage(
-									"\n" + CharacterManager::getInstance()->GetCharacterName(attacker) +
-									" used special attack against " + CharacterManager::getInstance()->GetCharacterName(target) +
-									" (Effect applied: " + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + ")\n"
-								);
-								this_thread::sleep_for(chrono::milliseconds(1200));
+								bool performed = WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), target, player);
+								if (performed)
+								{
+									UI::getInstance()->ShowMessage(
+										"\n" + CharacterManager::getInstance()->GetCharacterName(attacker) +
+										" used special attack against " + CharacterManager::getInstance()->GetCharacterName(target) +
+										" (Effect applied: " + WeaponManager::getInstance()->GetWeaponActionText(player->GetCurrentWeapon()) + ")\n"
+									);
+									this_thread::sleep_for(chrono::milliseconds(1200));
+									playerTurnFinished = true;
+								}
+							}
+							else
+							{
+								playerTurnFinished = true;
 							}
 						}
-						playerTurnFinished = true;
 						break;
 
 					case BattleAction::CheckPlayerStats:

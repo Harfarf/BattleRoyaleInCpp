@@ -15,6 +15,7 @@ Character::Character(float str, float man, int hp, float spd, float def, Weapon*
 void Character::ModifySpeed(float amount)
 {
 	speed += amount;
+	if (speed < 0) speed = 0;
 }
 void Character::ModifyDefense(float amount)
 {
@@ -30,6 +31,14 @@ void Character::ModifyMana(float amount)
 {
 	mana += amount;
 	if (mana < 0) mana = 0;
+}
+bool Character::HasEnoughMana(float cost)
+{
+	float needed = cost < 0.0f ? -cost : cost;
+	if (mana >= needed) return true;
+
+	UI::getInstance()->ShowMessage("\x1b[38;5;208m" + name + " has no enough mana!\x1b[0m\n");
+	return false;
 }
 bool Character::ModifyHealth(int amount)
 {

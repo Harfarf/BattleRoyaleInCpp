@@ -43,6 +43,6 @@ class Weapon : public IDrawable
 		}
 
 		WeaponType GetWeaponType();
-		virtual void SpecialAttack(Character* target, Character* attacker) = 0;
+		virtual bool SpecialAttack(Character* target, Character* attacker) = 0;
 };
 

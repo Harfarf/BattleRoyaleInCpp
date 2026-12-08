@@ -48,6 +48,7 @@ class Character : public IDrawable
 		bool ModifyHealth(int amount);
 		void ModifyStrength(float amount);
 		void ModifyMana(float amount);
+		bool HasEnoughMana(float cost);
 		void ModifySpeed(float amount);
 		void ModifyDefense(float amount);
 		void AssignWeapon(Weapon* weapon);

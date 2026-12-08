@@ -5,7 +5,8 @@ void Axe::ReduceDefense(Character* character)
 	(*character).ModifyDefense(defenseReduction);
 }
 
-void Axe::SpecialAttack(Character* target, Character* attacker)
+bool Axe::SpecialAttack(Character* target, Character* attacker)
 {
 	ReduceDefense(target);
+	return true;
 }

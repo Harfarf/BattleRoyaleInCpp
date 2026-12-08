@@ -5,7 +5,8 @@ void Sword::ReduceSpeed(Character* character)
 	(*character).ModifySpeed(speedReduction);
 }
 
-void Sword::SpecialAttack(Character* target, Character* attacker)
+bool Sword::SpecialAttack(Character* target, Character* attacker)
 {
 	ReduceSpeed(target);
+	return true;
 }

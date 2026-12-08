@@ -53,7 +53,7 @@ void WeaponManager::ReduceWeaponDurability(Weapon*& weapon, float amount)
         delete weapon;
         weapon = nullptr;
         UI::getInstance()->ShowMessage(
-            "Your weapon has broken!\n"
+            "\x1b[31mYour weapon has broken!\x1b[0m\n"
         );
     }
 }

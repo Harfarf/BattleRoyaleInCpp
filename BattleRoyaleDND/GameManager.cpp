@@ -488,7 +488,13 @@ void GameManager::OnDayFinished()
 		enemyPool.remove(enemyToKill);
 		delete enemyToKill;
 	}
-	
+
+	list<Character*> noBattle;
+	UI::getInstance()->ShowMessage(
+		"\n--#-- Day " + to_string(day) + " has ended. "
+		+ to_string(CountEnemiesAlive(noBattle)) + " enemies are still alive. --#--\n"
+	);
+
 	if (enemyPool.empty())
 	{
 		endGame = true;

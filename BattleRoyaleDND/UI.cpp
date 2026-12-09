@@ -19,6 +19,7 @@ int UI::ShowMenu(string title, vector<string> options)
 {
 	if (options.empty())
 	{
+		// No options to choose from; signal it to the caller instead of showing an empty menu.
 		return -1;
 	}
 
@@ -42,6 +43,7 @@ void UI::DisplayCharacterStats(Character* character)
 {
 	if (character == nullptr)
 	{
+		// Nothing to display; avoid dereferencing a null character.
 		return;
 	}
 
@@ -73,6 +75,7 @@ void UI::DisplayBattleStatus(list<Character*> contendants, int turn)
 	}
 	ShowMessage("\n Current Attack Order: ");
 
+	// Show the attack order (sorted by speed) with the index used for targeting.
 	int num = 0;
 	for (Character* c : contendants)
 	{
@@ -124,7 +127,7 @@ bool UI::AskBool(string reason)
     {
         ShowMessage(reason + " (y/n): ");
         string input;
-        getline(cin >> ws, input);
+        getline(cin >> ws, input); // ws skips leading whitespace left by previous >> reads
 
 		if (input == "y")
 		{
@@ -145,7 +148,7 @@ string UI::AskString(string reason)
     while (true)
     {
         ShowMessage(reason);
-        getline(cin >> ws, input);
+        getline(cin >> ws, input); // ws skips leading whitespace left by previous >> reads.
 		
 		if (!input.empty())
 		{
@@ -241,6 +244,7 @@ void UI::PrintStatsPreview(int str, int man, int spd, int def)
 
 int UI::AskPointsForStat(std::string statName, int currentValue, int remainingPoints)
 {
+	// A stat cannot exceed kMaxStat, so the addable amount is capped by both kMaxStat and remainingPoints.
 	const int maxAddable = kMaxStat - currentValue;
 	if (maxAddable <= 0)
 	{

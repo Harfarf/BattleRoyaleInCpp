@@ -44,6 +44,7 @@ CharacterManager* CharacterManager::getInstance()
 {
     if (instance == nullptr)
     {
+        // Lazy init: not thread-safe on purpose; the game is single-threaded.
         instance = new CharacterManager();
     }
 
@@ -56,6 +57,7 @@ void CharacterManager::ModifyCharacterHealth(Character* character, int amount)
     if (character == nullptr) return;
 
     bool attackPerformed = character->ModifyHealth(amount);
+    // ModifyHealth returns false when a physical weapon blocked the hit; surface it to the player.
     if (!attackPerformed) UI::getInstance()->ShowMessage(
         "\x1b[32mAttack Blocked!\x1b[0m\n"
     );
@@ -96,6 +98,7 @@ string CharacterManager::GetRandomEnemyName(CharacterType type)
 
 Character* CharacterManager::GetRandomEnemy()
 {
+    // 4 = number of enemy races; Player is excluded on purpose.
     CharacterType randomEnemy = CharacterType(rand() % 4);
 
     switch (randomEnemy)

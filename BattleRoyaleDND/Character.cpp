@@ -13,6 +13,7 @@ Character::Character(float str, float man, int hp, float spd, float def, Weapon*
 
 Character::~Character()
 {
+	// Character owns currentWeapon and is responsible for freeing it.
 	delete currentWeapon;
 	currentWeapon = nullptr;
 }
@@ -40,6 +41,7 @@ void Character::ModifyMana(float amount)
 }
 bool Character::HasEnoughMana(float cost)
 {
+	// Normalize the sign so a negative cost cannot produce a false positive.
 	float needed = cost < 0.0f ? -cost : cost;
 	if (mana >= needed) return true;
 
@@ -52,9 +54,10 @@ bool Character::ModifyHealth(int amount)
 	{
 		PhysicalWeapon* physicalWeapon = dynamic_cast<PhysicalWeapon*>(currentWeapon);
 
+		// Only physical weapons can block, and only when their probability roll succeeds.
 		if (physicalWeapon != nullptr && (*physicalWeapon).CanBlockAttack())
 		{
-			return false; // Attack blocked
+			return false; // Attack blocked: no damage applied.
 		}
 	}
 

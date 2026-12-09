@@ -7,6 +7,7 @@ Weapon::Weapon(float damage, float durability)
 
 
 float Weapon::GetDamage() {
+	// Broken weapons (durability <= 0) deal no damage.
 	if (durability <= 0.0f) {
 		return 0.0f;
 	}

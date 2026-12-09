@@ -8,6 +8,9 @@ class Dwarf : public Character
 		{
 			characterType = CharacterType::Dwarf;
 		}
+
+		/// @brief Currently delegates to Character::Attack.
+		/// @param target Attack target; must not be null.
 		void Attack(Character* target) override;
 
 		string GetASCII() const override

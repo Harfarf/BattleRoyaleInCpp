@@ -12,6 +12,7 @@ class IDrawable
             )";
         }
         
+        /// @brief Renders the object to the output device (console/UI).
         virtual void DrawAscii() = 0;
 
         virtual ~IDrawable() = default;

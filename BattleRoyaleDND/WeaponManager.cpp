@@ -21,6 +21,7 @@ WeaponManager* WeaponManager::getInstance()
 
 Weapon* WeaponManager::GetRandomWeapon()
 {
+    // 4 = number of weapon types; relies on WeaponType values being 0..3.
     WeaponType randomWeapon = WeaponType(rand() % 4);
 
     switch (randomWeapon)
@@ -50,6 +51,7 @@ void WeaponManager::ReduceWeaponDurability(Weapon*& weapon, float amount)
 
     if ((*weapon).durability <= 0.0f)
     {
+        // Broken weapon: free it and null the caller's pointer to prevent dangling access.
         delete weapon;
         weapon = nullptr;
         UI::getInstance()->ShowMessage(

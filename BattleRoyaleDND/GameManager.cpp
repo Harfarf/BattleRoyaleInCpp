@@ -8,6 +8,7 @@ GameManager* GameManager::getInstance()
 {
 	if (instance == nullptr)
 	{
+		// Lazy init: not thread-safe on purpose; the game is single-threaded.
 		instance = new GameManager();
 	}
 	return instance;
@@ -60,6 +61,7 @@ void GameManager::ConfigureGame()
 
 int GameManager::ComputeHealth(int strength, int defense) const
 {
+	// Health formula: base 80 + 4 per defense + 2 per strength.
     return 80 + defense * 4 + strength * 2;
 }
 
@@ -118,6 +120,7 @@ void GameManager::ConfigurePlayer()
         remaining -= add;
     }
 
+	// Health is derived from strength and defense, not allocated manually.
     const int health = ComputeHealth(strength, defense);
 	UI::getInstance()->PrintStatsPreview(strength, mana, speed, defense);
 
@@ -181,6 +184,7 @@ void GameManager::OnSunrise()
 
 	if (wantRandomEvents)
 	{
+		// probabilityOfRandomEvents is a percentage (0-100).
 		int probability = rand() % 100;
 		if (probability < probabilityOfRandomEvents)
 		{
@@ -215,6 +219,7 @@ void GameManager::ConfigureRandomEvent()
 
 	for (Character* enemy : enemyPool)
 	{
+		// The event applies to the whole pool, including enemies not currently in battle.
 		switch (selection)
 		{
 		case RandomEvents::ReduceAttack:
@@ -241,6 +246,7 @@ void GameManager::StartBattle()
 	}
 
 	turn = 0;
+	// Pick between 1 and 3 enemies from the front of the pool.
 	int numberOfContendants = (rand() % 3) + 1;
 	if (numberOfContendants > enemyPool.size())
 	{
@@ -323,6 +329,7 @@ void GameManager::StartBattle()
 					case BattleAction::SpecialAttack:
 						if (player->GetCurrentWeapon() != nullptr && player->GetCurrentWeapon()->GetWeaponType() == WeaponType::Staff)
 						{
+							// Staff special attacks are self-targeted (buffs/heals), not aimed at an enemy.
 							bool performed = WeaponManager::getInstance()->TriggerSpecialAttack(player->GetCurrentWeapon(), player, player);
 							if (performed)
 							{
@@ -437,6 +444,7 @@ bool GameManager::EndBattle()
 
 	if (swapWeapon)
 	{
+		// AssignWeapon takes ownership; the old weapon must be freed first.
 		delete player->GetCurrentWeapon();
 		player->AssignWeapon(fallenWeapon);
 	}
@@ -454,7 +462,6 @@ bool GameManager::EndBattle()
 
 	if (hideAndHeal)
 	{
-		// Heal
 		CharacterManager::getInstance()->ModifyCharacterHealth(player, 10);
 		return true;
 	}
@@ -523,6 +530,7 @@ int GameManager::CountEnemiesAlive(const std::list<Character*>& battle) const
 	int alive = static_cast<int>(enemyPool.size());
 	for (Character* c : battle)
 	{
+		// Enemies in the current battle were spliced out of enemyPool, so count them separately.
 		if (c != player && c->GetHealth() > 0)
 		{
 			alive++;
@@ -570,6 +578,7 @@ Character* GameManager::SelectPlayerTarget(list<Character*> listOfContendants)
 
 	if (validTargets.empty())
 	{
+		// No living enemies left (should not happen during a battle, but guards against empty menus).
 		return nullptr;
 	}
 

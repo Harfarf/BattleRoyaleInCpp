@@ -68,6 +68,11 @@ void Character::AssignWeapon(Weapon* weapon)
 	currentWeapon = weapon;
 }
 
+void Character::SetName(string newName)
+{
+	name = newName;
+}
+
 
 
 int Character::GetHealth()

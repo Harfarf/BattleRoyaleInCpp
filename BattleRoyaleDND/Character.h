@@ -51,6 +51,7 @@ class Character : public IDrawable
 		void ModifySpeed(float amount);
 		void ModifyDefense(float amount);
 		void AssignWeapon(Weapon* weapon);
+		void SetName(string newName);
 
 		int GetHealth();
 		float GetMana();

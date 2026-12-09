@@ -135,6 +135,7 @@ void GameManager::ConfigurePlayer()
     playerName = UI::getInstance()->AskString(
         "\nWhat's gonna be your name?\n"
     );
+    player->SetName(playerName);
 }
 
 void GameManager::ConfigureWorld()

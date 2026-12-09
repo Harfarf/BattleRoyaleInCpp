@@ -11,6 +11,12 @@ Character::Character(float str, float man, int hp, float spd, float def, Weapon*
 {
 }
 
+Character::~Character()
+{
+	delete currentWeapon;
+	currentWeapon = nullptr;
+}
+
 
 void Character::ModifySpeed(float amount)
 {

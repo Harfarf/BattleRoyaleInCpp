@@ -31,9 +31,8 @@ class Character : public IDrawable
 
 	public:
 		Character(float str, float man, int hp, float spd, float def, Weapon* weapon, string name);
-		virtual ~Character() = default;
+		virtual ~Character();
 
-		CharacterType GetCharacterType() const;
 		void DrawAscii() override;
 		string GetASCII() const override
 		{

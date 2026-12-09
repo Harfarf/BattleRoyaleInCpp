@@ -11,6 +11,12 @@ Character::Character(float str, float man, int hp, float spd, float def, Weapon*
 {
 }
 
+Character::~Character()
+{
+	delete currentWeapon;
+	currentWeapon = nullptr;
+}
+
 
 void Character::ModifySpeed(float amount)
 {
@@ -60,6 +66,11 @@ bool Character::ModifyHealth(int amount)
 void Character::AssignWeapon(Weapon* weapon)
 {
 	currentWeapon = weapon;
+}
+
+void Character::SetName(string newName)
+{
+	name = newName;
 }
 
 

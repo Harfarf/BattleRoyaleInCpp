@@ -51,6 +51,7 @@ class GameManager
 		bool EndBattle();
 		void OnDayFinished();
 		void EndGame();
+		void DeleteEnemies(std::list<Character*>& enemies);
 		int CountEnemiesAlive(const std::list<Character*>& battle) const;
 		Character* SelectPlayerTarget(std::list<Character*> listOfContendants);
 	    int  ComputeHealth(int strength, int defense) const;

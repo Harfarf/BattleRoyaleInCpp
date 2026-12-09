@@ -27,6 +27,7 @@ void GameManager::StartGame()
 
 	EndGame();
 
+	DeleteEnemies(enemyPool);
 	delete player;
 	player = nullptr;
 }
@@ -134,6 +135,7 @@ void GameManager::ConfigurePlayer()
     playerName = UI::getInstance()->AskString(
         "\nWhat's gonna be your name?\n"
     );
+    player->SetName(playerName);
 }
 
 void GameManager::ConfigureWorld()
@@ -275,6 +277,7 @@ void GameManager::StartBattle()
 				endGame = true;
 				enemiesRemaining = CountEnemiesAlive(listOfContendants);
 				UI::getInstance()->ShowMessage("\n\n\x1b[31mThe player has died\x1b[0m\n\n");
+				DeleteEnemies(listOfContendants);
 				return;
 			}
 
@@ -411,6 +414,7 @@ void GameManager::StartBattle()
 			endGame = true;
 			enemiesRemaining = CountEnemiesAlive(listOfContendants);
 			UI::getInstance()->ShowMessage("\n\n\x1b[31mThe player has died\x1b[0m\n\n");
+			DeleteEnemies(listOfContendants);
 			return;
 		}
 	}
@@ -500,6 +504,18 @@ void GameManager::OnDayFinished()
 		endGame = true;
 		win = true;
 	}
+}
+
+void GameManager::DeleteEnemies(list<Character*>& enemies)
+{
+	for (Character* enemy : enemies)
+	{
+		if (enemy != nullptr && enemy != player)
+		{
+			delete enemy;
+		}
+	}
+	enemies.clear();
 }
 
 int GameManager::CountEnemiesAlive(const std::list<Character*>& battle) const

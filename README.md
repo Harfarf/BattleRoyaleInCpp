@@ -88,4 +88,7 @@ No se requieren dependencias externas más allá de un compilador de C++ y Visua
 
 Asignatura: **Programación Avanzada C++**.
 
+---
 Diagrama UML: [UMLD&D.drawio](https://app.diagrams.net/#HHarfarf/BattleRoyaleInCpp/battleRoyale_Lucia/UMLD%26D.drawio)
+
+Confluence: https://joseluisfernandezm1.atlassian.net/wiki/spaces/BattleRoya/overview

@@ -12,7 +12,7 @@ No hay bucle de juego en `main`. Toda la partida vive dentro de `GameManager`.
 
 ## Sistemas
 
-Hay cuatro sistemas. Tres son singletons (`getInstance()`, constructor privado, copia eliminada). Se hablan por punteros crudos: no hay smart pointers ni un bus de eventos.
+Hay cuatro sistemas. `GameManager`, `UI`, `CharacterManager` y `WeaponManager` se crean una sola vez: el constructor es privado y se entra por `getInstance()`. Los personajes y las armas se pasan como punteros.
 
 | Sistema | Clase | Responsabilidad |
 | --- | --- | --- |
@@ -66,12 +66,12 @@ Si `enemyPool` está vacío, la partida se marca como ganada y la función vuelv
 Si no:
 
 1. Entran en la batalla de 1 a 3 enemigos (`(rand() % 3) + 1`, recortado al tamaño del mapa).
-2. `splice` mueve esos nodos desde `enemyPool` a una `list<Character*>` local. El personaje no se copia y deja de estar en el mapa.
+2. `splice` mueve esos characters desde `enemyPool` a una `list<Character*>` local. El personaje no se copia y deja de estar en el mapa.
 3. El jugador se añade al final de esa lista.
 4. Mientras haya más de un contendiente:
    - A partir del segundo turno hay una pausa de `turnPauseMs` (1800 ms) y el texto "Turn finished".
    - La lista se ordena por `GetSpeed()` de mayor a menor.
-   - Cada vivo actúa. El jugador elige en el menú. Un enemigo elige un objetivo vivo al azar, que puede ser otro enemigo.
+   - Cada character vivo actúa. El jugador elige en el menú. Un enemigo elige un objetivo vivo al azar, que puede ser otro enemigo.
    - Entre acciones hay una pausa de `actionPauseMs` (1200 ms).
    - Al cerrar la ronda, `remove_if` saca a quien tenga vida 0. Los enemigos muertos se hacen `delete`. El jugador no.
 5. Si el jugador muere, `enemiesRemaining = CountEnemiesAlive(...)`, se pinta el mensaje de muerte y se vuelve. `EndGame` usa ese número.
@@ -84,13 +84,13 @@ Menú de combate (`BattleAction`):
 | Opción | Efecto |
 | --- | --- |
 | `Attack` | Elige un enemigo vivo y llama a `Player::Attack` |
-| `SpecialAttack` | `WeaponManager::TriggerSpecialAttack`. Sin maná suficiente el turno no se consume. El bastón se lanza sobre el propio jugador |
+| `SpecialAttack` | `WeaponManager::TriggerSpecialAttack`. Sin maná suficiente el turno no se consume. El arma tipo Staff se lanza sobre el propio jugador ya que restaura vida, los demás se lanzan al enemigo escogido |
 | `CheckPlayerStats` | `UI::DisplayCharacterStats` |
 | `CheckBattleStats` | `UI::DisplayBattleStatus`: `[YOU]` o `[ENEMY]`, nombre, vida, fuerza, velocidad, defensa, maná y orden de ataque |
 
 ### Después de la batalla (`EndBattle`)
 
-`GetRandomWeapon` crea un botín. El jugador puede equiparlo (el arma anterior se destruye) o quedarse la suya, que pierde 1 de durabilidad. Si la durabilidad llega a 0, `ReduceWeaponDurability` destruye el arma y escribe "Your weapon has broken!" en rojo.
+`GetRandomWeapon` crea un botín. El jugador puede equiparlo (el arma anterior se destruye) o quedarse la suya, que pierde 1 de durabilidad. Si la durabilidad llega a 0, `ReduceWeaponDurability` destruye el arma y muestra el mensaje "Your weapon has broken!".
 
 Luego elige: esconderse y curar 10 de vida (`return true`, se acaba el día) o seguir y ganar 3 de fuerza (`return false`, otra batalla).
 
@@ -98,7 +98,7 @@ Luego elige: esconderse y curar 10 de vida (`return true`, se acaba el día) o s
 
 Mata de 1 a 10 enemigos del frente de `enemyPool` (recortado al tamaño real). Cada uno se nombra, se saca de la lista y se destruye. Después se imprime cuántos siguen vivos con `CountEnemiesAlive` sobre una lista de batalla vacía, así que el número es `enemyPool.size()`. Si el mapa queda vacío, victoria.
 
-`CountEnemiesAlive` suma el tamaño del mapa y los contendientes de la lista que recibe que no son el jugador y tienen vida mayor que 0. En la muerte del jugador la lista es la batalla en curso. Al acabar el día, la lista va vacía.
+`CountEnemiesAlive` cuenta los enemigos que siguen vivos. Parte del tamaño de `enemyPool` y suma los de la lista que recibe, menos el jugador y los que ya tienen 0 de vida. Si el jugador muere, esa lista es la batalla en curso, así que también entran los enemigos que siguen en la pelea. Al acabar el día la lista llega vacía, y el resultado es solo lo que queda en el mapa.
 
 ## Interfaz
 
@@ -108,7 +108,7 @@ Mata de 1 a 10 enemigos del frente de `enemyPool` (recortado al tamaño real). C
 | --- | --- |
 | `GetASCII() const` | Devuelve el dibujo. Tiene implementación por defecto |
 | `DrawAscii()` | Puro. Cada clase decide el color y escribe por `UI::ShowMessage` |
-| destructor virtual | Las clases se borran por puntero a base |
+| destructor virtual | Las clases se borran por puntero |
 
 Colores de consola (ANSI):
 
@@ -134,7 +134,7 @@ IDrawable
     └── Tiefling
 ```
 
-`Character` no se puede instanciar: `Attack` es virtual puro. Las cinco clases derivadas implementan `Attack` llamando a `Character::Attack`. El golpe común es daño del arma más fuerza, pasado en negativo a `CharacterManager::ModifyCharacterHealth`.
+`Character` no se puede instanciar: `Attack` es virtual puro. Las cinco clases derivadas implementan `Attack` llamando a `Character::Attack`. Ese golpe suma el daño del arma y la fuerza, y resta el resultado a la vida del objetivo con `CharacterManager::ModifyCharacterHealth`.
 
 `characterType` es `protected`. Cada raza lo asigna en el cuerpo del constructor. El resto de atributos es privado.
 
@@ -166,13 +166,13 @@ El nombre de un enemigo es `adjetivo + apellido + raza`, con dos tablas de 11 ca
 | `HasEnoughMana(float)` | Compara el maná con el valor absoluto del coste. Si falta, escribe el aviso naranja y devuelve false |
 | `AssignWeapon` | Sustituye `currentWeapon`. No destruye el arma anterior |
 | `GetHealth`, `GetMana`, `GetStrength`, `GetSpeed`, `GetDefense`, `GetName`, `GetCurrentWeapon` | Lectura |
-| `GetCharacterType` | Devuelve `characterType`. Hay dos declaraciones, `const` y no `const`; solo la no `const` está definida |
+| `GetCharacterType` | Devuelve `characterType`. |
 | `DrawAscii` | ASCII en amarillo. `Player` lo pisa y lo pinta en cian |
 | `GetASCII` | Dibujo por defecto. Cada raza y el jugador lo sustituyen |
 
 ### `Player`, `Dwarf`, `Giant`, `Goblin`, `Tiefling`
 
-Cada una fija su `CharacterType`, sustituye `GetASCII` e implementa `Attack` delegando en la base. `Player::DrawAscii` usa cian. No hay diferencias de reglas entre razas más allá de las estadísticas de creación y del dibujo.
+Cada una fija su `CharacterType`, sustituye `GetASCII` e implementa `Attack` delegando en la base. No hay diferencias de reglas entre razas más allá de las estadísticas de creación y del dibujo.
 
 ## Herencia de armas
 
@@ -218,9 +218,9 @@ Guarda `blockingProbability` en el rango 0–1. `CanBlockAttack` hace `(double)r
 
 ### `MagicalWeapon`
 
-`MagicalAttack` es un golpe aparte del especial: si el objetivo tiene maná, el atacante paga `manaCost` (−10) y el objetivo recibe `healthDamage` (−25). El combate no lo llama. El menú usa `TriggerSpecialAttack`, que acaba en `Wand::SpecialAttack` o `Staff::SpecialAttack`.
+`MagicalAttack` es un golpe aparte del especial. Si el atacante puede pagar `manaCost` (−10), paga ese coste y el objetivo recibe `healthDamage` (−25). Da igual el maná que le quede al objetivo. El combate no llama a este método. El menú usa `TriggerSpecialAttack`, que acaba en `Wand::SpecialAttack` o `Staff::SpecialAttack`.
 
-`Wand` y `Staff` esconden su propio `manaCost` (−1), que tapa al de la base dentro de sus métodos.
+`Wand` y `Staff` definen su propio `manaCost`, que hace override al de la base dentro de sus métodos.
 
 ## `GameManager`
 
@@ -229,13 +229,13 @@ Estado relevante:
 | Campo | Uso |
 | --- | --- |
 | `player` | El único `Player*` |
-| `playerName` | Texto pedido al crear al personaje. El `Player` se construye antes, con el nombre `"Player"`, y este campo no se vuelve a copiar al personaje |
+| `playerName` | Texto pedido al crear al personaje. Reemplaza el nombre `"Player"` con el que se construye |
 | `enemyPool` | Enemigos que todavía no están dentro de una batalla |
 | `numberOfEnemies` | Tamaño inicial del mapa |
 | `wantRandomEvents`, `probabilityOfRandomEvents` | Clima al amanecer |
 | `day`, `turn` | Día actual y turno dentro de la batalla en curso |
 | `endGame`, `win` | Fin de partida y resultado |
-| `enemiesRemaining` | Rellenado solo cuando el jugador muere |
+| `enemiesRemaining` | Enemigos restantes vivos en el mundo |
 | `battleEnded` | Lo devuelve `EndBattle`: true si el jugador se esconde hasta el día siguiente |
 
 | Método | Qué hace |
@@ -271,8 +271,8 @@ Casi todo es privado. Desde fuera, cualquier sistema puede usar `getInstance()` 
 | `AskPointsForStat` | Pregunta cuántos puntos sumar a una estadística, entre 0 y el mínimo entre lo que queda y lo que cabe bajo `kMaxStat` |
 | `PrintRules` | Explica base, puntos extra, máximo y fórmula de vida |
 | `PrintStatsPreview` | Resumen de las cuatro estadísticas y la vida derivada |
-| `DisplayCharacterStats` | Vida, fuerza, maná, defensa y arma, en cian |
-| `DisplayBattleStatus` | Estado de la batalla, en amarillo |
+| `DisplayCharacterStats` | Vida, fuerza, maná, defensa y arma |
+| `DisplayBattleStatus` | Estado de la batalla |
 | `DrawGameStartASCII`, `DrawGameWonASCII`, `DrawGameOverASCII`, `DrawRandomEventASCII` | Pantallas fijas |
 
 Constantes del reparto, privadas: `kBaseStat = 1`, `kExtraPoints = 16`, `kMaxStat = 10`.
@@ -290,12 +290,12 @@ Constantes del reparto, privadas: `kBaseStat = 1`, `kExtraPoints = 16`, `kMaxSta
 
 | Método | Qué hace |
 | --- | --- |
-| `GetRandomWeapon` | Espada, hacha, varita o bastón. El `default` devuelve null y hoy no es alcanzable |
+| `GetRandomWeapon` | Espada, hacha, varita o bastón |
 | `GetWeaponDamage` | 0 si el puntero es null; si no, `Weapon::GetDamage` |
 | `GetWeaponName` | `"Sword"`, `"Axe"`, `"Wand"`, `"Staff"` o `"Unknown"` |
 | `GetWeaponActionText` | Texto del especial, para el mensaje de combate |
 | `TriggerSpecialAttack` | Llama a `Weapon::SpecialAttack`. Devuelve false si falta el arma o el objetivo |
-| `TriggerMagicalAttack` | Hace `dynamic_cast` a `MagicalWeapon` y llama a `MagicalAttack`. El bucle de combate no lo usa |
+| `TriggerMagicalAttack` | Hace `dynamic_cast` a `MagicalWeapon` y llama a `MagicalAttack` |
 | `ReduceWeaponDurability` | Resta durabilidad. En 0 destruye el arma, pone el puntero a null y avisa en rojo |
 
 ## Memoria
@@ -305,11 +305,11 @@ Quien crea un personaje o un arma con `new` es responsable de su `delete`.
 | Objeto | Dónde se crea | Dónde se destruye |
 | --- | --- | --- |
 | `Player` | `ConfigurePlayer` | `StartGame`, al salir |
-| Enemigo del mapa | `ConfigureWorld` | Muerte en batalla o muerte nocturna |
-| Arma inicial del jugador y de cada enemigo | `GetRandomWeapon` | Al cambiar de arma, al romperse, o al destruir al enemigo. El destructor de `Character` no borra el arma |
+| Enemigo del mapa | `ConfigureWorld` | Muerte en batalla, muerte nocturna, o al terminar la partida si seguía vivo |
+| Arma inicial del jugador y de cada enemigo | `GetRandomWeapon` | Al cambiar de arma o al romperse, mientras el personaje sigue vivo. Al destruir al personaje, `~Character` borra el arma que lleve |
 | Botín de `EndBattle` | `GetRandomWeapon` | Se equipa, o se borra si el jugador lo rechaza |
 
-Los singletons se crean con `new` y no se destruyen. `~GameManager` no recorre `enemyPool`. Si la partida termina con enemigos vivos, esos objetos quedan sin liberar.
+`GameManager`, `UI`, `CharacterManager` y `WeaponManager` se crean con `new` y no se destruyen. Al terminar la partida, `DeleteEnemies` borra los que sigan en `enemyPool`. Si el jugador muere durante una batalla, también borra los enemigos que ya habían salido del mapa y seguían en esa pelea. El recuento se guarda antes de borrarlos.
 
 ## Cómo extender
 

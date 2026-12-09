@@ -12,7 +12,7 @@ El proyecto es un juego de rol por turnos en consola. El jugador:
 
 1. Configura su personaje repartiendo puntos entre fuerza, maná, velocidad y defensa.
 2. Recibe un nombre y un arma aleatoria.
-3. Entra en un mapa con enemigos generados al azar (enanos, gigantes, goblins y tieflings).
+3. Entra en un mapa con enemigos generados al azar (Dwarf, Giant, Goblin y Tiefling).
 4. Combate por turnos contra grupos de enemigos hasta vaciar el mapa o morir.
 5. Entre batalla y batalla decide si arriesgarse a seguir luchando o retirarse a curarse.
 
@@ -26,25 +26,25 @@ Cada enemigo sale al azar, con nombre propio y un arma. Estas son sus estadísti
 
 | Tipo | Fuerza | Maná | Vida | Velocidad | Defensa |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Enano | 12 | 5 | 130 | 0.8 | 12 |
-| Gigante | 20 | 3 | 200 | 0.4 | 15 |
+| Dwarf | 12 | 5 | 130 | 0.8 | 12 |
+| Giant | 20 | 3 | 200 | 0.4 | 15 |
 | Goblin | 8 | 8 | 90 | 1.5 | 4 |
 | Tiefling | 10 | 15 | 110 | 1.0 | 7 |
 
-El gigante pega fuerte y aguanta mucho, pero es el más lento. El goblin es el más rápido y el más frágil. El enano se defiende bien. El tiefling es el que más maná tiene.
+El Giant pega fuerte y aguanta mucho, pero es el más lento. El Goblin es el más rápido y el más frágil. El Dwarf se defiende bien. El Tiefling es el que más maná tiene.
 
 ---
 
 ## Armas y ataques
 
-El golpe normal suma el daño del arma y la fuerza del personaje. Espada y hacha pueden bloquear un golpe que les llegue. Varita y bastón gastan 1 de maná al usar el especial; si no hay maná, el ataque no se hace.
+El golpe normal suma el daño del arma y la fuerza del personaje. Sword y Axe pueden bloquear un golpe que les llegue. Wand y Staff gastan 1 de maná al usar el especial; si no hay maná, el ataque no se hace.
 
 | Arma | Daño | Bloqueo | Ataque especial |
 | --- | ---: | --- | --- |
-| Espada | 15 | 25 % | Baja 0.2 la velocidad del objetivo |
-| Hacha | 22 | 10 % | Baja 3 la defensa del objetivo |
-| Varita | 12 | No | Baja 3 la fuerza del objetivo |
-| Bastón | 16 | No | Cura 20 de vida a quien lo usa |
+| Sword | 15 | 25 % | Baja 0.2 la velocidad del objetivo |
+| Axe | 22 | 10 % | Baja 3 la defensa del objetivo |
+| Wand | 12 | No | Baja 3 la fuerza del objetivo |
+| Staff | 16 | No | Cura 20 de vida a quien lo usa |
 
 Todas empiezan con 5 de durabilidad. Si llega a 0, el arma se rompe.
 

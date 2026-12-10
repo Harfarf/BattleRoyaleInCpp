@@ -94,9 +94,10 @@ string CharacterManager::GetRandomEnemyName(CharacterType type)
     return adjective + " " + adjective2 + " " + race;
 }
 
+int enemyEnumMaxID = 4;
 Character* CharacterManager::GetRandomEnemy()
 {
-    CharacterType randomEnemy = CharacterType(rand() % 4);
+    CharacterType randomEnemy = CharacterType(rand() % enemyEnumMaxID);
 
     switch (randomEnemy)
     {

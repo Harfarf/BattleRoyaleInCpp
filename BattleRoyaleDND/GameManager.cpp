@@ -454,7 +454,6 @@ bool GameManager::EndBattle()
 
 	if (hideAndHeal)
 	{
-		// Heal
 		CharacterManager::getInstance()->ModifyCharacterHealth(player, 10);
 		return true;
 	}

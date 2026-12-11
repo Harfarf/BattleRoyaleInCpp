@@ -86,8 +86,6 @@ No se requieren dependencias externas más allá de un compilador de C++ y Visua
 - Luis Javier Moreno Rojas
 - Lucía Fernández Tamargo
 
-Asignatura: **Programación Avanzada C++**.
-
 ---
 Diagrama UML: [UMLD&D.drawio](https://app.diagrams.net/#HHarfarf/BattleRoyaleInCpp/main/UMLD%26D.drawio)
 

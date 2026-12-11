@@ -87,6 +87,11 @@ No se requieren dependencias externas más allá de un compilador de C++ y Visua
 - Lucía Fernández Tamargo
 
 ---
+
+<img src="https://cdn.simpleicons.org/diagramsdotnet/F08705" alt="draw.io" width="36"/>
+
 Diagrama UML: [UMLD&D.drawio](https://app.diagrams.net/#HHarfarf/BattleRoyaleInCpp/main/UMLD%26D.drawio)
+
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/confluence/confluence-original.svg" alt="Confluence" width="36"/>
 
 Confluence: [Battle Royale](https://joseluisfernandezm1.atlassian.net/wiki/spaces/BattleRoya/overview)

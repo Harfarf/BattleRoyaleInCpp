@@ -226,7 +226,7 @@ void UI::PrintRules()
 	ShowMessage("You have " + to_string(kExtraPoints) + " additional points to distribute.\n") ;
 	ShowMessage("Maximum per characteristic: " + to_string(kMaxStat) + ".\n") ;
 	ShowMessage("Ability stats: strength, mana, speed, defense.\n") ;
-	ShowMessage("Health is calculated automatically: 80 + defense * 4 + strength * 2.\n") ;
+	ShowMessage("Health is calculated automatically: 110 + defense * 5 + strength * 2.\n") ;
 }
 
 void UI::PrintStatsPreview(int str, int man, int spd, int def)

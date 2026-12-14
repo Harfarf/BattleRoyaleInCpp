@@ -26,10 +26,10 @@ Cada enemigo sale al azar, con nombre propio y un arma. Estas son sus estadísti
 
 | Tipo | Fuerza | Maná | Vida | Velocidad | Defensa |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Dwarf | 12 | 5 | 130 | 0.8 | 12 |
-| Giant | 20 | 3 | 200 | 0.4 | 15 |
-| Goblin | 8 | 8 | 90 | 1.5 | 4 |
-| Tiefling | 10 | 15 | 110 | 1.0 | 7 |
+| Dwarf | 5 | 4 | 55 | 0.8 | 6 |
+| Giant | 8 | 2 | 85 | 0.4 | 7 |
+| Goblin | 3 | 6 | 40 | 1.5 | 2 |
+| Tiefling | 4 | 10 | 50 | 1.0 | 3 |
 
 El Giant pega fuerte y aguanta mucho, pero es el más lento. El Goblin es el más rápido y el más frágil. El Dwarf se defiende bien. El Tiefling es el que más maná tiene.
 
@@ -41,10 +41,10 @@ El golpe normal suma el daño del arma y la fuerza del personaje. Sword y Axe pu
 
 | Arma | Daño | Bloqueo | Ataque especial |
 | --- | ---: | --- | --- |
-| Sword | 15 | 25 % | Baja 0.2 la velocidad del objetivo |
-| Axe | 22 | 10 % | Baja 3 la defensa del objetivo |
-| Wand | 12 | No | Baja 3 la fuerza del objetivo |
-| Staff | 16 | No | Cura 20 de vida a quien lo usa |
+| Sword | 9 | 25 % | Baja 0.2 la velocidad del objetivo |
+| Axe | 13 | 10 % | Baja 3 la defensa del objetivo |
+| Wand | 7 | No | Baja 3 la fuerza del objetivo |
+| Staff | 10 | No | Cura 20 de vida a quien lo usa |
 
 Todas empiezan con 5 de durabilidad. Si llega a 0, el arma se rompe.
 

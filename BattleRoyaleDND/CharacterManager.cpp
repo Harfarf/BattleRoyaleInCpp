@@ -102,16 +102,16 @@ Character* CharacterManager::GetRandomEnemy()
     switch (randomEnemy)
     {
         case CharacterType::Dwarf:
-            return new Dwarf(12.0f, 5.0f, 130, 0.8f, 12.0f, WeaponManager::getInstance()->GetRandomWeapon(), GetRandomEnemyName(CharacterType::Dwarf));
+            return new Dwarf(5.0f, 4.0f, 55, 0.8f, 6.0f, WeaponManager::getInstance()->GetRandomWeapon(), GetRandomEnemyName(CharacterType::Dwarf));
 
         case CharacterType::Giant:
-            return new Giant(20.0f, 3.0f, 200, 0.4f, 15.0f, WeaponManager::getInstance()->GetRandomWeapon(), GetRandomEnemyName(CharacterType::Giant));
+            return new Giant(8.0f, 2.0f, 85, 0.4f, 7.0f, WeaponManager::getInstance()->GetRandomWeapon(), GetRandomEnemyName(CharacterType::Giant));
 
         case CharacterType::Goblin:
-            return new Goblin(8.0f, 8.0f, 90, 1.5f, 4.0f, WeaponManager::getInstance()->GetRandomWeapon(), GetRandomEnemyName(CharacterType::Goblin));
+            return new Goblin(3.0f, 6.0f, 40, 1.5f, 2.0f, WeaponManager::getInstance()->GetRandomWeapon(), GetRandomEnemyName(CharacterType::Goblin));
 
         case CharacterType::Tiefling:
-            return new Tiefling(10.0f, 15.0f, 110, 1.0f, 7.0f, WeaponManager::getInstance()->GetRandomWeapon(), GetRandomEnemyName(CharacterType::Tiefling));
+            return new Tiefling(4.0f, 10.0f, 50, 1.0f, 3.0f, WeaponManager::getInstance()->GetRandomWeapon(), GetRandomEnemyName(CharacterType::Tiefling));
     }
 }
 

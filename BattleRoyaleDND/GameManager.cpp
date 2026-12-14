@@ -60,7 +60,7 @@ void GameManager::ConfigureGame()
 
 int GameManager::ComputeHealth(int strength, int defense) const
 {
-    return 80 + defense * 4 + strength * 2;
+    return 110 + defense * 5 + strength * 2;
 }
 
 void GameManager::ConfigurePlayer()

@@ -26,16 +26,16 @@ Weapon* WeaponManager::GetRandomWeapon()
     switch (randomWeapon)
     {
         case WeaponType::Sword:
-            return new Sword(15.0f, 5.0f, 0.25f);
+            return new Sword(9.0f, 5.0f, 0.25f);
 
         case WeaponType::Axe:
-            return new Axe(22.0f, 5.0f, 0.10f);
+            return new Axe(13.0f, 5.0f, 0.10f);
 
         case WeaponType::Wand:
-            return new Wand(12.0f, 5.0f);
+            return new Wand(7.0f, 5.0f);
 
         case WeaponType::Staff:
-            return new Staff(16.0f, 5.0f);
+            return new Staff(10.0f, 5.0f);
 
         default:
             return nullptr; // No weapon

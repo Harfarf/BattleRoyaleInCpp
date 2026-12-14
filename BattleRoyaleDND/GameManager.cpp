@@ -231,6 +231,30 @@ void GameManager::ConfigureRandomEvent()
 
 }
 
+void GameManager::ResolveAttack(Character* attacker, Character* target)
+{
+	int healthBefore = target->GetHealth();
+	attacker->Attack(target);
+	attacker->DrawAscii();
+	bool blocked = target->GetHealth() == healthBefore;
+	if (blocked)
+	{
+		UI::getInstance()->ShowMessage(
+			"\x1b[32m" + target->GetName() + " is protecting himself. Next attack will be blocked\x1b[0m\n"
+		);
+	}
+	UI::getInstance()->ShowMessage(
+		(blocked ? "" : "\n") + CharacterManager::getInstance()->GetCharacterName(attacker) +
+		" attacked " + CharacterManager::getInstance()->GetCharacterName(target) +
+		" (Remaining HP: " + to_string((int)target->GetHealth()) + ")\n"
+	);
+	if (target != player && target->GetHealth() <= 0)
+	{
+		UI::getInstance()->ShowMessage("\x1b[31m" + CharacterManager::getInstance()->GetCharacterName(target) + " has died\x1b[0m\n");
+	}
+	this_thread::sleep_for(chrono::milliseconds(actionPauseMs));
+}
+
 void GameManager::StartBattle()
 {
 	if (enemyPool.empty())
@@ -304,18 +328,7 @@ void GameManager::StartBattle()
 						target = SelectPlayerTarget(listOfContendants);
 						if (target != nullptr)
 						{
-							player->Attack(target);
-							player->DrawAscii();
-							UI::getInstance()->ShowMessage(
-								"\n" + CharacterManager::getInstance()->GetCharacterName(attacker) +
-								" attacked " + CharacterManager::getInstance()->GetCharacterName(target) +
-								" (Remaining HP: " + to_string((int)target->GetHealth()) + ")\n"
-							);
-							if (target->GetHealth() <= 0)
-							{
-								UI::getInstance()->ShowMessage("\x1b[31m" + CharacterManager::getInstance()->GetCharacterName(target) + " has died\x1b[0m\n");
-							}
-							this_thread::sleep_for(chrono::milliseconds(actionPauseMs));
+							ResolveAttack(player, target);
 						}
 						playerTurnFinished = true;
 						break;
@@ -381,18 +394,7 @@ void GameManager::StartBattle()
 				if (!validTargets.empty())
 				{
 					Character* target = validTargets[rand() % validTargets.size()];
-					attacker->Attack(target);
-					attacker->DrawAscii();
-					UI::getInstance()->ShowMessage(
-						"\n" + CharacterManager::getInstance()->GetCharacterName(attacker) +
-						" attacked " + CharacterManager::getInstance()->GetCharacterName(target) +
-						" (Remaining HP: " + to_string((int)target->GetHealth()) + ")\n"
-					);
-					if (target != player && target->GetHealth() <= 0)
-					{
-						UI::getInstance()->ShowMessage("\x1b[31m" + CharacterManager::getInstance()->GetCharacterName(target) + " has died\x1b[0m\n");
-					}
-					this_thread::sleep_for(chrono::milliseconds(actionPauseMs));
+					ResolveAttack(attacker, target);
 				}
 			}
 		}

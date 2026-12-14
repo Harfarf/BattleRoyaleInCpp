@@ -47,6 +47,7 @@ class GameManager
 		void NextDay();
 		void OnSunrise();
 		void ConfigureRandomEvent();
+		void ResolveAttack(Character* attacker, Character* target);
 		void StartBattle();
 		bool EndBattle();
 		void OnDayFinished();

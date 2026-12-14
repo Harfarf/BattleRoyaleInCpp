@@ -1,6 +1,5 @@
 #include "CharacterManager.h"
 #include "WeaponManager.h"
-#include "UI.h"
 
 #include "Dwarf.h"
 #include "Giant.h"
@@ -55,10 +54,7 @@ void CharacterManager::ModifyCharacterHealth(Character* character, int amount)
 {
     if (character == nullptr) return;
 
-    bool attackPerformed = character->ModifyHealth(amount);
-    if (!attackPerformed) UI::getInstance()->ShowMessage(
-        "\x1b[32m" + character->GetName() + " blocked the attack!\x1b[0m\n"
-    );
+    character->ModifyHealth(amount);
 }
 
 string CharacterManager::GetRandomEnemyName(CharacterType type)
